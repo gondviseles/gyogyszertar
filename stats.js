@@ -55,7 +55,7 @@
   function consentOk() {
     try {
       var d = JSON.parse(W.localStorage.getItem(CONSENT_KEY));
-      return !!(d && d.stats === true && d.ts && (d.ver || 1) === (W.GY_COOKIE_VER || 1) && (Date.now() - d.ts) <= 365 * 24 * 3600 * 1000);
+      return !!(d && d.stats === true && d.ts && (d.ver || 1) >= (W.GY_COOKIE_VER || 1) && (Date.now() - d.ts) <= 365 * 24 * 3600 * 1000);
     } catch (e) { return false; }
   }
 

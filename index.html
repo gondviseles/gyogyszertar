@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-<script src="content/site.js"></script><script src="gy-content.js?v=20261208"></script>
+<script src="content/site.js"></script><script src="gy-content.js?v=20261215"></script><script src="qr/index.js?v=1"></script>
     <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){try{var ua=navigator.userAgent||"";var isiOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(isiOS&&isStandalone){document.documentElement.classList.add("ios-pwa-glass");}}catch(e){}})();</script>
 <script>window.__bip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;});</script>
@@ -14,7 +14,7 @@
 (function(){try{var d=document.documentElement,w=window;
 var st=(w.navigator.standalone===true)||(w.matchMedia&&(w.matchMedia('(display-mode: standalone)').matches));
 if(!st||/[?&]dz=off\b/.test(location.search)||(location.hash&&location.hash!=='#'))return;
-if(w.sessionStorage.getItem('dzSplash')||w.sessionStorage.getItem('dzLow')||!(function(){try{var c=JSON.parse(w.localStorage.getItem('gyogyszertar_cookie_v3'));return c&&(c.ver||1)===(w.GY_COOKIE_VER||1)}catch(e){return false}})())return;
+if(w.sessionStorage.getItem('dzSplash')||w.sessionStorage.getItem('dzLow')||!(function(){try{var c=JSON.parse(w.localStorage.getItem('gyogyszertar_cookie_v3'));return c&&(c.ver||1)>=(w.GY_COOKIE_VER||1)}catch(e){return false}})())return;
 if(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.createElement('style');c.textContent='html.dz-pre::before{content:"";position:fixed;left:0;top:0;right:0;bottom:0;z-index:99899;background:#0f2a1b}';
 document.head.appendChild(c);d.classList.add('dz-pre');setTimeout(function(){d.classList.remove('dz-pre')},5000);}catch(e){}})();
@@ -1017,11 +1017,15 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                 <a class="card" data-card="gyogyszer-labirintus" href="gyogyszer-labirintus.html" data-cat="gyerek video">
                     <div class="icon">
                         <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-                            <path d="M46,27.5 H39.5 A4.5,4.5 0 0,0 39.5,36.5 H46 Z" fill="#ffffff" stroke="#c8d3da" stroke-width="1"></path>
-                            <path d="M46,27.5 H52.5 A4.5,4.5 0 0,1 52.5,36.5 H46 Z" fill="#9cc3e0"></path>
-                            <path d="M28,32 L47.4,21.7 A22,22 0 1,0 47.4,42.3 Z" fill="#365a7d"></path>
-                            <circle cx="23" cy="21" r="3.2" fill="#ffffff"></circle>
-                            <circle cx="24" cy="20.3" r="1.4" fill="#1a1a1a"></circle>
+                            <path d="M6,18 H30 V8 M58,18 H44 M6,46 H18 V56 M58,46 H40 V56" fill="none" stroke="#365a7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"></path>
+                            <path d="M20,60 Q20,43 32,41 Q44,43 44,60 Z" fill="#ffffff" stroke="#365a7d" stroke-width="2" stroke-linejoin="round"></path>
+                            <path d="M32,41 V60" stroke="#c8d3da" stroke-width="1.5"></path>
+                            <circle cx="32" cy="29" r="8.5" fill="#f3d2b3" stroke="#365a7d" stroke-width="1.5"></circle>
+                            <path d="M22.5,27 A9.5,9 0 0,1 41.5,27 Z" fill="#2E7D32" stroke="#1b5e20" stroke-width="1.2" stroke-linejoin="round"></path>
+                            <path d="M32,17.2 V24 M28.6,20.6 H35.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
+                            <circle cx="29.2" cy="30.2" r="1.1" fill="#1a1a1a"></circle><circle cx="34.8" cy="30.2" r="1.1" fill="#1a1a1a"></circle>
+                            <g transform="rotate(-35 51 30)"><rect x="44" y="26" width="14" height="8" rx="4" fill="#9cc3e0"></rect><path d="M51,26 H48 A4,4 0 0,0 48,34 H51 Z" fill="#ffffff" stroke="#c8d3da" stroke-width=".8"></path></g>
+                            <circle cx="11" cy="32" r="3.6" fill="#8e44ad"></circle><path d="M11,26.6 V28 M11,36 V37.4 M5.6,32 H7 M15,32 H16.4" stroke="#8e44ad" stroke-width="1.6" stroke-linecap="round"></path>
                         </svg>
                     </div>
                     <h2>Gyógyszer-labirintus</h2>
@@ -1442,7 +1446,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                     const raw = localStorage.getItem(CONSENT_KEY);
                     if (raw) {
                         const data = JSON.parse(raw);
-                        if (data && data.ts && (Date.now() - data.ts) <= MAX_AGE && typeof data.stats === 'boolean' && (data.ver || 1) === (window.GY_COOKIE_VER || 1)) return data;
+                        if (data && data.ts && (Date.now() - data.ts) <= MAX_AGE && typeof data.stats === 'boolean' && (data.ver || 1) >= (window.GY_COOKIE_VER || 1)) return data;
                     }
                     // Korábbi (v2) döntés: a külső tartalmakra adott válasz megmarad, de a statisztikára még nem született döntés,
                     // ezért ez nem teljes hozzájárulás (stats: false), és a sáv egyszer újra megjelenik.
@@ -1455,7 +1459,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                 } catch (e) { return null; }
             }
             function saveConsent(external, stats) {
-                const data = { necessary: true, external: !!external, stats: !!stats, ts: Date.now(), ver: window.GY_COOKIE_VER || 1 };
+                const data = { necessary: true, external: !!external, stats: !!stats, ts: Date.now(), ver: Math.max(window.GY_COOKIE_VER || 1, (function () { try { var p = JSON.parse(localStorage.getItem(CONSENT_KEY)); return (p && p.ver) || 0; } catch (e) { return 0; } })()) };
                 try { localStorage.setItem(CONSENT_KEY, JSON.stringify(data)); localStorage.removeItem(OLD_KEY); } catch (e) {}
                 try { window.dispatchEvent(new CustomEvent('cookieConsentDecided', { detail: data })); } catch (e) {}
                 return data;
@@ -1499,6 +1503,14 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
 
             applyConsent(consent || { necessary: true, external: false, stats: false });
             if (banner && (!consent || consent.legacy)) { banner.style.display = 'block'; lockPage(); }
+            // Más oldalon / lapon / ablakban meghozott döntés azonnal érvényes erre az oldalra is (nincs kétszeri kérdezés)
+            window.addEventListener('storage', function (e) {
+                if (e.key !== CONSENT_KEY) return;
+                try { const c = loadConsent(); if (c && !c.legacy) { applyConsent(c); hideBanner(); if (settingsModal) settingsModal.style.display = 'none'; } } catch (err) {}
+            });
+            window.addEventListener('pageshow', function () {
+                try { const c = loadConsent(); if (c && !c.legacy && banner && banner.style.display !== 'none') { applyConsent(c); hideBanner(); } } catch (err) {}
+            });
             // Biztonsági háló: ha az oldal zárolva maradt, de a süti-panel nem látszik (pl. PWA-ablakban), a görgetés feloldódik
             setTimeout(function () {
                 try {
@@ -2031,7 +2043,7 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script src="install-guide.js?v=20261119a" defer></script>
-<script src="pwa-extras.js" defer></script>
+<script src="pwa-extras.js?v=20261215" defer></script>
 <script>
 (function(){
   var wrap=document.querySelector('.szimpatika-frame-wrap');
@@ -2060,7 +2072,7 @@ if ('serviceWorker' in navigator) {
 </script>
 <script src="site-common.js" defer></script>
 <script src="design.js" defer></script>
-<script src="stats.js?v=20261119a" defer></script>
+<script src="stats.js?v=20261215a" defer></script>
 <script>
 /* Kezdőkép zsugorítása görgetéskor a webes nézetben is (a telepített alkalmazásban a másik szkript végzi) */
 (function(){

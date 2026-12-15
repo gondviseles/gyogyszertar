@@ -1,0 +1,8 @@
+Helyben (a saját tárhelyről) kiszolgált, nyílt forráskódú QR-könyvtárak
+=======================================================================
+qr-gen.min.js  – "qrcode-generator" 2.0.4, szerző: Kazuhiko Arase, MIT licenc
+                 https://github.com/kazuhikoarase/qrcode-generator
+qr-scan.min.js – "jsQR" 1.4.0, szerző: Cozmo Wolf / Cozmo Labs, Apache-2.0 licenc
+                 https://github.com/cozmo/jsQR
+A "QR Code" a DENSO WAVE INCORPORATED bejegyzett védjegye.
+A könyvtárak a böngészőben, a készüléken futnak; a QR-kód képéből/kamerájából semmi nem kerül külső szerverre.

@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<script src="content/site.js"></script><script src="gy-content.js?v=20261208"></script><script src="news-panel.js?v=20261208" defer></script>
+<script src="content/site.js"></script><script src="gy-content.js?v=20261215"></script><script src="news-panel.js?v=20261208" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){try{var ua=navigator.userAgent||"";var isiOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(isiOS&&isStandalone){document.documentElement.classList.add("ios-pwa-glass");}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -627,7 +627,7 @@ renderRecipes();
                     const raw = localStorage.getItem(CONSENT_KEY);
                     if (raw) {
                         const data = JSON.parse(raw);
-                        if (data && data.ts && (Date.now() - data.ts) <= MAX_AGE && typeof data.stats === 'boolean' && (data.ver || 1) === (window.GY_COOKIE_VER || 1)) return data;
+                        if (data && data.ts && (Date.now() - data.ts) <= MAX_AGE && typeof data.stats === 'boolean' && (data.ver || 1) >= (window.GY_COOKIE_VER || 1)) return data;
                     }
                     // Korábbi (v2) döntés: a külső tartalmakra adott válasz megmarad, de a statisztikára még nem született döntés,
                     // ezért ez nem teljes hozzájárulás (stats: false), és a sáv egyszer újra megjelenik.
@@ -640,7 +640,7 @@ renderRecipes();
                 } catch (e) { return null; }
             }
             function saveConsent(external, stats) {
-                const data = { necessary: true, external: !!external, stats: !!stats, ts: Date.now(), ver: window.GY_COOKIE_VER || 1 };
+                const data = { necessary: true, external: !!external, stats: !!stats, ts: Date.now(), ver: Math.max(window.GY_COOKIE_VER || 1, (function () { try { var p = JSON.parse(localStorage.getItem(CONSENT_KEY)); return (p && p.ver) || 0; } catch (e) { return 0; } })()) };
                 try { localStorage.setItem(CONSENT_KEY, JSON.stringify(data)); localStorage.removeItem(OLD_KEY); } catch (e) {}
                 try { window.dispatchEvent(new CustomEvent('cookieConsentDecided', { detail: data })); } catch (e) {}
                 return data;
@@ -684,6 +684,14 @@ renderRecipes();
 
             applyConsent(consent || { necessary: true, external: false, stats: false });
             if (banner && (!consent || consent.legacy)) { banner.style.display = 'block'; lockPage(); }
+            // Más oldalon / lapon / ablakban meghozott döntés azonnal érvényes erre az oldalra is (nincs kétszeri kérdezés)
+            window.addEventListener('storage', function (e) {
+                if (e.key !== CONSENT_KEY) return;
+                try { const c = loadConsent(); if (c && !c.legacy) { applyConsent(c); hideBanner(); if (settingsModal) settingsModal.style.display = 'none'; } } catch (err) {}
+            });
+            window.addEventListener('pageshow', function () {
+                try { const c = loadConsent(); if (c && !c.legacy && banner && banner.style.display !== 'none') { applyConsent(c); hideBanner(); } } catch (err) {}
+            });
             // Biztonsági háló: ha az oldal zárolva maradt, de a süti-panel nem látszik (pl. PWA-ablakban), a görgetés feloldódik
             setTimeout(function () {
                 try {
@@ -809,10 +817,10 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="pwa-extras.js" defer></script>
+<script src="pwa-extras.js?v=20261215" defer></script>
 <script src="site-common.js" defer></script>
 <script src="design.js" defer></script>
-<script src="stats.js?v=20261119a" defer></script>
+<script src="stats.js?v=20261215a" defer></script>
 
 <div class="quick-phone" aria-label="Telefonos érdeklődés">
     <div class="quick-phone__panel" id="quick-phone-panel">

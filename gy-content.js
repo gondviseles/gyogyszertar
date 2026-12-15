@@ -725,20 +725,17 @@
   /* ---------- hírlevél-feliratkozás (Firestore REST: csak létrehozás és törlés; süti/helyi tárolás nélkül) ---------- */
   var NLCSS = '.gy-nl{padding:56px 16px}.gy-nl .nl-card{max-width:760px;margin:0 auto;background:#fff;border-radius:26px;padding:34px 30px;box-shadow:0 18px 50px rgba(20,60,40,.12);border:1px solid #e3ebe5;position:relative;overflow:hidden}.gy-nl .nl-card:before{content:"";position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(46,125,50,.16),rgba(46,125,50,0) 70%)}.gy-nl .nl-ico{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#2E7D32,#1f9d62);display:grid;place-items:center;margin-bottom:14px;box-shadow:0 8px 20px rgba(46,125,50,.3)}.gy-nl h2{margin:0 0 8px;font-size:1.7rem;color:#15384e}.gy-nl p.nl-t{margin:0 0 18px;color:#4a5560;line-height:1.55}.gy-nl form{position:relative}.gy-nl .nl-row{display:flex;gap:10px;flex-wrap:wrap}.gy-nl input[type=email]{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1.5px solid #d6e2d9;background:#f7faf8;font:inherit;font-size:1rem;color:#334155;outline:none}.gy-nl input[type=email]:focus{border-color:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.16);background:#fff}.gy-nl button.nl-go{padding:14px 26px;border:0;border-radius:999px;background:linear-gradient(135deg,#2E7D32,#1b5e20);color:#fff;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px rgba(46,125,50,.3);transition:transform .15s}.gy-nl button.nl-go:hover{transform:translateY(-1px)}.gy-nl button.nl-go:disabled{opacity:.6;cursor:default}.gy-nl label.nl-c{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.86rem;color:#5b6772;line-height:1.45;cursor:pointer}.gy-nl label.nl-c input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#2E7D32}.gy-nl label.nl-c a{color:#1b5e20;font-weight:700}.gy-nl .nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.gy-nl .nl-msg{margin-top:12px;font-weight:700;min-height:1.2em}.gy-nl .nl-msg.ok{color:#1b5e20}.gy-nl .nl-msg.er{color:#b3261e}.gy-nl .nl-sw{margin-top:16px;font-size:.85rem;color:#7a8791}.gy-nl .nl-sw a{color:#5f7d68;font-weight:700;cursor:pointer;text-decoration:underline}';
   function nlOn() { var h = C.hirlevel; return !!(h && h.enabled && h.fb && h.fb.projectId && h.fb.apiKey); }
-  function buildNewsletter() {
-    if (!nlOn() || D.getElementById('hirlevel')) return;
-    var ak = D.getElementById('akciok-szekcio'), kap = D.getElementById('kapcsolat'); if (!ak || !ak.parentNode) return;
-    var H = C.hirlevel, st = D.createElement('style'); st.textContent = NLCSS; D.head.appendChild(st);
-    var sec = D.createElement('section'); sec.id = 'hirlevel'; sec.className = 'gy-nl';
-    var mode = /[?&]leiratkozas=1/.test(W.location.search) ? 'un' : 'sub';
-    sec.innerHTML = '<div class="nl-card"><div class="nl-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div><h2></h2><p class="nl-t"></p>' +
+  function nlCardHtml() {
+    return '<div class="nl-card"><div class="nl-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div><h2></h2><p class="nl-t"></p>' +
       '<form novalidate><div class="nl-row"><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="E-mail-cím" aria-label="E-mail-cím" required><button class="nl-go" type="submit"></button></div><input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<label class="nl-c"><input type="checkbox" name="c"><span></span></label><div class="nl-msg" role="status" aria-live="polite"></div></form><div class="nl-sw"></div></div>';
-    (kap && kap.parentNode === ak.parentNode ? ak.parentNode.insertBefore(sec, kap) : ak.parentNode.appendChild(sec));
+  }
+  function nlWire(sec, H, mode, opts) {
+    opts = opts || {};
     var f = $q('form', sec), em = f.elements.email, msg = $q('.nl-msg', sec), go = $q('.nl-go', sec), tries = 0;
     function paint() {
-      $q('h2', sec).textContent = mode === 'un' ? 'Leiratkozás a hírlevélről' : str(H.title, 'Hírlevél', 60);
-      $q('.nl-t', sec).textContent = mode === 'un' ? 'Adja meg a feliratkozáskor használt e-mail-címet, és töröljük a hírlevél-listánkról.' : str(H.text, '', 300);
+      $q('h2', sec).textContent = mode === 'un' ? 'Leiratkozás a hírlevélről' : str(opts.title || H.title, 'Hírlevél', 60);
+      $q('.nl-t', sec).textContent = mode === 'un' ? 'Adja meg a feliratkozáskor használt e-mail-címet, és töröljük a hírlevél-listánkról.' : str(opts.text || H.text, '', 300);
       go.textContent = mode === 'un' ? 'Leiratkozom' : 'Feliratkozom';
       var lab = $q('label.nl-c', sec); lab.style.display = mode === 'un' ? 'none' : '';
       $q('label.nl-c span', sec).innerHTML = ''; var sp = $q('label.nl-c span', sec); sp.appendChild(D.createTextNode(str(H.consent, 'Hozzájárulok a hírlevél küldéséhez.', 600) + ' ')); var a = D.createElement('a'); a.href = 'adatkezeles.html#hirlevel'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Adatkezelési tájékoztató'; sp.appendChild(a);
@@ -756,11 +753,106 @@
       hash(v).then(function (id) {
         if (mode === 'un') return W.fetch(base + '/' + id + '?key=' + encodeURIComponent(H.fb.apiKey), { method: 'DELETE', cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (r) { if (r.ok) { say('A leiratkozás megtörtént. Köszönjük, hogy eddig velünk volt! (Ha szerepelt a listánkon, a címet töröltük.)', true); em.value = ''; } else say('A leiratkozás most nem sikerült. Kérjük, írjon nekünk a kapcsolat szekcióban megadott e-mail-címre.', false); });
         var body = { fields: { email: { stringValue: v }, ts: { timestampValue: new Date().toISOString() }, ver: { integerValue: String(parseInt(H.ver, 10) || 1) }, src: { stringValue: 'web' } } };
-        return W.fetch(base + '?documentId=' + id + '&key=' + encodeURIComponent(H.fb.apiKey), { method: 'POST', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { if (r.ok || r.status === 409) { say('Köszönjük! A feliratkozást rögzítettük. 💌', true); em.value = ''; f.elements.c.checked = false; } else say('A feliratkozás most nem sikerült. Kérjük, próbálja később.', false); });
+        return W.fetch(base + '?documentId=' + id + '&key=' + encodeURIComponent(H.fb.apiKey), { method: 'POST', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { if (r.ok || r.status === 409) { say('Köszönjük! A feliratkozást rögzítettük. 💌', true); em.value = ''; f.elements.c.checked = false; if (opts.onSubscribed) opts.onSubscribed(); } else say('A feliratkozás most nem sikerült. Kérjük, próbálja később.', false); });
       }).catch(function () { say('A művelet most nem sikerült. Kérjük, próbálja később.', false); }).then(function () { go.disabled = false; });
     });
     paint();
-    if (mode === 'un') setTimeout(function () { try { sec.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} }, 400);
+    if (mode === 'un' && opts.scroll !== false) setTimeout(function () { try { sec.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} }, 400);
+  }
+  function buildNewsletter() {
+    if (!nlOn() || D.getElementById('hirlevel')) return;
+    var ak = D.getElementById('akciok-szekcio'), kap = D.getElementById('kapcsolat'); if (!ak || !ak.parentNode) return;
+    var H = C.hirlevel, st = D.createElement('style'); st.textContent = NLCSS; D.head.appendChild(st);
+    var sec = D.createElement('section'); sec.id = 'hirlevel'; sec.className = 'gy-nl';
+    var mode = /[?&]leiratkozas=1/.test(W.location.search) ? 'un' : 'sub';
+    sec.innerHTML = nlCardHtml();
+    (kap && kap.parentNode === ak.parentNode ? ak.parentNode.insertBefore(sec, kap) : ak.parentNode.appendChild(sec));
+    nlWire(sec, H, mode, {});
+  }
+
+  /* ---------- időzített, felugró hírlevél-panel (minden oldalon; az admin Hírlevél fülén állítható) ---------- */
+  var NLPCSS = '.gy-nlp{position:fixed;inset:0;z-index:97500;background:rgba(10,25,20,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto;animation:gyNlpIn .3s ease}@keyframes gyNlpIn{from{opacity:0}to{opacity:1}}.gy-nlp .gy-nl{padding:0;width:100%;max-width:620px;position:relative}.gy-nlp .nl-card{animation:gyNlpUp .35s ease}@keyframes gyNlpUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}.gy-nlp .nlp-x{position:absolute;right:12px;top:12px;z-index:5;width:38px;height:38px;border:0;border-radius:50%;background:#eef2ef;color:#334155;font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center}.gy-nlp .nlp-x:hover{background:#dfe8e2}.gy-nlp h2{padding-right:34px}@media (display-mode: standalone){.gy-nlp{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}';
+  function nlpCfg() {
+    var h = C.hirlevel, p = h && h.popup; if (!nlOn() || !p || !p.enabled) return null;
+    var d = parseInt(p.delay, 10); if (!(d >= 1)) d = 1; if (d > 18000) d = 18000;
+    return { delay: d, title: str(p.title, '', 60), text: str(p.text, '', 300) };
+  }
+  function nlpState(set) {
+    try { if (set) { sessionStorage.setItem('gy_nlp', JSON.stringify(set)); return set; } return JSON.parse(sessionStorage.getItem('gy_nlp')) || null; } catch (e) { return set || nlpMem; }
+  }
+  var nlpMem = null, nlpShown = false;
+  function setupNlPopup() {
+    var P = nlpCfg(); if (!P) return;
+    var page = (W.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (/^(adatkezeles|impresszum|gyogyszer-labirintus|qrjatek)\.html$/.test(page)) return;      // jogi és játékoldalakon nem szakítjuk meg a látogatót
+    if (/[?&]leiratkozas=1/.test(W.location.search)) return;
+    var now = /[?&]nlpopup=now/.test(W.location.search);
+    var st = nlpState();
+    if (!st || typeof st.t0 !== 'number') { st = { t0: Date.now(), closed: false }; nlpMem = st; nlpState(st); }
+    if (st.closed && !now) return;
+    var due = now ? Date.now() : st.t0 + P.delay * 1000;
+    function tryShow() {
+      if (nlpShown) return;
+      var cur = nlpState() || st; if (cur.closed && !now) return;
+      var busy = false; ['gyszt-notice', 'gyszt-settings-panel', 'news-modal'].forEach(function (id) { var e = D.getElementById(id); if (e && e.offsetParent !== null && getComputedStyle(e).display !== 'none') busy = true; });
+      if (D.documentElement.classList.contains('gyszt-lock') || busy) { setTimeout(tryShow, 700); return; }
+      var cfgNow = nlpCfg(); if (!cfgNow) return;
+      showNlPopup(cfgNow);
+    }
+    var wait = Math.max(0, due - Date.now());
+    setTimeout(tryShow, wait);
+  }
+  function showNlPopup(P) {
+    if (nlpShown || D.getElementById('gy-nlp')) return; nlpShown = true;
+    var H = C.hirlevel, stl = D.createElement('style'); stl.textContent = NLCSS + NLPCSS; D.head.appendChild(stl);
+    var ov = D.createElement('div'); ov.id = 'gy-nlp'; ov.className = 'gy-nlp'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Hírlevél-feliratkozás');
+    var sec = D.createElement('div'); sec.className = 'gy-nl'; sec.innerHTML = nlCardHtml();
+    var x = D.createElement('button'); x.type = 'button'; x.className = 'nlp-x'; x.setAttribute('aria-label', 'Bezárás'); x.textContent = '×';
+    sec.querySelector('.nl-card').appendChild(x); ov.appendChild(sec); D.body.appendChild(ov);
+    var prevFocus = D.activeElement;
+    function close() { var st = nlpState() || {}; st.t0 = st.t0 || Date.now(); st.closed = true; nlpMem = st; nlpState(st); if (ov.parentNode) ov.parentNode.removeChild(ov); D.removeEventListener('keydown', onKey); try { prevFocus && prevFocus.focus && prevFocus.focus(); } catch (e) {} }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    x.addEventListener('click', close); ov.addEventListener('click', function (e) { if (e.target === ov) close(); }); D.addEventListener('keydown', onKey);
+    nlWire(sec, H, 'sub', { title: P.title, text: P.text, scroll: false, onSubscribed: function () { var st = nlpState() || {}; st.closed = true; nlpMem = st; nlpState(st); setTimeout(function () { if (ov.parentNode) close(); }, 2600); } });
+    var em = sec.querySelector('input[type=email]'); if (em) setTimeout(function () { try { em.focus({ preventScroll: true }); } catch (e) {} }, 120);
+  }
+
+  /* ---------- QR-játékok kártyái az „Ismeretterjesztő játékok” rácsban (a qr/index.js jegyzékből) ---------- */
+  function buildQrCards() {
+    var Q = W.GY_QR, grid = D.getElementById('game-grid'); if (!Q || !Array.isArray(Q.games) || !grid) return;
+    Q.games.forEach(function (g) {
+      if (!g || !g.card || g.active === false || !/^[a-z0-9]{4,20}$/.test(String(g.id || '')) || D.querySelector('[data-qrcard="' + g.id + '"]')) return;
+      var a = D.createElement('a'); a.className = 'card'; a.setAttribute('data-card', 'qr-' + g.id); a.setAttribute('data-qrcard', g.id); a.setAttribute('data-cat', 'kviz video gyerek'); a.href = 'qrjatek.html?e=' + encodeURIComponent(g.id);
+      a.innerHTML = '<div class="icon"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="4" fill="none" stroke="#365a7d" stroke-width="4"/><rect x="36" y="8" width="20" height="20" rx="4" fill="none" stroke="#365a7d" stroke-width="4"/><rect x="8" y="36" width="20" height="20" rx="4" fill="none" stroke="#365a7d" stroke-width="4"/><rect x="14" y="14" width="8" height="8" rx="2" fill="#2E7D32"/><rect x="42" y="14" width="8" height="8" rx="2" fill="#2E7D32"/><rect x="14" y="42" width="8" height="8" rx="2" fill="#2E7D32"/><rect x="38" y="38" width="7" height="7" rx="1.5" fill="#365a7d"/><rect x="49" y="38" width="7" height="7" rx="1.5" fill="#365a7d"/><rect x="38" y="49" width="7" height="7" rx="1.5" fill="#365a7d"/><rect x="49" y="49" width="7" height="7" rx="1.5" fill="#2E7D32"/></svg></div><h2></h2><p></p><span class="arrow">Belépés a játékba <svg class="ico ico-arrow-right"><use href="#ico-arrow-right"></use></svg></span>';
+      a.querySelector('h2').textContent = str(g.title, 'QR-játék', 80); a.querySelector('p').textContent = str(g.desc, 'Keresd meg a QR-kódokat, és oldd meg a feladatokat!', 300);
+      grid.appendChild(a);
+    });
+  }
+
+  function ensureQrLegal() {
+    var Q = W.GY_QR; if (!Q || !Array.isArray(Q.games) || !Q.games.length) return;
+    var el = D.getElementById('gy-legal'); if (!el || el.getAttribute('data-legal') !== 'adatkezeles' || D.getElementById('qr-jatek')) return;
+    var h2s = el.querySelectorAll('h2'), mod = null, k;
+    for (k = h2s.length - 1; k >= 0; k--) if (/módosítása/i.test(h2s[k].textContent)) { mod = h2s[k]; break; }
+    var num = mod ? (parseInt(mod.textContent, 10) || h2s.length) : h2s.length + 1;
+    var sec = D.createElement('div'); sec.innerHTML = '<h2 id="qr-jatek">' + num + '. QR-játék (ismeretterjesztő, nyereményjellegű játék)</h2>' +
+      '<p><strong>Mire szolgál?</strong> A gyógyszertár időszakos, ismeretterjesztő QR-játékokat indíthat: a játékos QR-kódok beolvasásával vagy a 6 jegyű játékkód megadásával lép be, feladatokat old meg, és a végén eredmény-kódot (QR) kap, amelyet a gyógyszertárban érvényesíthet.</p>' +
+      '<p><strong>Kezelt adatok.</strong> <em>A készüléken (localStorage):</em> a játék haladása és eredménye (<code>gy_qr_s_…</code> elem), valamint a részvétel ténye és az eredmény-kód azonosítója (<code>gy_qr_done_…</code> elem). <em>A szerveren (Google Firebase / Cloud Firestore):</em> a játék végén egy véletlenszerűen generált, nem azonosító kód, a játék azonosítója, az elért pontszámok és az időpont; <strong>név, e-mail-cím, IP-cím vagy egyéb azonosító nem kerül rögzítésre</strong>. Az eredmény-kód érvényesítésekor a kód „felhasznált” állapota és időpontja kerül rögzítésre; ha a munkatárs az újrajátszást engedélyezi, az engedély ténye a kód azonosítójához kötve tárolódik.</p>' +
+      '<p><strong>Cél és jogalap.</strong> A játék működtetése és a készüléken tárolt haladás: a játékos által kért szolgáltatás nyújtása (GDPR 6. cikk (1) bekezdés b) pont, illetve az elektronikus hírközlésről szóló törvény szerint a kért szolgáltatáshoz feltétlenül szükséges tárolás). A szabályos részvétel (egy készülék – egy részvétel) és az eredmény-kód egyszeri érvényesítésének biztosítása: jogos érdek (GDPR 6. cikk (1) bekezdés f) pont); az adatok személyazonosításra nem alkalmasak.</p>' +
+      '<p><strong>Kamera.</strong> A beépített QR-olvasó a készülék kameráját a beolvasás idejére használja; a kép nem kerül ki a készülékről, nem tároljuk. A kamera használatát a böngésző külön engedélyhez köti; az olvasó helyett a 6 jegyű kód is megadható.</p>' +
+      '<p><strong>Megőrzés, törlés.</strong> A készüléken tárolt adatokat a böngésző adatainak törlésével bármikor törölheti (ekkor a részvétel ténye is törlődik, a szerveren lévő pontszám-rekord azonban névtelen marad). A szerveren tárolt névtelen eredmény-rekordok a játék lezárását követően, legfeljebb 12 hónapig maradnak meg, majd törlődnek.</p>' +
+      '<p><strong>Címzettek.</strong> <em>Google Ireland Limited / Google LLC</em> (Firebase / Cloud Firestore) – az eredmény-rekord tárolása; harmadik országba történő továbbítás jogalapja az EU–USA adatvédelmi keretrendszer, ennek hiányában általános szerződési feltételek.</p>' +
+      '<p><strong>Gyermekek.</strong> A játék ismeretterjesztő; 16 év alattiak szülői, gondviselői felügyelet mellett játsszanak.</p>' +
+      '<p><strong>Az Ön jogai.</strong> Az „Az Ön jogai” pontban felsorolt jogok a QR-játék adatkezelésére is vonatkoznak; mivel a szerveren tárolt rekord nem azonosít személyt, a hozzáférés, helyesbítés vagy törlés csak az eredmény-kód felmutatásával teljesíthető.</p>';
+    if (mod) mod.parentNode.insertBefore(sec, mod); else el.appendChild(sec);
+    while (sec.firstChild) { sec.parentNode.insertBefore(sec.firstChild, sec); } sec.parentNode.removeChild(sec);
+    if (mod) mod.textContent = mod.textContent.replace(/^\s*\d+\./, (num + 1) + '.');
+    Array.prototype.forEach.call(el.querySelectorAll('table'), function (t) {
+      var th = t.querySelector('th'), hh = th ? th.textContent.trim() : '';
+      if (hh === 'Funkció') t.insertAdjacentHTML('beforeend', '<tr><td>QR-játék</td><td>A játék haladása és eredménye; a részvétel ténye és az eredmény-kód azonosítója (a szabályos részvétel ellenőrzéséhez); csak a játék használatakor jön létre</td><td>localStorage (<code>gy_qr_s_…</code>, <code>gy_qr_done_…</code>), a törlésig</td></tr>');
+      if (hh === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ireland Limited / Google LLC (Firebase)</td><td>Adatfeldolgozó – a QR-játék névtelen eredmény-rekordjainak tárolása (csak a játék befejezésekor)</td><td>Véletlen kód, pontszámok, időpont; személyazonosításra nem alkalmas</td></tr>');
+    });
+    if (W.location.hash === '#qr-jatek') { var tg = D.getElementById('qr-jatek'); if (tg && tg.scrollIntoView) setTimeout(function () { tg.scrollIntoView(); }, 50); }
   }
   function $q(s, r) { return (r || D).querySelector(s); }
   function ensureNlLegal() {
@@ -772,6 +864,9 @@
     var sec = D.createElement('div'); sec.innerHTML = '<h2 id="hirlevel">' + num + '. Hírlevél (feliratkozás, gazdasági reklám)</h2>' +
       '<p><strong>Cél.</strong> A hírlevélre feliratkozók tájékoztatása a gyógyszertár akcióiról, szolgáltatásairól, híreiről és egészségügyi tájékoztató jellegű tartalmairól. A hírlevél <strong>gazdasági reklámot</strong> is tartalmazhat.</p>' +
       '<p><strong>Kezelt adatok.</strong> A megadott e-mail-cím, a feliratkozás időpontja és a hozzájárulási nyilatkozat szövegének verziószáma. Más személyes adatot (pl. nevet) nem kérünk. A hírlevelekben <strong>nincs követőpixel és nyomkövető hivatkozás</strong>, IP-címet nem rögzítünk, a feliratkozás sütit és helyi tárolást nem használ.</p>' +
+      (C.hirlevel && C.hirlevel.welcome ? '<p><strong>Automatikus üzenet.</strong> Feliratkozás után a megadott címre egyszeri, automatikus üdvözlő (visszaigazoló) e-mailt küldünk, amely a feliratkozás megtörténtéről és a leiratkozás módjáról tájékoztat. Ehhez a cím tárolását és a levél kiküldését végző szolgáltatók (Google) a fent leírt módon járnak el; további adatot nem kezelünk.</p>' : '') +
+      (C.hirlevel && C.hirlevel.popup && C.hirlevel.popup.enabled ? '<p><strong>Felugró feliratkozási panel.</strong> Az oldal egy beállított idő elteltével felugró panelen is felkínálja a feliratkozást. A panel időzítéséhez és ahhoz, hogy a bezárása után ne jelenjen meg újra, a böngésző munkamenet-tárolója (<code>sessionStorage</code>, <code>gy_nlp</code> elem: az első megnyitás időpontja és a bezárás ténye) egy technikai értéket tárol; ez nem azonosít, nem követ, és a lap/ablak bezárásakor törlődik. A panelen a feliratkozás ugyanúgy hozzájáruláson alapul, mint az oldal alján.</p>' : '') +
+      '<p><strong>Időzített kiküldés.</strong> A hírlevelek az adatkezelő által meghatározott időpontban is kiküldhetők; ez az adatkezelés körét nem változtatja.</p>' +
       '<p><strong>Jogalap.</strong> GDPR 6. cikk (1) bekezdés a) pont – az Ön hozzájárulása, amelyet a feliratkozási űrlap jelölőnégyzetének bejelölésével és a „Feliratkozom” gomb megnyomásával ad meg; gazdasági reklám küldéséhez a gazdasági reklámtevékenység alapvető feltételeiről és egyes korlátairól szóló 2008. évi XLVIII. törvény (Grt.) 6. §-a szerinti előzetes, egyértelmű és kifejezett hozzájárulás. Hírlevelet kizárólag olyan személynek küldünk, aki feliratkozott.</p>' +
       '<p><strong>A hozzájárulás visszavonása, leiratkozás.</strong> Bármikor, indoklás nélkül, ingyenesen: a weboldal Hírlevél paneljén a „Már feliratkozott, és leiratkozna?” hivatkozással, a hírlevél láblécében lévő leiratkozási hivatkozással, vagy e-mailben a Kapcsolat szekcióban megadott címen. Leiratkozáskor az e-mail-címet a hírlevél-listáról azonnal töröljük. A visszavonás nem érinti a visszavonás előtti adatkezelés jogszerűségét (GDPR 7. cikk (3) bekezdés).</p>' +
       '<p><strong>Címzettek, adatfeldolgozók.</strong> <em>Google Ireland Limited / Google LLC</em> – a feliratkozói lista tárolása (Firebase / Cloud Firestore) és a hírlevelek kiküldése (Gmail / Google Workspace). Az adatokhoz az adatkezelő megbízott munkatársai férnek hozzá; a címeket más célra nem használjuk, harmadik félnek nem adjuk át.</p>' +
@@ -784,7 +879,8 @@
     if (mod) mod.textContent = mod.textContent.replace(/^\s*\d+\./, (num + 1) + '.');
     Array.prototype.forEach.call(el.querySelectorAll('table'), function (t) {
       var th = t.querySelector('th'), h = th ? th.textContent.trim() : '';
-      if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ireland Limited / Google LLC (Firebase, Gmail)</td><td>Adatfeldolgozó – a hírlevél-feliratkozók e-mail-címének tárolása és a hírlevelek kiküldése (csak feliratkozás esetén)</td><td>E-mail-cím, feliratkozás időpontja, hozzájárulás-verzió</td></tr>');
+      if (h === 'Funkció' && C.hirlevel && C.hirlevel.popup && C.hirlevel.popup.enabled) t.insertAdjacentHTML('beforeend', '<tr><td>Felugró hírlevél-panel</td><td>Az első megnyitás időpontja és a panel bezárásának ténye (a panel időzítéséhez, az ismételt megjelenés elkerüléséhez); nem azonosít</td><td>sessionStorage (<code>gy_nlp</code>), a lap/ablak bezárásáig</td></tr>');
+if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ireland Limited / Google LLC (Firebase, Gmail)</td><td>Adatfeldolgozó – a hírlevél-feliratkozók e-mail-címének tárolása és a hírlevelek kiküldése (csak feliratkozás esetén)</td><td>E-mail-cím, feliratkozás időpontja, hozzájárulás-verzió</td></tr>');
     });
     if (W.location.hash === '#hirlevel') { var tg = D.getElementById('hirlevel'); if (tg && tg.scrollIntoView) setTimeout(function () { tg.scrollIntoView(); }, 50); }
   }
@@ -877,6 +973,8 @@
     D.documentElement.classList.add('gy-ready');
     try { footerCredit(); } catch (e) {}
     try { buildNewsletter(); } catch (e) {}
+    try { setupNlPopup(); } catch (e) {}
+    try { buildQrCards(); } catch (e) {}
     try { applyMenu(); } catch (e) {}
     try { badgeInit(); } catch (e) {}
     try { setupAi(); } catch (e) {}
@@ -889,6 +987,7 @@
     try { renderLegal(); } catch (e) {}
     try { ensureAiLegal(); } catch (e) {}
     try { ensureNlLegal(); } catch (e) {}
+    try { ensureQrLegal(); } catch (e) {}
     try { renderBlog(); } catch (e) {}
     try { renderNews(); extNow(); } catch (e) {}
     try { renderHoursTable(); } catch (e) {}

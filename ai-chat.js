@@ -68,6 +68,7 @@
     flush();
   }
   function loadPages() {
+    if (WURL() && !S.ok) return;   // hozzájárulásig nem töltünk be további tartalmat
     if (loading) return; loading = true;
     try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
     var i = 0, here = (W.location.pathname.split('/').pop() || 'index.html');
@@ -191,7 +192,7 @@
     return p.slice(0, 15000);
   }
   function ask(c, q) {
-    var u = WURL(); if (!u || !W.fetch) return Promise.resolve(null);
+    var u = WURL(); if (!u || !W.fetch || !S.ok) return Promise.resolve(null);   // hozzájárulás nélkül nincs külső küldés
     var ac = W.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ac) ac.abort(); }, 22000);
     var h = c.msgs.filter(function (m) { return m.r === 'u' || m.r === 'a'; }).slice(-12).map(function (m) { return { role: m.r === 'u' ? 'user' : 'model', text: m.t }; });
     return W.fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', referrerPolicy: 'no-referrer', signal: ac ? ac.signal : undefined, body: JSON.stringify({ system: sysPrompt(q, c), history: h, message: q }) })
@@ -267,7 +268,7 @@
       else rich(b, m.t);
       ms.appendChild(b);
       if (m.l && m.l.length) { var lk = E('div', 'lk'); m.l.slice(0, 3).forEach(function (x) { if (!/^[a-z0-9\-]+\.html(#[a-z0-9\-]+)?$/i.test(x.u)) return; var a = E('a', 'lb', x.t); a.href = x.u; a.addEventListener('click', function () { var pg = (W.location.pathname.split('/').pop() || 'index.html'); if (x.u.split('#')[0] === pg || (pg === '' && x.u.indexOf('index.html') === 0)) close(); }); lk.appendChild(a); }); ms.appendChild(lk); }
-      if (i === c.msgs.length - 1 && m.f && m.f.length) { var f = E('div', 'fu'); m.f.slice(0, 3).forEach(function (q) { var x = E('button', '', q); x.type = 'button'; x.onclick = function () { send(q); }; f.appendChild(x); }); ms.appendChild(f); }
+      if (i === c.msgs.length - 1 && m.f && m.f.length && (!WURL() || S.ok)) { var f = E('div', 'fu'); m.f.slice(0, 3).forEach(function (q) { var x = E('button', '', q); x.type = 'button'; x.onclick = function () { send(q); }; f.appendChild(x); }); ms.appendChild(f); }
     });
     ms.scrollTop = ms.scrollHeight;
     var needOk = !!WURL() && !S.ok;
@@ -290,8 +291,10 @@
     cs.appendChild(ul);
   }
   var busy = false;
+  function consentOk() { return !WURL() || !!S.ok; }
   function send(q) {
-    q = String(q || '').trim(); if (!q || busy) return; var c = cur() || newConv(); inp.value = '';
+    q = String(q || '').trim(); if (!q || busy) return;
+    if (!consentOk()) { render(); return; }   // hozzájárulás nélkül semmilyen üzenet nem indulhat (gombról sem) var c = cur() || newConv(); inp.value = '';
     for (var i = 0; i < PII.length; i++) if (PII[i][0].test(q)) { c.msgs.push({ r: 'w', t: '⚠️ A szövegben ' + PII[i][1] + ' látok. Kérem, ne adjon meg személyes adatot: az üzenetet nem küldtem el.' }); save(); render(); return; }
     var f = formal(c, q);
     if (health(q)) { c.msgs.push({ r: 'u', t: q }); c.msgs.push({ r: 'a', t: 'Megértem, hogy fontos kérdés, de betegségekről, tünetekről, gyógyszerekről és adagolásról nem adhatok tájékoztatást. 🩺 ' + (f ? 'Kérdezze meg' : 'Kérdezd meg') + ' kezelőorvosát vagy gyógyszerészeinket – ők személyre szabottan tudnak segíteni.' + (str((G().contact || C.contact || {}).phone) ? ' Telefon: ' + str((G().contact || C.contact).phone) + '.' : ''), f: ['Mikor vagytok nyitva?'], l: linksFor(q, '', true) }); save(); render(); return; }
@@ -318,7 +321,7 @@
     root.appendChild(box); D.body.appendChild(root);
     ms = $('#gyai-ms', box); cs = $('#gyai-cs', box); okBox = $('#gyai-ok', box); inp = $('input', box); sendBtn = $('.sd', box);
     $('#gyai-x', box).onclick = close; $('#gyai-l', box).onclick = function () { if (cs.classList.contains('o')) cs.classList.remove('o'); else { list(); cs.classList.add('o'); } };
-    $('#gyai-ok-b', box).onclick = function () { S.ok = Date.now(); save(); render(); setTimeout(function () { inp.focus(); }, 50); };
+    $('#gyai-ok-b', box).onclick = function () { S.ok = Date.now(); save(); render(); setTimeout(function () { inp.focus(); }, 50); setTimeout(loadPages, 300); };
     $('form', box).onsubmit = function (e) { e.preventDefault(); send(inp.value); };
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('o')) close(); });
     var nr = (C.receptek || []).length; if (nr) BASEQA.push({ q: 'Hol találok recepteket?', k: 'recept, receptek, főzés, sütés, étel, hozzávaló, ebéd, vacsora', a: 'A **Receptek** oldalunkon ' + nr + ' recept található – nézzen be, és válogasson! 🍲' });
