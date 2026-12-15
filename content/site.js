@@ -1430,7 +1430,16 @@ window.GY_CONTENT = {
   }
  ],
  "dokumentumtarV": 2,
- "hirdetesek": [],
+ "hirdetesek": [
+  {
+   "src": "hirdetesek/AD1.jpg",
+   "href": "receptek.html",
+   "alt": "Receptgyűjtemény-egészséges és diétás receptek",
+   "from": "",
+   "to": "",
+   "newTab": false
+  }
+ ],
  "stats": {
   "mode": "firestore",
   "firebase": {
@@ -1438,5 +1447,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797364215000
+ "rev": 1797364396509
 };
