@@ -970,9 +970,15 @@ window.GY_CONTENT = {
    "title": "Üdvözöljük oldalunkon!",
    "date": "2026-02-02",
    "text": "Elindult a Gondviselés Gyógyszertár megújult weboldala. Itt mindig megtalálja aktuális híreinket és akcióinkat.",
-   "images": [],
-   "refs": [],
-   "sizes": [],
+   "images": [
+    "kepek/hirek/udvozoljuk.jpg"
+   ],
+   "refs": [
+    "kepek/hirek/udvozoljuk.jpg"
+   ],
+   "sizes": [
+    100
+   ],
    "fbUrl": "",
    "fbLabel": "",
    "fbHide": false,
@@ -1432,5 +1438,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797363846270
+ "rev": 1797364215000
 };
