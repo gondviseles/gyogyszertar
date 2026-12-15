@@ -1,2 +1,1 @@
-/* A QR-játékok közzétett jegyzéke – az admin „QR-játékok” fülének Közzététel gombja írja felül. */
-window.GY_QR = {"rev":"0","games":[]};
+window.GY_QR = {"rev":"1797378855073","fb":{"projectId":"gondviseles-web-admin","apiKey":"AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"},"games":[{"id":"p4sobtfi","ch":"4f1b7121532ad256746c64786a6c192dcb834abb0e412101b0edfb4e2a1779bd","title":"100 éves Jubileumi kvíz Játék-Gondviselés Gyógyszertár, Orgovány","desc":"","card":true,"active":true}]};
