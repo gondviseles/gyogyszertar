@@ -992,7 +992,146 @@ window.GY_CONTENT = {
   }
  ],
  "rendkivuli": [],
- "szinezok": [],
+ "szinezok": [
+  {
+   "id": "1",
+   "title": "Gyógyszertári laboratórium",
+   "full": "szinezok/1.jpg",
+   "thumb": "szinezok/1-t.jpg"
+  },
+  {
+   "id": "2",
+   "title": "A gyógyszertár pultjánál",
+   "full": "szinezok/2.jpg",
+   "thumb": "szinezok/2-t.jpg"
+  },
+  {
+   "id": "3",
+   "title": "Patikai kincsestár",
+   "full": "szinezok/3.jpg",
+   "thumb": "szinezok/3-t.jpg"
+  },
+  {
+   "id": "4",
+   "title": "Gyógynövénykert",
+   "full": "szinezok/4.jpg",
+   "thumb": "szinezok/4-t.jpg"
+  },
+  {
+   "id": "5",
+   "title": "Gyógyszeres kupac",
+   "full": "szinezok/5.jpg",
+   "thumb": "szinezok/5-t.jpg"
+  },
+  {
+   "id": "6",
+   "title": "Elsősegély a gyógyszertárban",
+   "full": "szinezok/6.jpg",
+   "thumb": "szinezok/6-t.jpg"
+  },
+  {
+   "id": "7",
+   "title": "Orvosos játék",
+   "full": "szinezok/7.jpg",
+   "thumb": "szinezok/7-t.jpg"
+  },
+  {
+   "id": "8",
+   "title": "Levendulacsokor",
+   "full": "szinezok/8.jpg",
+   "thumb": "szinezok/8-t.jpg"
+  },
+  {
+   "id": "9",
+   "title": "Vitamindús gyümölcsök",
+   "full": "szinezok/9.jpg",
+   "thumb": "szinezok/9-t.jpg"
+  },
+  {
+   "id": "10",
+   "title": "A gyógyszerészet jelképe",
+   "full": "szinezok/10.jpg",
+   "thumb": "szinezok/10-t.jpg"
+  },
+  {
+   "id": "11",
+   "title": "Elsősegélydoboz",
+   "full": "szinezok/11.jpg",
+   "thumb": "szinezok/11-t.jpg"
+  },
+  {
+   "id": "12",
+   "title": "Kerékpáros kirándulás",
+   "full": "szinezok/12.jpg",
+   "thumb": "szinezok/12-t.jpg"
+  },
+  {
+   "id": "13",
+   "title": "Esti olvasás",
+   "full": "szinezok/13.jpg",
+   "thumb": "szinezok/13-t.jpg"
+  },
+  {
+   "id": "14",
+   "title": "Margarétacsokor",
+   "full": "szinezok/14.jpg",
+   "thumb": "szinezok/14-t.jpg"
+  },
+  {
+   "id": "15",
+   "title": "Patikánk utcafrontja",
+   "full": "szinezok/15.jpg",
+   "thumb": "szinezok/15-t.jpg"
+  },
+  {
+   "id": "16",
+   "title": "Repülő gyógyszerészjelvény",
+   "full": "szinezok/16.jpg",
+   "thumb": "szinezok/16-t.jpg"
+  },
+  {
+   "id": "17",
+   "title": "Gőzölgő gyógytea",
+   "full": "szinezok/17.jpg",
+   "thumb": "szinezok/17-t.jpg"
+  },
+  {
+   "id": "18",
+   "title": "Úton a mentő",
+   "full": "szinezok/18.jpg",
+   "thumb": "szinezok/18-t.jpg"
+  },
+  {
+   "id": "19",
+   "title": "Erdei tündér",
+   "full": "szinezok/19.jpg",
+   "thumb": "szinezok/19-t.jpg"
+  },
+  {
+   "id": "20",
+   "title": "Gyógyvizes forrás",
+   "full": "szinezok/20.jpg",
+   "thumb": "szinezok/20-t.jpg"
+  },
+  {
+   "id": "21",
+   "title": "Forrásvidék",
+   "full": "szinezok/21.jpg",
+   "thumb": "szinezok/21-t.jpg"
+  },
+  {
+   "id": "22",
+   "title": "Kézmosás",
+   "full": "szinezok/22.jpg",
+   "thumb": "szinezok/22-t.jpg"
+  },
+  {
+   "id": "23",
+   "title": "Fogmosás",
+   "full": "szinezok/23.jpg",
+   "thumb": "szinezok/23-t.jpg"
+  }
+ ],
  "szovegek": {},
  "velemenyek": [
   {
@@ -1293,5 +1432,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797363504143
+ "rev": 1797363686385
 };
