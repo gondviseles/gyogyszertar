@@ -1366,7 +1366,7 @@ window.GY_CONTENT = {
   "welcome": true,
   "popup": {
    "enabled": true,
-   "delay": 3,
+   "delay": 120,
    "title": "",
    "text": ""
   },
@@ -1462,5 +1462,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797383312223
+ "rev": 1797383443772
 };
