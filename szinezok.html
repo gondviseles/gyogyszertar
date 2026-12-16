@@ -133,6 +133,8 @@
   .modal-actions { display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
   .modal-btn { border:0; border-radius:50px; padding:10px 20px; font-weight:700; font-size:0.9rem; cursor:pointer; }
   .modal-btn.download { background:var(--green); color:#fff; }
+  .modal-btn.print { background:#365a7d; color:#fff; }
+  .modal-btn:disabled { opacity:.6; cursor:wait; }
   .modal-btn.close { background:#eceff1; color:#333; }
  /* ============ iOS PWA – "Liquid Glass" téma ============
            KIZÁRÓLAG akkor aktív, ha a html elem "ios-pwa-glass" osztályt kap
@@ -364,6 +366,7 @@ h1 .ico, h2 .ico, h3 .ico { vertical-align:-0.14em; margin-right:2px; }
     <div id="modal-img-holder"></div>
     <div class="modal-actions">
       <button class="modal-btn download" id="modal-download"><svg class="ico ico-download"><use href="#ico-download"></use></svg> Letöltés</button>
+      <button class="modal-btn print" id="modal-print"><svg class="ico ico-print"><use href="#ico-print"></use></svg> Nyomtatás</button>
       <button class="modal-btn close" id="modal-close">Bezárás</button>
     </div>
   </div>
@@ -388,6 +391,7 @@ h1 .ico, h2 .ico, h3 .ico { vertical-align:-0.14em; margin-right:2px; }
   </div>
 </footer>
 
+<script src="qr-gen.min.js?v=1"></script>
 <script>
 const PAGES_DEFAULT = [{"id": "1", "title": "Gyógyszertári laboratórium", "full": "szinezok/1.jpg", "thumb": "szinezok/1-t.jpg"}, {"id": "2", "title": "A gyógyszertár pultjánál", "full": "szinezok/2.jpg", "thumb": "szinezok/2-t.jpg"}, {"id": "3", "title": "Patikai kincsestár", "full": "szinezok/3.jpg", "thumb": "szinezok/3-t.jpg"}, {"id": "4", "title": "Gyógynövénykert", "full": "szinezok/4.jpg", "thumb": "szinezok/4-t.jpg"}, {"id": "5", "title": "Gyógyszeres kupac", "full": "szinezok/5.jpg", "thumb": "szinezok/5-t.jpg"}, {"id": "6", "title": "Elsősegély a gyógyszertárban", "full": "szinezok/6.jpg", "thumb": "szinezok/6-t.jpg"}, {"id": "7", "title": "Orvosos játék", "full": "szinezok/7.jpg", "thumb": "szinezok/7-t.jpg"}, {"id": "8", "title": "Levendulacsokor", "full": "szinezok/8.jpg", "thumb": "szinezok/8-t.jpg"}, {"id": "9", "title": "Vitamindús gyümölcsök", "full": "szinezok/9.jpg", "thumb": "szinezok/9-t.jpg"}, {"id": "10", "title": "A gyógyszerészet jelképe", "full": "szinezok/10.jpg", "thumb": "szinezok/10-t.jpg"}, {"id": "11", "title": "Elsősegélydoboz", "full": "szinezok/11.jpg", "thumb": "szinezok/11-t.jpg"}, {"id": "12", "title": "Kerékpáros kirándulás", "full": "szinezok/12.jpg", "thumb": "szinezok/12-t.jpg"}, {"id": "13", "title": "Esti olvasás", "full": "szinezok/13.jpg", "thumb": "szinezok/13-t.jpg"}, {"id": "14", "title": "Margarétacsokor", "full": "szinezok/14.jpg", "thumb": "szinezok/14-t.jpg"}, {"id": "15", "title": "Patikánk utcafrontja", "full": "szinezok/15.jpg", "thumb": "szinezok/15-t.jpg"}, {"id": "16", "title": "Repülő gyógyszerészjelvény", "full": "szinezok/16.jpg", "thumb": "szinezok/16-t.jpg"}, {"id": "17", "title": "Gőzölgő gyógytea", "full": "szinezok/17.jpg", "thumb": "szinezok/17-t.jpg"}, {"id": "18", "title": "Úton a mentő", "full": "szinezok/18.jpg", "thumb": "szinezok/18-t.jpg"}, {"id": "19", "title": "Erdei tündér", "full": "szinezok/19.jpg", "thumb": "szinezok/19-t.jpg"}, {"id": "20", "title": "Gyógyvizes forrás", "full": "szinezok/20.jpg", "thumb": "szinezok/20-t.jpg"}, {"id": "21", "title": "Forrásvidék", "full": "szinezok/21.jpg", "thumb": "szinezok/21-t.jpg"}, {"id": "22", "title": "Kézmosás", "full": "szinezok/22.jpg", "thumb": "szinezok/22-t.jpg"}, {"id": "23", "title": "Fogmosás", "full": "szinezok/23.jpg", "thumb": "szinezok/23-t.jpg"}];
 const PAGES = (window.GY && GY.colorings && GY.colorings()) || PAGES_DEFAULT;
@@ -396,6 +400,7 @@ const LOGO_B64 = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBg
 
 const FOOTER_TEXT = "A színezők letölthetők a gyógyszertár honlapjáról.";
 const FOOTER_NAME = "Gondviselés Gyógyszertár";
+const FOOTER_QR_URL = "https://gyogyszertarorgovany.hu/szinezok.html";
 const FOOTER_CONTACT = (window.GY ? GY.footerContact() : ["6077 Orgovány, Kossuth Lajos u. 65.", "Tel.: +36 76 591 020 · gyogyszertar76@gmail.com", "gyogyszertarorgovany.hu"]);
 
 function fullSrc(id) { return PAGES.find(function(p){ return p.id === id; }).full; }
@@ -478,7 +483,8 @@ function buildDownloadCanvas(page) {
           const footTop = H - M - FH;
           const logoS = FH - 4;
           const textX = M + logoS + 18;
-          const textW = W - M - textX;
+          const qrS = FH - 8;                            // QR-kód mérete a lábléc jobb szélén
+          const textW = W - M - textX - qrS - 14;
 
           const canvas = document.createElement('canvas');
           canvas.width = Math.round(W * S);
@@ -540,6 +546,27 @@ function buildDownloadCanvas(page) {
             ty += 16;
           });
 
+          // QR-kód jobbra (a színezők oldalára mutat)
+          try {
+            const qr = qrcode(0, 'M');
+            qr.addData(FOOTER_QR_URL, 'Byte');
+            qr.make();
+            const n = qr.getModuleCount();
+            const cell = Math.floor(qrS * S / n) / S;     // egész képpontnyi négyzetek: élesen, hibátlanul olvasható
+            const qSize = cell * n;
+            const qx = W - M - qSize, qy = footTop + (FH - qSize) / 2;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(qx - 3, qy - 3, qSize + 6, qSize + 6);
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < n; r++) {
+              for (let c = 0; c < n; c++) {
+                if (qr.isDark(r, c)) {
+                  ctx.fillRect(qx + c * cell, qy + r * cell, cell, cell);
+                }
+              }
+            }
+          } catch (qrErr) { /* ha a QR nem készül el, a színező akkor is elkészül */ }
+
           resolve(canvas);
         } catch (err) { reject(err); }
       };
@@ -550,6 +577,56 @@ function buildDownloadCanvas(page) {
     img.src = fullSrc(page.id);
   });
 }
+
+const modalPrintBtn = document.getElementById('modal-print');
+
+// Nyomtatás: a kész lapot (lábléccel, QR-kóddal) egy rejtett keretben nyomtatjuk.
+// Ha a böngésző ezt nem engedi, új lapon nyitjuk meg a képet nyomtatásra.
+function printDataUrl(dataUrl) {
+  const css = '@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}img{display:block;width:210mm;height:296mm}';
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Színező</title><style>' + css + '</style></head><body><img src="' + dataUrl + '"></body></html>';
+  return new Promise(function(resolve, reject){
+    try {
+      const f = document.createElement('iframe');
+      f.setAttribute('aria-hidden', 'true');
+      f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;';
+      document.body.appendChild(f);
+      const d = f.contentWindow.document;
+      d.open(); d.write(html); d.close();
+      const img = d.querySelector('img');
+      const go = function(){
+        try {
+          f.contentWindow.focus();
+          f.contentWindow.print();
+          resolve();
+        } catch (e) { reject(e); }
+        setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 60000);
+      };
+      if (img.complete) setTimeout(go, 150); else { img.onload = function(){ setTimeout(go, 150); }; img.onerror = function(){ reject(new Error('A kép nem tölthető be.')); }; }
+    } catch (e) { reject(e); }
+  }).catch(function(){
+    const w = window.open('', '_blank');
+    if (!w) throw new Error('A böngésző letiltotta az új lapot. Engedélyezze a felugró ablakot, vagy használja a Letöltés gombot, és nyomtassa ki a letöltött képet.');
+    w.document.open();
+    w.document.write(html.replace('</body>', '<script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script></body>'));
+    w.document.close();
+  });
+}
+
+modalPrintBtn.addEventListener('click', async function(){
+  if (!activePage) return;
+  modalPrintBtn.disabled = true;
+  const originalText = modalPrintBtn.innerHTML;
+  modalPrintBtn.innerHTML = '<svg class="ico ico-spinner"><use href="#ico-spinner"></use></svg> Készül...';
+  try {
+    const canvas = await buildDownloadCanvas(activePage);
+    await printDataUrl(canvas.toDataURL('image/png'));
+  } catch (err) {
+    alert('Hiba történt a nyomtatás előkészítésekor.\n\nRészletek: ' + (err && err.message ? err.message : err));
+  }
+  modalPrintBtn.disabled = false;
+  modalPrintBtn.innerHTML = originalText;
+});
 
 modalDownloadBtn.addEventListener('click', async function(){
   if (!activePage) return;

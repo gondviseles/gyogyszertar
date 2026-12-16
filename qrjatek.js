@@ -114,7 +114,7 @@
       if (viaStart) { ST.entered = true; save(); }
       if (taskId) {
         var t = byId(taskId); if (!t) return viewMsg('Ismeretlen feladat', 'Ez a feladat-kód nem tartozik a játékhoz.');
-        if (!ST.entered && !G.allowDirect) return viewEntry('Ehhez a játékhoz előbb az indító QR-kódot kell beolvasnod, vagy meg kell adnod a 6 jegyű játékkódot.', id);
+        if (!ST.entered && !G.allowDirect && !G.seq) return viewEntry('Ehhez a játékhoz előbb az indító QR-kódot kell beolvasnod, vagy meg kell adnod a 6 jegyű játékkódot.', id);
         if (!ST.entered) { ST.entered = true; save(); }
         if (!ST.started) { ST.started = true; save(); }
         tstate(taskId).found = true; save(); return viewTask(taskId);
@@ -125,14 +125,21 @@
   function byId(tid) { for (var i = 0; i < G.tasks.length; i++) if (G.tasks[i].id === tid) return G.tasks[i]; return null; }
   function viewMsg(t, m) { setView('msg'); showRulesBtn(false); var s = clear(stage); s.appendChild(head(t)); var c = E('div', 'qj-card qj-center'); c.appendChild(E('p', '', m)); c.appendChild(btn('Vissza a kezdőlapra', 'primary', function () { viewEntry(); })); s.appendChild(c); }
 
+  /* „egyesével” mód (G.seq): a feladatok QR nélkül, sorban is megnyithatók */
+  function nextPending(fromId) {
+    var i0 = fromId ? G.tasks.indexOf(byId(fromId)) : -1, n = G.tasks.length;
+    for (var k = 1; k <= n; k++) { var t = G.tasks[(i0 + k) % n]; if (t.id !== fromId && tstate(t.id).st === 'new') return t; }
+    return null;
+  }
+
   function viewLobby() {
     setView('lobby'); showRulesBtn(true);
     var s = clear(stage); s.appendChild(head(G.title, G.desc));
     var c = E('div', 'qj-card');
     c.appendChild(E('h2', '', G.tasks.length + ' feladat vár rád'));
-    var ul = E('ul', 'qj-list'); ['Olvasd be a feladat-QR-kódokat – megjelenik a kérdés.', 'Rossz válasz után újra próbálkozhatsz, de a feladatot ki is hagyhatod.', 'A végén kapott QR-kóddal érvényesítheted az eredményed a gyógyszertárban.'].forEach(function (x) { ul.appendChild(E('li', '', x)); }); c.appendChild(ul);
+    var ul = E('ul', 'qj-list'); [G.seq ? 'Egyesével végigmehetsz a feladatokon – nem kell mindegyikhez külön QR-kódot beolvasnod.' : 'Olvasd be a feladat-QR-kódokat – megjelenik a kérdés.', 'Rossz válasz után újra próbálkozhatsz, de a feladatot ki is hagyhatod.', 'A végén kapott QR-kóddal érvényesítheted az eredményed a gyógyszertárban.'].forEach(function (x) { ul.appendChild(E('li', '', x)); }); c.appendChild(ul);
     c.appendChild(note('Adatvédelem: a haladásodat és azt, hogy részt vettél, csak a készüléked böngészőjében tároljuk (a játék működéséhez és a szabályos részvétel ellenőrzéséhez). Nevet, e-mail-címet nem kérünk. Részletek: Adatkezelési tájékoztató.', 'info'));
-    var row = E('div', 'qj-row'); row.appendChild(btn('Játék indítása', 'primary big', function () { ST.started = true; ST.t0 = Date.now(); save(); viewPlay(); })); row.appendChild(btn('Szabályok', '', openRules)); c.appendChild(row);
+    var row = E('div', 'qj-row'); row.appendChild(btn('Játék indítása', 'primary big', function () { ST.started = true; ST.t0 = Date.now(); save(); var nx = G.seq ? nextPending(null) : null; if (nx) viewTask(nx.id); else viewPlay(); })); row.appendChild(btn('Szabályok', '', openRules)); c.appendChild(row);
     s.appendChild(c);
   }
 
@@ -156,7 +163,7 @@
 
   function viewPlay() {
     setView('play'); showRulesBtn(true);
-    var s = clear(stage), t = totals(); s.appendChild(head(G.title, 'Keresd meg és olvasd be a feladatok QR-kódjait!'));
+    var s = clear(stage), t = totals(); s.appendChild(head(G.title, G.seq ? 'Haladj végig a feladatokon egyesével!' : 'Keresd meg és olvasd be a feladatok QR-kódjait!'));
     var bar = E('div', 'qj-card qj-bar');
     var st = E('div', 'qj-stat'); st.appendChild(E('b', '', t.done + ' / ' + t.all)); st.appendChild(E('small', '', 'feladat kész')); bar.appendChild(st);
     var st2 = E('div', 'qj-stat'); st2.appendChild(E('b', '', String(t.net))); st2.appendChild(E('small', '', 'pont eddig')); bar.appendChild(st2);
@@ -166,14 +173,16 @@
     var grid = E('div', 'qj-chips');
     G.tasks.forEach(function (tk, i) {
       var ts = tstate(tk.id), cls = 'qj-chip', lab = (i + 1) + '.';
-      if (ts.st === 'ok') cls += ' ok'; else if (ts.st === 'fail') cls += ' fail'; else if (ts.st === 'skip') cls += ' skip'; else if (ts.found) cls += ' open'; else cls += ' lock';
-      var b = E('button', cls); b.type = 'button'; b.appendChild(E('span', 'n', lab)); b.appendChild(E('span', 's', ts.st === 'ok' ? '✓' : ts.st === 'fail' ? '✗' : ts.st === 'skip' ? '↷' : ts.found ? '•' : '🔒'));
+      if (ts.st === 'ok') cls += ' ok'; else if (ts.st === 'fail') cls += ' fail'; else if (ts.st === 'skip') cls += ' skip'; else if (ts.found || G.seq) cls += ' open'; else cls += ' lock';
+      var b = E('button', cls); b.type = 'button'; b.appendChild(E('span', 'n', lab)); b.appendChild(E('span', 's', ts.st === 'ok' ? '✓' : ts.st === 'fail' ? '✗' : ts.st === 'skip' ? '↷' : (ts.found || G.seq) ? '•' : '🔒'));
       b.setAttribute('aria-label', (i + 1) + '. feladat' + (ts.found || ts.st !== 'new' ? '' : ' (még nem találtad meg)'));
-      b.onclick = function () { if (ts.found || ts.st !== 'new') viewTask(tk.id); else toastMsg('Ezt a feladatot még nem találtad meg – keresd meg a QR-kódját!'); };
+      b.onclick = function () { if (G.seq || ts.found || ts.st !== 'new') viewTask(tk.id); else toastMsg('Ezt a feladatot még nem találtad meg – keresd meg a QR-kódját!'); };
       grid.appendChild(b);
     });
     c.appendChild(grid);
-    var row = E('div', 'qj-row'); row.appendChild(btn('📷 Feladat beolvasása', 'primary big', function () { startScan(onScan); }));
+    var row = E('div', 'qj-row'); var nx0 = G.seq ? nextPending(null) : null;
+    if (nx0) row.appendChild(btn('Következő feladat', 'primary big', function () { viewTask(nx0.id); }));
+    if (!G.seq) row.appendChild(btn('📷 Feladat beolvasása', 'primary big', function () { startScan(onScan); }));
     row.appendChild(btn('Játék befejezése', '', function () { if (t.done < t.all && !W.confirm('Még nem oldottál meg minden feladatot. Biztosan befejezed a játékot? A hátralévő feladatok 0 pontot érnek.')) return; finish(); }));
     c.appendChild(row); s.appendChild(c);
     if (t.done >= t.all && t.all) { setTimeout(function () { if (view === 'play') finish(); }, 600); }
@@ -205,6 +214,7 @@
   function viewTask(tid) {
     var t = byId(tid); if (!t) return viewPlay(); curTask = tid; setView('task'); showRulesBtn(true);
     var ts = tstate(tid), idx = G.tasks.indexOf(t) + 1, s = clear(stage);
+    if (G.seq && !ts.found) { ts.found = true; save(); }
     s.appendChild(head((t.title || (idx + '. feladat')), idx + '. feladat · ' + (t.points | 0) + ' pont'));
     var c = E('div', 'qj-card');
     var car = carousel(t.imgs || [], !!t.zoom); if (car) c.appendChild(car);
@@ -229,8 +239,10 @@
       c.appendChild(fbk);
     }
     var row = E('div', 'qj-row');
-    if (active) row.appendChild(btn('Kihagyom', '', function () { if (ts.st !== 'skip') { ts.st = 'skip'; save(); } viewPlay(); }));
-    row.appendChild(btn(active ? 'Vissza a feladatokhoz' : 'Tovább', active ? '' : 'primary', function () { viewPlay(); }));
+    var nxt = G.seq ? nextPending(tid) : null;
+    if (active) row.appendChild(btn('Kihagyom', '', function () { if (ts.st !== 'skip') { ts.st = 'skip'; save(); } var n2 = G.seq ? nextPending(tid) : null; if (n2) viewTask(n2.id); else viewPlay(); }));
+    if (!active && nxt) row.appendChild(btn('Következő feladat', 'primary', function () { viewTask(nxt.id); }));
+    row.appendChild(btn(active ? 'Vissza a feladatokhoz' : (nxt ? 'Feladatok listája' : 'Tovább'), active || nxt ? '' : 'primary', function () { viewPlay(); }));
     c.appendChild(row); s.appendChild(c);
   }
   function solved(t, ts) { ts.st = 'ok'; save(); viewTask(t.id); setTimeout(function () { var tt = totals(); if (tt.done >= tt.all) { toastMsg('Minden feladatot megoldottál! 🎉'); } }, 150); }
