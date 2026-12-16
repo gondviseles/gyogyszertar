@@ -676,21 +676,15 @@
     }
     if (!b.querySelector('.qp-fab-chat')) b.insertAdjacentHTML('beforeend', '<svg class="qp-fab-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c5.5 0 9.9 3.7 9.9 8.3s-4.4 8.3-9.9 8.3c-.9 0-1.8-.1-2.7-.3L4.9 21l1-3.7C3.8 15.8 2.1 13.4 2.1 10.7 2.1 6.1 6.5 2.4 12 2.4z" fill="#fff" mask="url(#qpAiMask)"/></svg>');
     if (!D.getElementById('qp-ai-mask')) { var mk = D.createElement('div'); mk.id = 'qp-ai-mask'; mk.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="qpAiMask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path d="M7.5 14.3L10.5 7l3 7.3M8.8 11.9h3.4" stroke="#000" stroke-width="1.7" fill="none" stroke-linejoin="miter"/><path d="M16.3 7.1v7.2" stroke="#000" stroke-width="1.7" fill="none"/></mask></defs></svg>'; D.body.appendChild(mk); }
-    q.addEventListener('click', function (e) { if (b.classList.contains('is-ai') && b.contains(e.target)) { e.stopPropagation(); e.preventDefault(); openAi(); } }, true);
     function fabSwap(toAi) {     // az ikonok alulról felfelé csúszva, halványulva váltják egymást
       var ph = b.querySelector('.ico-phone'), ch = b.querySelector('.qp-fab-chat'), from = toAi ? ph : ch, to = toAi ? ch : ph;
-      b.classList.toggle('is-ai', toAi); b.setAttribute('aria-label', toAi ? 'AI asszisztens megnyitása' : 'Telefonos elérhetőség megnyitása');
+      b.classList.toggle('is-ai', toAi); b.setAttribute('aria-label', 'Elérhetőségek és AI asszisztens megnyitása');
       if (!from || !to) return;
       from.style.transform = 'translateY(-18px)'; from.style.opacity = '0';
       to.style.transition = 'none'; to.style.transform = 'translateY(18px)'; to.style.opacity = '0'; void to.offsetWidth;
       to.style.transition = ''; to.style.transform = 'translateY(0)'; to.style.opacity = '1';
     }
-    var reduce = false; try { reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    setInterval(function () {
-      var off = reduce || D.hidden || p.classList.contains('is-open') || (W.GYAI && W.GYAI.isOpen);
-      if (off) { if (b.classList.contains('is-ai')) fabSwap(false); return; }
-      fabSwap(!b.classList.contains('is-ai'));
-    }, 2500);
+    setInterval(function () { if (D.hidden) return; fabSwap(!b.classList.contains('is-ai')); }, 2500);   // mindig váltakozik: zárt, nyitott panel és megnyitott chat mellett is
     aiPhoneSync();
   }
   function ensureAiLegal() {
@@ -701,7 +695,7 @@
     var num = mod ? (parseInt(mod.textContent, 10) || h2s.length) : h2s.length + 1;
     var sec = D.createElement('div');
     sec.innerHTML = '<h2 id="ai-asszisztens">' + num + '. AI asszisztens (mesterséges intelligenciával működő virtuális chat)</h2>' +
-      '<p><strong>Mire szolgál?</strong> A weboldalon elérhető „AI asszisztens” <strong>mesterséges intelligencián (nyelvi modellen)</strong> alapuló chat, amely a weboldal nyilvános tartalma alapján tájékoztat (pl. nyitvatartás, elérhetőségek, szolgáltatások, hírek, dokumentumok, a weboldal használata). <strong>Nem ember válaszol</strong>: a válaszok automatikusan készülnek, hibásak vagy pontatlanok lehetnek, ezért kizárólag tájékoztató jellegűek. Az asszisztens <strong>nem ad orvosi vagy gyógyszerészi tanácsot, diagnózist, adagolási vagy gyógyszerajánlást</strong>, és nem hoz Önre nézve joghatással járó, kizárólag automatizált döntést (GDPR 22. cikk). Egészségügyi kérdésével forduljon kezelőorvosához vagy gyógyszerészeinkhez. A chat felületén jelezzük, hogy Ön mesterséges intelligenciával kommunikál ((EU) 2024/1689 rendelet 50. cikk).</p>' +
+      '<p><strong>Mire szolgál?</strong> A weboldalon elérhető „AI asszisztens” <strong>mesterséges intelligencián (nyelvi modellen)</strong> alapuló chat, amely a weboldal nyilvános tartalma alapján tájékoztat (pl. nyitvatartás, elérhetőségek, szolgáltatások, hírek, dokumentumok, a weboldal használata). <strong>Nem ember válaszol</strong>: a válaszok automatikusan készülnek, <strong>az asszisztens tévedhet</strong>: a válaszok hibásak, pontatlanok vagy hiányosak lehetnek, ezért kizárólag tájékoztató jellegűek, a fontos információkat (pl. nyitvatartás, elérhetőség) ellenőrizni kell. Az asszisztens <strong>nem ad orvosi vagy gyógyszerészi tanácsot, diagnózist, adagolási vagy gyógyszerajánlást</strong>, és nem hoz Önre nézve joghatással járó, kizárólag automatizált döntést (GDPR 22. cikk). Egészségügyi kérdésével forduljon kezelőorvosához vagy gyógyszerészeinkhez. A chat felületén jelezzük, hogy Ön mesterséges intelligenciával kommunikál ((EU) 2024/1689 rendelet 50. cikk).</p>' +
       '<p><strong>Kezelt adatok.</strong> Az asszisztens használatakor feldolgozásra kerül: (i) az Ön által beírt üzenet szövege; (ii) a beszélgetés utolsó legfeljebb 12 üzenete (a válasz összefüggéséhez); (iii) az aktuális időpont és a weboldal nyilvános tartalmából a kérdéshez kikeresett szövegrészek; (iv) technikai adatok (különösen IP-cím, böngésző-azonosító), amelyek a kapcsolatfelvétellel szükségszerűen eljutnak a szolgáltatókhoz. <strong>Kérjük, ne írjon be személyes adatot (név, TAJ-szám, telefonszám, e-mail-cím, lakcím, bankkártyaszám) és egészségügyi adatot.</strong> A weboldal védelmi szűrőt alkalmaz: az ilyen jellegű üzenetet a böngésző nem küldi el a szolgáltatóknak, hanem figyelmeztet. A szűrő automatikus és nem tökéletes, ezért a figyelmes használat az Ön felelőssége is.</p>' +
       '<p><strong>Jogalap.</strong> GDPR 6. cikk (1) bekezdés a) pont – az Ön hozzájárulása, amelyet az asszisztens első használata előtt megjelenő tájékoztató elfogadásával ad meg; a hozzájárulás hiányában a chat nem küld adatot a szolgáltatóknak. A köztes szolgáltatás visszaélés elleni védelméhez (üzenetszám-korlátozás, a szolgáltatás biztonsága) szükséges technikai adatkezelés jogalapja a GDPR 6. cikk (1) bekezdés f) pontja (jogos érdek). Az asszisztens használata nem függ a sütibanneren adott döntéstől, a külső tartalmak és a statisztika beállítását nem érinti.</p>' +
       '<p><strong>A hozzájárulás visszavonása.</strong> Bármikor, indoklás nélkül: a chat használatának abbahagyásával, a beszélgetések törlésével (a chat „Beszélgetések” menüjében egyenként vagy egyszerre), illetve a böngésző helyi adatainak törlésével (ekkor az elfogadás ténye is törlődik, és a tájékoztató újra megjelenik). A visszavonás nem érinti a visszavonás előtti adatkezelés jogszerűségét (GDPR 7. cikk (3) bekezdés).</p>' +

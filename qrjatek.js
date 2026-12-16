@@ -274,8 +274,12 @@
   }
   function viewRetry(res, err) {
     setView('retry'); showRulesBtn(false); var s = clear(stage); s.appendChild(head('Majdnem kész!', 'Az eredmény-kódod még nem készült el'));
-    var c = E('div', 'qj-card qj-center'); c.appendChild(E('p', '', 'Az eredményed rögzítéséhez internetkapcsolat kell. A válaszaid megmaradtak a készülékeden. Próbáld újra, ha van kapcsolat.'));
-    c.appendChild(btn('Újrapróbálom', 'primary big', function () { finish(); })); s.appendChild(c);
+    var code = String((err && err.message) || 'ismeretlen'), c = E('div', 'qj-card qj-center');
+    var perm = /http40[13]|nofb/.test(code);
+    c.appendChild(E('p', '', perm ? 'Az eredményed rögzítése most a szerver beállításai miatt nem sikerült. A válaszaid megmaradtak a készülékeden – szólj a gyógyszertár munkatársának, és próbáld újra később.' : 'Az eredményed rögzítéséhez internetkapcsolat kell. A válaszaid megmaradtak a készülékeden. Próbáld újra, ha van kapcsolat.'));
+    c.appendChild(btn('Újrapróbálom', 'primary big', function () { finish(); }));
+    c.appendChild(E('p', 'qj-muted', 'Hibakód: ' + code.replace(/[^a-z0-9 _.:-]/gi, '').slice(0, 40)));
+    s.appendChild(c);
   }
   function qrSvg(text) { try { var q = W.qrcode(0, 'M'); q.addData(text, 'Byte'); q.make(); var n = q.getModuleCount(), cell = 8, sz = (n + 8) * cell; var svg = q.createSvgTag({ cellSize: cell, margin: 4 * cell, scalable: true }); return svg; } catch (e) { return ''; } }
   function viewDone(res, tok) {
