@@ -1146,7 +1146,7 @@ window.GY_CONTENT = {
    "source": "Google-értékelés"
   },
   {
-   "text": "Mindég udvariasak, segítőkészek!",
+   "text": "Mindig barátságos a kiszolgálás.\nMindent megoldanak a kollegák,segítőkészek.\nSzuper csapat.",
    "stars": 5,
    "source": "Google-értékelés"
   },
@@ -1156,7 +1156,7 @@ window.GY_CONTENT = {
    "source": "Google-értékelés"
   },
   {
-   "text": "Mindig barátságos a kiszolgálás.\nMindent megoldanak a kollegák,segítőkészek.\nSzuper csapat.",
+   "text": "Mindég udvariasak, segítőkészek!",
    "stars": 5,
    "source": "Google-értékelés"
   },
@@ -1472,5 +1472,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797510897083
+ "rev": 1797511027871
 };
