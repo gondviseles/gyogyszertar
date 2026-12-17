@@ -5,6 +5,11 @@ if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===tr
 var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 var G='#2E7D32',G2='#4CAF50',isIndex=!!D.getElementById('view-index');
 if(!LS('gyFirstRun'))LS('gyFirstRun',new Date().toISOString());
+/* alkalmazás-érzet: oldalváltás-animáció, nincs húzás-frissítés/„gumi” görgetés, nincs szövegkijelölés a vezérlőkön, nyomásvisszajelzés */
+(function(){var s=D.createElement('style');s.textContent='@view-transition{navigation:auto}html{overscroll-behavior-y:none}'+
+'a,button,nav,[role=button],.card,.opt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img{-webkit-user-drag:none}'+
+'a:active,button:active,[role=button]:active,.card:active{transform:scale(.97);transition:transform .08s}'+
+'::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}';D.head.appendChild(s)})();
 
 /* ---------- stílus ---------- */
 var st=D.createElement('style');

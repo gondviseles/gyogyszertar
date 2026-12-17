@@ -7,6 +7,7 @@
    A hozzájárulási döntést a meglévő sütikezelő tárolja; ez a szkript azt csak OLVASSA. */
 (function () {
   'use strict';
+  if (window.GY_PREVIEW) return;   // az admin előnézete nem számít látogatásnak
 
   /* A Google Apps Script webalkalmazás URL-je (telepítés után kell beírni, lásd: telepitesi-utmutato.md).
      Üresen a mérés semmit nem küld. */

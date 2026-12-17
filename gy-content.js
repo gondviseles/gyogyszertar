@@ -6,6 +6,21 @@
 (function () {
   'use strict';
   var W = window, D = document;
+  /* Előnézet (csak az admin felületből, azonos eredetű böngészőben): a ?gy_preview=1 címmel (vagy az admin előnézeti keretében)
+     a közzétett tartalom helyett a még nem közzétett vázlat jelenik meg. A látogatók ezzel nem találkoznak, semmi nem kerül ki a szerverre. */
+  try {
+    if (/[?&]gy_preview=1(&|$)/.test(location.search) || W.name === 'gy-preview-frame') {
+      var pj = W.localStorage && W.localStorage.getItem('gy_preview_content'), po = pj && JSON.parse(pj);
+      if (po && typeof po === 'object') {
+        W.GY_CONTENT = po; W.GY_PREVIEW = true;
+        D.addEventListener('DOMContentLoaded', function () {
+          var r = D.createElement('div'); r.textContent = 'ELŐNÉZET – nem közzétett vázlat';
+          r.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483000;background:#ffb300;color:#222;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:99px;box-shadow:0 2px 8px #0004;pointer-events:none';
+          D.body.appendChild(r);
+        });
+      }
+    }
+  } catch (e) {}
   var C = (W.GY_CONTENT && typeof W.GY_CONTENT === 'object') ? W.GY_CONTENT : {};
 
   /* ---------- alapértelmezések (ugyanazok, amik korábban a kódban voltak) ---------- */
