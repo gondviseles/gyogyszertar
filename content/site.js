@@ -292,6 +292,46 @@ window.GY_CONTENT = {
    "photos": []
   },
   {
+   "name": "Diétás mézeskalács",
+   "cat": "🎄KARÁCSONYI✨",
+   "cats": [
+    "🎄KARÁCSONYI✨",
+    "Desszertek"
+   ],
+   "desc": "Az ünnepi készülődés legillatosabb süteményének tudatosabb változata: a hagyományos fehér lisztet teljes kiőrlésű és zabliszt váltja fel, a cukrot és a mézet pedig energiamentes édesítőszer és cukormentes mézpótló helyettesíti, így a végeredmény már kisütés után is azonnal puha marad.",
+   "serv": "kb. 35–40 darab",
+   "prep": "25 perc (+ pihentetés)",
+   "cook": "10 perc",
+   "oven": "180 °C-on előmelegített sütő",
+   "ingredients": [
+    "A tésztához:",
+    "250 g teljes kiőrlésű búzaliszt (vagy tönkölybúzaliszt)",
+    "150 g finomra őrölt zabliszt (plusz kevés a nyújtáshoz)",
+    "100 g puha vaj (vagy kókuszolaj)",
+    "80 g eritrit (porrá őrölve)",
+    "80 g cukormentes mézpótló (vagy akácméz, ha minimális természetes cukor belefér)",
+    "2 db egész tojás",
+    "1 teáskanál szódabikarbóna",
+    "1 evőkanál mézeskalács fűszerkeverék (fahéj, szegfűszeg, gyömbér, szerecsendió)",
+    "1 csipet só",
+    "A cukormentes díszítőmázhoz (elhagyható):",
+    "1 db tojásfehérje",
+    "120–150 g porrá őrölt eritrit (vagy xilit)",
+    "pár csepp frissen facsart citromlé"
+   ],
+   "steps": [
+    "Egy mélyebb keverőtálban alaposan elvegyítjük a száraz hozzávalókat: a kétféle lisztet, a porrá őrölt eritritet, a szódabikarbónát, a mézeskalács fűszerkeveréket és a csipetnyi sót.",
+    "A lisztes keverékhez adjuk a felkockázott puha vajat, a cukormentes mézpótlót és az egész tojásokat, majd gyors mozdulatokkal egynemű, rugalmas tésztává gyúrjuk. Ha kissé lágynak érezzük, egy evőkanálnyi zablisztet még beledolgozhatunk.",
+    "A tésztát cipóvá formázzuk, folpackba csomagoljuk, és legalább 1–2 órára hűtőszekrénybe tesszük pihenni, hogy a fűszerek összeérjenek, és a tészta könnyen kezelhetővé váljon.",
+    "A lehűtött tésztát enyhén zablisztezett munkalapon kb. 4–5 mm vastagságúra nyújtjuk, majd tetszőleges karácsonyi formákkal kiszaggatjuk.",
+    "A figurákat sütőpapírral bélelt tepsire sorakoztatjuk, egymástól kis távolságot hagyva, mert sütés közben enyhén megemelkednek. Előmelegített, 180 °C-os sütőben 8–10 perc alatt készre sütjük. Fontos, hogy ne süssük túl: akkor jó, ha a szélei már éppen pirulni kezdenek, a közepe pedig még puhának tűnik.",
+    "A tepsin hagyjuk teljesen kihűlni a mézeskalácsokat, mert melegen még törékenyek. Ha díszíteni szeretnénk, a tojásfehérjét a porrá őrölt édesítővel és a citromlével kemény, fényes habbá verjük, habzsákba töltjük, és megrajzoljuk a mintákat."
+   ],
+   "tip": "A teljes kiőrlésű liszt és a zabliszt gyorsabban szívja fel a nedvességet, ezért különösen figyeljünk a rövid sütési időre, így nem szárad ki a tészta. Légmentesen záródó fém- vagy műanyag dobozban hetekig eláll; ha egy félbevágott almát is teszünk mellé a dobozba, garantáltan puha marad.",
+   "allergens": "glutén (búza, zab – gluténmentes zabliszttel és rizsliszttel kiváltható), tojás, tejtermék (vaj – kókuszolajjal helyettesíthető).",
+   "photos": []
+  },
+  {
    "name": "Görögdinnye-fetasaláta mentával",
    "cat": "Könnyű ételek",
    "desc": "Frissítő nyári saláta, sok folyadékkal és C-vitaminnal a hőségre.",
@@ -1207,42 +1247,43 @@ window.GY_CONTENT = {
     2,
     3,
     4,
-    5
+    5,
+    6
    ]
   },
   {
    "name": "Könnyű ételek",
    "idx": [
-    6,
     7,
     8,
     9,
     10,
     11,
-    12
+    12,
+    13
    ]
   },
   {
    "name": "Levesek",
    "idx": [
-    13,
     14,
     15,
     16,
     17,
+    18,
     0,
-    18
+    19
    ]
   },
   {
    "name": "Főételek",
    "idx": [
-    19,
     20,
     21,
     22,
     23,
     24,
+    25,
     4
    ]
   },
@@ -1250,23 +1291,24 @@ window.GY_CONTENT = {
    "name": "Italok",
    "idx": [
     2,
-    25,
-    3,
     26,
+    3,
     27,
-    28
+    28,
+    29
    ]
   },
   {
    "name": "Desszertek",
    "idx": [
-    29,
     30,
-    1,
     31,
+    1,
     32,
     33,
-    5
+    34,
+    5,
+    6
    ]
   }
  ],
@@ -1772,5 +1814,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797626422577
+ "rev": 1797626950013
 };
