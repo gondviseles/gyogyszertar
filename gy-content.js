@@ -407,8 +407,28 @@
   function cleanRecipe(r) {
     function s(v) { return esc(typeof v === 'string' ? v : ''); }
     function a(v) { return (Array.isArray(v) ? v : []).filter(function (x) { return typeof x === 'string' && x.trim(); }).map(esc); }
-    return { name: s(r.name), cat: s(r.cat) || 'Egyéb', desc: s(r.desc), serv: s(r.serv), prep: s(r.prep), cook: s(r.cook), oven: s(r.oven),
+    var cs = a(r.cats).slice(0, 12); if (!cs.length) cs = [s(r.cat) || 'Egyéb'];
+    var ph = (Array.isArray(r.photos) ? r.photos : []).filter(function (p) { return p && okRecPhoto(p.src); }).slice(0, 12)
+      .map(function (p) { return { src: esc(p.src), cap: s(p.cap).slice(0, 200) }; });
+    return { name: s(r.name), cat: cs[0], cats: cs, photos: ph, desc: s(r.desc), serv: s(r.serv), prep: s(r.prep), cook: s(r.cook), oven: s(r.oven),
              ingredients: a(r.ingredients), steps: a(r.steps), tip: s(r.tip), allergens: s(r.allergens) };
+  }
+  /* recept-fényképek: csak a saját kepek/receptek/ mappából; az admin előnézetében (még közzé nem tett kép) JPEG adat-URL is lehet */
+  function okRecPhoto(p) {
+    if (typeof p !== 'string') return false;
+    if (/^kepek\/receptek\/[A-Za-z0-9_\-.]+\.(jpe?g|png|webp)$/i.test(p) && p.indexOf('..') < 0) return true;
+    return !!W.GY_PREVIEW && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
+  }
+  function recipeCats() {         // null = nincs szerkesztett kategórialista: az oldal az első előfordulás szerinti sorrendet használja
+    if (!Array.isArray(C.receptek) || !Array.isArray(C.receptekKat)) return null;
+    var map = [], n = 0, out = [];
+    C.receptek.forEach(function (r) { map.push(r && typeof r.name === 'string' && r.name.trim() ? n++ : -1); });
+    C.receptekKat.forEach(function (k) {
+      if (!k || typeof k.name !== 'string' || !k.name.trim() || !Array.isArray(k.idx)) return;
+      var idx = []; k.idx.forEach(function (j) { if (typeof j === 'number' && j >= 0 && j < map.length && map[j] >= 0 && idx.indexOf(map[j]) < 0) idx.push(map[j]); });
+      if (idx.length) out.push({ name: esc(k.name.trim().slice(0, 40)), idx: idx });
+    });
+    return out.length ? out : null;
   }
   function recipes() {            // null = nincs szerkesztett lista, marad a beégetett
     if (!Array.isArray(C.receptek)) return null;
@@ -1063,7 +1083,7 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
   W.GY = {
     contact: contact, hours: hours, days: DAYS, cookieVersion: W.GY_COOKIE_VER, content: C,
     isOpen: isOpen, nextOpen: nextOpen, hoursCompact: hoursCompact, newsAlert: newsAlert, newsSeen: newsSeen, renderTestimonials: renderTestimonials, hoursText: hoursText, updatePhone: updatePhone, updateStatus: updateStatus,
-    recipes: recipes, colorings: colorings, renderNews: renderNews, ads: ads, sanitize: sanitize, esc: esc, stats: (C.stats && typeof C.stats === 'object') ? C.stats : null,
+    recipes: recipes, recipeCats: recipeCats, colorings: colorings, renderNews: renderNews, ads: ads, sanitize: sanitize, esc: esc, stats: (C.stats && typeof C.stats === 'object') ? C.stats : null,
     footerContact: function () { return [contact.addressShort, 'Tel.: ' + contact.phone + ' · ' + contact.email, 'gyogyszertarorgovany.hu']; }
   };
 
