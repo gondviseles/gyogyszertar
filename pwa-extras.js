@@ -89,8 +89,8 @@ function build(){
   row(I.reload,'Oldal frissítése','Az oldal újratöltése',{'data-act':'reload'})+
  '</div>'+
  '<div class="pw-page" data-t="Adatvédelem és jog" data-id="legal">'+
-  row(I.doc,'Impresszum','',{href:'impresszum.html'})+
-  row(I.doc,'Adatkezelési és süti tájékoztató','',{href:'adatkezeles.html'})+
+  row(I.doc,'Impresszum','',{href:'/impresszum'})+
+  row(I.doc,'Adatkezelési és süti tájékoztató','',{href:'/adatkezeles'})+
   row(I.cookie,'Sütibeállítások','Külső tartalmak engedélyezése',{'data-act':'cookie'})+
   '<div class="pw-sub" style="margin-top:18px">Fontos tudnivaló</div><div class="pw-card" style="font-size:.85rem;color:#556">Az oldalon megjelenő információk tájékoztató jellegűek.<br>A gyógyszerek kockázatairól és mellékhatásairól olvassa el a betegtájékoztatót, vagy kérdezze meg kezelőorvosát, gyógyszerészét!</div>'+
  '</div>'+
@@ -106,7 +106,7 @@ function build(){
   if(b.classList.contains('pw-back')){back();return}
   var go=b.getAttribute('data-go'),act=b.getAttribute('data-act');
   if(go)page(go);
-  else if(act==='tour'){closeSettings();if(isIndex)startTour(true);else location.href='index.html?tour=1'}
+  else if(act==='tour'){closeSettings();if(isIndex)startTour(true);else location.href='/?tour=1'}
   else if(act==='reload')location.reload();
   else if(act==='cookie'&&typeof openCookieSettings==='function')openCookieSettings();
  });
@@ -153,7 +153,7 @@ function steps(){
   ['a[href="#szolgaltatasok"]','Szolgáltatások','Mit nyújt gyógyszertárunk, fizetési lehetőségek.'],
   ['#news-menu-btn','Híreink','Fontos hírek és közlemények.'],
   ['a[href="#jatekok"]','Ismeretterjesztő játékok','Egészségügyi kvíz, videójátékok, napi kihívás és színezők.'],
-  ['.nav-links a[href="web-gyogyszeresz.html"]','Web gyógyszerész','Panaszkereső, diétás és egészséges receptek, egészségügyi tudnivalók.'],
+  ['.nav-links a[href*="web-gyogyszeresz"]','Web gyógyszerész','Panaszkereső, diétás és egészséges receptek, egészségügyi tudnivalók.'],
   ['.nav-links a[href="#nyitvatartas"]','Nyitvatartás','Mikor várjuk Önt.'],
   ['.nav-links a[href="#terkep-szekcio"]','Térkép','Hol talál meg minket.'],
   ['.nav-links a[href="#kapcsolat"]','Kapcsolat','Telefon, e-mail és elérhetőségek.'],

@@ -94,7 +94,7 @@
     card.appendChild(E('p', 'qj-muted', 'A kód a gyógyszertárban kihelyezett játékismertetőn, vagy az indító QR-kód mellett található.'));
     s.appendChild(card);
     var list = (IDX.games || []).filter(function (g) { return g.card && g.active !== false; });
-    if (!meta && list.length) { var l = E('div', 'qj-card'); l.appendChild(E('h2', '', 'Nyilvános játékok')); list.forEach(function (g) { var a = E('a', 'qj-link'); a.href = 'qrjatek.html?e=' + encodeURIComponent(g.id); a.appendChild(E('b', '', g.title)); if (g.desc) a.appendChild(E('small', '', g.desc)); l.appendChild(a); }); s.appendChild(l); }
+    if (!meta && list.length) { var l = E('div', 'qj-card'); l.appendChild(E('h2', '', 'Nyilvános játékok')); list.forEach(function (g) { var a = E('a', 'qj-link'); a.href = '/qrjatek?e=' + encodeURIComponent(g.id); a.appendChild(E('b', '', g.title)); if (g.desc) a.appendChild(E('small', '', g.desc)); l.appendChild(a); }); s.appendChild(l); }
   }
   function tryCode(v, cb, card) {
     sha('gyqr|' + v).then(function (h) {
@@ -309,7 +309,7 @@
     var base = W.location.href.replace(/[?#].*$/, '');
     var box = E('div', 'qj-qr'); box.innerHTML = qrSvg(base + '?v=' + tok); c.appendChild(box);
     c.appendChild(E('p', 'qj-muted', 'Ez az eredmény-kód egyszer használható: a gyógyszertári munkatárs beolvassa és érvényesíti. Ne oszd meg másokkal, és ne zárd be az oldalt, amíg be nem mutattad!'));
-    c.appendChild(btn('Vissza a játékokhoz', '', function () { W.location.href = 'index.html#jatekok'; }));
+    c.appendChild(btn('Vissza a játékokhoz', '', function () { W.location.href = '/#jatekok'; }));
     s.appendChild(c); if (pass) confetti();
   }
   function confetti() {
@@ -360,7 +360,7 @@
 
   /* ---------- útvonalválasztás ---------- */
   function route(c, inPage) {
-    if (c.v) { setView('v'); showRulesBtn(false); var s = clear(stage); s.appendChild(head('Eredmény-kód', 'Ez a kód a gyógyszertári pultnál érvényesíthető')); var cc = E('div', 'qj-card qj-center'); cc.appendChild(E('p', '', 'Ezt az eredmény-kódot a gyógyszertár munkatársa az admin felületen olvassa be. A beolvasás után a kód érvénytelenné válik.')); cc.appendChild(btn('Vissza a játékokhoz', 'primary', function () { W.location.href = 'index.html#jatekok'; })); s.appendChild(cc); return; }
+    if (c.v) { setView('v'); showRulesBtn(false); var s = clear(stage); s.appendChild(head('Eredmény-kód', 'Ez a kód a gyógyszertári pultnál érvényesíthető')); var cc = E('div', 'qj-card qj-center'); cc.appendChild(E('p', '', 'Ezt az eredmény-kódot a gyógyszertár munkatársa az admin felületen olvassa be. A beolvasás után a kód érvénytelenné válik.')); cc.appendChild(btn('Vissza a játékokhoz', 'primary', function () { W.location.href = '/#jatekok'; })); s.appendChild(cc); return; }
     if (c.s && /^\d{6}$/.test(c.s)) return sha('gyqr|' + c.s).then(function (h) { var g = null; (IDX.games || []).forEach(function (x) { if (x.ch === h) g = x; }); if (!g) return viewEntry('Ezzel a kóddal nem találunk játékot.'); openGame(g.id, null, true); }).catch(function () { viewEntry('A kód ellenőrzése nem sikerült.'); });
     if (c.g && findGame(c.g)) return openGame(c.g, c.t || null, false);
     if (c.e && findGame(c.e)) return viewEntry('', c.e);

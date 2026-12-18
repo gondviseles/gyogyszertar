@@ -6,21 +6,104 @@
 (function () {
   'use strict';
   var W = window, D = document;
-  /* Előnézet (csak az admin felületből, azonos eredetű böngészőben): a ?gy_preview=1 címmel (vagy az admin előnézeti keretében)
-     a közzétett tartalom helyett a még nem közzétett vázlat jelenik meg. A látogatók ezzel nem találkoznak, semmi nem kerül ki a szerverre. */
+  /* Tiszta URL-ek: a régi „.html” végű címek (pl. a nyomtatott QR-kódok) továbbra is működnek, de a böngésző címsorából eltűnik a kiterjesztés
+     (újratöltés nélkül). Kivétel: a KEEP_HTML listában lévő oldalak (ha valamelyik oldalnál a tiszta cím nem működne), ezek .html végűek maradnak. */
+  var KEEP_HTML = {};
+  var GY_PG = (W.location.pathname.split('/').pop() || 'index').replace(/\.html$/i, '').toLowerCase();
+  try {
+    var p0 = W.location.pathname, p1 = p0.replace(/(^|\/)index\.html$/i, '$1');
+    if (!KEEP_HTML[GY_PG]) p1 = p1.replace(/\.html$/i, '');
+    if (p1 !== p0 && W.history && W.history.replaceState) W.history.replaceState(W.history.state, '', p1 + W.location.search + W.location.hash);
+  } catch (e) {}
+  /* Előnézet (csak az admin felületből): a ?gy_preview=1 címmel (vagy az admin előnézeti keretében, ahol az ablak neve „gy-preview-frame”)
+     a közzétett tartalom helyett a még nem közzétett vázlat jelenik meg. A látogatók ezzel nem találkoznak, semmi nem kerül ki a szerverre.
+     A vázlat két úton érkezik: (1) azonos eredetű admin: a böngésző localStorage-án át; (2) más eredetű admin (pl. az oldal saját domainen,
+     az admin a github.io-n): postMessage-gel – csak a PREVIEW_ORIGINS listában szereplő admin-címről fogadunk vázlatot, és csak a szülő ablaktól.
+     TEENDŐ: ide kell beírni az admin címének eredetét (protokoll + domain, útvonal nélkül), pl. 'https://felhasznalo.github.io'.
+     Üres lista = az üzenetes csatorna ki van kapcsolva. Nem tartalmazhat jelszót, tokent vagy e-mail-címet. */
+  var PREVIEW_ORIGINS = [];
   try {
     if (/[?&]gy_preview=1(&|$)/.test(location.search) || W.name === 'gy-preview-frame') {
-      var pj = W.localStorage && W.localStorage.getItem('gy_preview_content'), po = pj && JSON.parse(pj);
+      W.GY_PREVIEW = true;   // a statisztika és társai ne számoljanak
+      var po = null;
+      try { var sj = W.sessionStorage.getItem('gy_pv_content'); if (sj) po = JSON.parse(sj); } catch (e) {}
+      if (!po) { try { var pj = W.localStorage.getItem('gy_preview_content'); if (pj) po = JSON.parse(pj); } catch (e) {} }
+      var pvParent = (W.parent && W.parent !== W) ? W.parent : W.opener;
       if (po && typeof po === 'object') {
-        W.GY_CONTENT = po; W.GY_PREVIEW = true;
+        W.GY_CONTENT = po;
         D.addEventListener('DOMContentLoaded', function () {
           var r = D.createElement('div'); r.textContent = 'ELŐNÉZET – nem közzétett vázlat';
           r.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483000;background:#ffb300;color:#222;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:99px;box-shadow:0 2px 8px #0004;pointer-events:none';
           D.body.appendChild(r);
         });
       }
+      if (pvParent && PREVIEW_ORIGINS.length) {
+        W.name = 'gy-preview-frame';
+        W.addEventListener('message', function (ev) {
+          var d = ev.data;
+          if (ev.source !== pvParent || PREVIEW_ORIGINS.indexOf(ev.origin) < 0 || !d || d.type !== 'gy-pv-content' || !d.content || typeof d.content !== 'object') return;
+          var js; try { js = JSON.stringify(d.content); if (W.sessionStorage.getItem('gy_pv_content') === js) return; W.sessionStorage.setItem('gy_pv_content', js); } catch (e) { return; }
+          W.location.reload();
+        });
+        if (!po) {   // még nincs vázlat: az oldal rejtve marad, amíg az admin el nem küldi (legfeljebb 6 másodpercig)
+          D.documentElement.style.visibility = 'hidden';
+          PREVIEW_ORIGINS.forEach(function (o) { try { pvParent.postMessage({ type: 'gy-pv-hello' }, o); } catch (e) {} });
+          setTimeout(function () { D.documentElement.style.visibility = ''; }, 6000);
+        }
+      }
     }
   } catch (e) {}
+  /* ---------- Főoldali saját panelek, kiegészítő blokkok, gombok és szövegbe illesztett ikonok (az admin „Menü és főoldal” lapjáról) ----------
+     Blokktípusok: h = cím, p = szöveg, li = pontsor, btn = gomb (felirat x, hivatkozás h, szín c, új lap n). A szövegben a {ikon:név} jelölés a
+     weboldal beágyazott ikon-készletéből (#ico-név) rak ki ikont – a szöveg elején, közben vagy végén. Minden tartalom szövegként kerül az oldalra. */
+  var BTN_TONES = { zold: 1, kek: 1, sotetzold: 1, vilagoskek: 1, narancs: 1, piros: 1, grafit: 1, 'kontur-zold': 1, 'kontur-kek': 1, feher: 1 };
+  var PAN_TONES = { feher: 1, zold: 1, kek: 1, szurke: 1 };
+  var EXTRA_IDS = ['szolgaltatasok', 'nyitvatartas', 'terkep-szekcio', 'kapcsolat'];
+  var CBCSS = '.gy-cpanel.gy-pt-zold{background:#f2f9f3}.gy-cpanel.gy-pt-kek{background:#eef3f8}.gy-cpanel.gy-pt-szurke{background:#f6f7f8}.gy-cpanel.gy-pt-feher{background:#fff}' +
+    '.gy-cp-in{max-width:880px;margin:0 auto}.gy-extra{margin-top:26px}' +
+    '.gy-cb-h{font-size:1.3rem;font-weight:800;color:#16222d;margin:24px 0 8px}.gy-cb-p{color:#3b4a57;line-height:1.7;margin:8px 0;font-size:1.02rem}' +
+    '.gy-cb-ul{list-style:none;margin:10px auto;padding:0;display:inline-block;text-align:left;max-width:100%}.gy-cb-ul li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;color:#16222d;line-height:1.55}.gy-cb-ul li:before{content:"";flex:0 0 7px;height:7px;margin-top:.6em;border-radius:50%;background:#2E7D32}' +
+    '.gy-ic{width:1.1em;height:1.1em;fill:currentColor;vertical-align:-.17em;flex:none;margin:0 .15em;animation:none}' +
+    '.gy-cb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0}' +
+    '.gy-cb-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 22px;border-radius:12px;border:2px solid transparent;font-weight:700;font-size:1rem;line-height:1.25;text-decoration:none;cursor:pointer;transition:transform .12s,filter .12s}' +
+    '.gy-cb-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.gy-cb-btn:active{transform:scale(.97)}.gy-cb-btn:focus-visible{outline:3px solid #ffb300;outline-offset:2px}' +
+    '.gy-tone-zold{background:#2E7D32;color:#fff}.gy-tone-kek{background:#2c4a66;color:#fff}.gy-tone-sotetzold{background:#1d5a34;color:#fff}.gy-tone-vilagoskek{background:#1565c0;color:#fff}' +
+    '.gy-tone-narancs{background:#b45309;color:#fff}.gy-tone-piros{background:#c62828;color:#fff}.gy-tone-grafit{background:#4a5b69;color:#fff}' +
+    '.gy-tone-kontur-zold{background:#fff;color:#1d5a34;border-color:#2E7D32}.gy-tone-kontur-kek{background:#fff;color:#2c4a66;border-color:#2c4a66}.gy-tone-feher{background:#fff;color:#1d5a34;border-color:#bfe3c2}';
+  function ensureCbCss() { if (D.getElementById('gy-cb-css')) return; var st = D.createElement('style'); st.id = 'gy-cb-css'; st.textContent = CBCSS; D.head.appendChild(st); }
+  function richNode(text) {
+    var f = D.createDocumentFragment();
+    String(text || '').split(/(\{ikon:[a-z0-9-]+\})/).forEach(function (part) {
+      var m = /^\{ikon:([a-z0-9-]+)\}$/.exec(part);
+      if (m) { if (D.getElementById('ico-' + m[1])) { var s = D.createElement('span'); s.innerHTML = '<svg class="gy-ic" aria-hidden="true" focusable="false"><use href="#ico-' + m[1] + '"></use></svg>'; f.appendChild(s.firstChild); } return; }
+      part.split('\n').forEach(function (ln, k) { if (k) f.appendChild(D.createElement('br')); if (ln) f.appendChild(D.createTextNode(ln)); });
+    });
+    return f;
+  }
+  function buildBlocks(blocks, parent) {
+    if (!Array.isArray(blocks)) return;
+    var ul = null, row = null;
+    blocks.slice(0, 60).forEach(function (b) {
+      if (!b || typeof b !== 'object') return;
+      var t = b.t, x = str(b.x, '', 600);
+      if (t !== 'btn') row = null;
+      if (t !== 'li') ul = null;
+      if (t === 'h' || t === 'p') { if (!x) return; var e = D.createElement(t === 'h' ? 'h3' : 'p'); e.className = t === 'h' ? 'gy-cb-h' : 'gy-cb-p'; e.appendChild(richNode(x)); parent.appendChild(e); }
+      else if (t === 'li') { if (!x) return; if (!ul) { ul = D.createElement('ul'); ul.className = 'gy-cb-ul'; parent.appendChild(ul); } var li = D.createElement('li'); li.appendChild(richNode(x)); ul.appendChild(li); }
+      else if (t === 'btn') {
+        var h = str(b.h, '', 400); if (!x || !h || !okHref(h)) return;
+        if (!row) { row = D.createElement('div'); row.className = 'gy-cb-row'; parent.appendChild(row); }
+        var a = D.createElement('a'); a.className = 'gy-cb-btn gy-tone-' + (BTN_TONES[b.c] ? b.c : 'zold'); a.setAttribute('href', h);
+        if (b.n) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.appendChild(richNode(x)); row.appendChild(a);
+      }
+    });
+  }
+  function buildCustomPanel(p) {
+    var sec = D.createElement('section'); sec.id = p.id; sec.className = 'gy-cpanel gy-pt-' + (PAN_TONES[p.tone] ? p.tone : 'feher');
+    var t = str(p.title, '', 100); if (t) { var h2 = D.createElement('h2'); h2.className = 'section-title'; h2.appendChild(richNode(t)); sec.appendChild(h2); }
+    var box = D.createElement('div'); box.className = 'gy-cp-in'; buildBlocks(p.blocks, box); sec.appendChild(box); return sec;
+  }
   var C = (W.GY_CONTENT && typeof W.GY_CONTENT === 'object') ? W.GY_CONTENT : {};
 
   /* ---------- alapértelmezések (ugyanazok, amik korábban a kódban voltak) ---------- */
@@ -149,7 +232,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   var OK_TAGS = { P: 1, H2: 1, H3: 1, H4: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, A: 1, UL: 1, OL: 1, LI: 1, BR: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TH: 1, TD: 1, CODE: 1, SPAN: 1, DIV: 1, BLOCKQUOTE: 1, HR: 1, SMALL: 1 };
   var DROP = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, SVG: 1, MATH: 1, FORM: 1, INPUT: 1, BUTTON: 1, TEXTAREA: 1, SELECT: 1, LINK: 1, META: 1, NOSCRIPT: 1, TEMPLATE: 1, IMG: 1 };
-  function okHref(h) { return /^(https?:\/\/|mailto:|tel:|#|[A-Za-z0-9_\-.\/]+\.html(#[A-Za-z0-9_\-]*)?$)/i.test(h) && !/^\s*(javascript|data|vbscript):/i.test(h); }
+  function okHref(h) { return /^(https?:\/\/|mailto:|tel:|#|[A-Za-z0-9_\-.\/]+\.html(#[A-Za-z0-9_\-]*)?$|\/(?!\/)[A-Za-z0-9_\-\/]*(\?[A-Za-z0-9_=&%.\-]*)?(#[A-Za-z0-9_\-]*)?$)/i.test(h) && !/^\s*(javascript|data|vbscript):/i.test(h); }
   function sanitize(html) {
     var doc = new DOMParser().parseFromString('<body>' + String(html || '') + '</body>', 'text/html');
     (function walk(node) {
@@ -568,10 +651,10 @@
     if (W.location.hash === '#technikai-uzemeltetes') { var t = D.getElementById('technikai-uzemeltetes'); if (t && t.scrollIntoView) t.scrollIntoView(); }
   }
   function footerCredit() {
-    var onImp = /impresszum\.html$/.test(W.location.pathname);
+    var onImp = GY_PG === 'impresszum';
     Array.prototype.forEach.call(D.querySelectorAll('a'), function (a) {
       if (!/Vetési Ábel Márk/.test(a.textContent || '') || !a.parentNode || !/Készítette/.test(a.parentNode.textContent || '')) return;
-      a.setAttribute('href', (onImp ? '' : 'impresszum.html') + '#technikai-uzemeltetes'); a.removeAttribute('target');
+      a.setAttribute('href', (onImp ? '' : '/impresszum') + '#technikai-uzemeltetes'); a.removeAttribute('target');
     });
     techAnchor(); setTimeout(techAnchor, 500); setTimeout(techAnchor, 1500);
   }
@@ -625,7 +708,7 @@
     return el;
   }
   /* ---------- menü (fejléc fülei) és főoldali panelek sorrendje ---------- */
-  var NAVKEY = [['news-menu-btn', 'hirek'], ['#akciok-szekcio', 'akciok'], ['#szolgaltatasok', 'szolgaltatasok'], ['#jatekok', 'jatekok'], ['web-gyogyszeresz.html', 'webgyogyszeresz'], ['#nyitvatartas', 'nyitvatartas'], ['#terkep-szekcio', 'terkep'], ['#kapcsolat', 'kapcsolat']];
+  var NAVKEY = [['news-menu-btn', 'hirek'], ['#akciok-szekcio', 'akciok'], ['#szolgaltatasok', 'szolgaltatasok'], ['#jatekok', 'jatekok'], ['web-gyogyszeresz', 'webgyogyszeresz'], ['#nyitvatartas', 'nyitvatartas'], ['#terkep-szekcio', 'terkep'], ['#kapcsolat', 'kapcsolat']];
   function navKeyOf(li) {
     var a = li.querySelector('a'); if (!a) return '';
     if (a.id === 'news-menu-btn' || a.hasAttribute('data-news')) return 'hirek';
@@ -639,7 +722,7 @@
     if (ul && Array.isArray(M.nav)) {
       var byKey = {}, fixed = [];
       Array.prototype.forEach.call(ul.children, function (li) { var k = navKeyOf(li); if (k) byKey[k] = li; else fixed.push(li); });
-      var onIndex = /(^|\/)(index\.html)?$/.test(W.location.pathname);
+      var onIndex = GY_PG === 'index';
       M.nav.forEach(function (n) {
         if (!n || typeof n !== 'object') return;
         var li = byKey[n.k];
@@ -660,10 +743,18 @@
       if (F.order.indexOf('gy-ad-szekcio') !== -1 && !D.getElementById('gy-ad-szekcio')) {
         var card = buildAdCard(); if (card) { var sec = D.createElement('section'); sec.id = 'gy-ad-szekcio'; sec.className = 'gy-adsec'; sec.appendChild(card); host.insertBefore(sec, anchor); }
       }
+      var custom = (Array.isArray(F.custom) ? F.custom : []).filter(function (p) { return p && typeof p === 'object' && /^cp-[a-z0-9]{3,16}$/.test(p.id) && F.order.indexOf(p.id) !== -1; }).slice(0, 12);
+      custom.forEach(function (p) { if (!D.getElementById(p.id)) { ensureCbCss(); host.insertBefore(buildCustomPanel(p), anchor); } });
       var ordered = F.order.filter(function (id) { return D.getElementById(id) && D.getElementById(id).parentNode === host; });
       var prev = ak;
       ordered.forEach(function (id) { var e = D.getElementById(id); host.insertBefore(e, prev.nextSibling); prev = e; });
-      ids.concat(['gy-ad-szekcio']).forEach(function (id) { var e = D.getElementById(id); if (e) e.style.display = hidden.indexOf(id) !== -1 ? 'none' : ''; });
+      ids.concat(['gy-ad-szekcio']).concat(custom.map(function (p) { return p.id; })).forEach(function (id) { var e = D.getElementById(id); if (e) e.style.display = hidden.indexOf(id) !== -1 ? 'none' : ''; });
+      var XT = (F.extra && typeof F.extra === 'object') ? F.extra : {};
+      EXTRA_IDS.forEach(function (id) {   // kiegészítő szövegek, sorok, gombok a meglévő paneleken (a panel végén)
+        var el = D.getElementById(id), bl = XT[id];
+        if (!el || !Array.isArray(bl) || !bl.length || el.getElementsByClassName('gy-extra').length) return;
+        ensureCbCss(); var box = D.createElement('div'); box.className = 'gy-extra gy-cp-in'; buildBlocks(bl, box); if (box.childNodes.length) el.appendChild(box);
+      });
     }
   }
   /* ---------- AI asszisztens: betöltés, lebegő gomb váltakozása, panel-gomb, jogi szöveg ---------- */
@@ -747,7 +838,7 @@
       $q('.nl-t', sec).textContent = mode === 'un' ? 'Adja meg a feliratkozáskor használt e-mail-címet, és töröljük a hírlevél-listánkról.' : str(opts.text || H.text, '', 300);
       go.textContent = mode === 'un' ? 'Leiratkozom' : 'Feliratkozom';
       var lab = $q('label.nl-c', sec); lab.style.display = mode === 'un' ? 'none' : '';
-      $q('label.nl-c span', sec).innerHTML = ''; var sp = $q('label.nl-c span', sec); sp.appendChild(D.createTextNode(str(H.consent, 'Hozzájárulok a hírlevél küldéséhez.', 600) + ' ')); var a = D.createElement('a'); a.href = 'adatkezeles.html#hirlevel'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Adatkezelési tájékoztató'; sp.appendChild(a);
+      $q('label.nl-c span', sec).innerHTML = ''; var sp = $q('label.nl-c span', sec); sp.appendChild(D.createTextNode(str(H.consent, 'Hozzájárulok a hírlevél küldéséhez.', 600) + ' ')); var a = D.createElement('a'); a.href = '/adatkezeles#hirlevel'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Adatkezelési tájékoztató'; sp.appendChild(a);
       var sw = $q('.nl-sw', sec); sw.innerHTML = ''; var b = D.createElement('a'); b.textContent = mode === 'un' ? '← Vissza a feliratkozáshoz' : 'Már feliratkozott, és leiratkozna?'; b.addEventListener('click', function () { mode = mode === 'un' ? 'sub' : 'un'; msg.textContent = ''; paint(); }); sw.appendChild(b);
     }
     function say(t, ok) { msg.textContent = t; msg.className = 'nl-msg ' + (ok ? 'ok' : 'er'); }
@@ -792,8 +883,8 @@
   var nlpMem = null, nlpShown = false;
   function setupNlPopup() {
     var P = nlpCfg(); if (!P) return;
-    var page = (W.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    if (/^(adatkezeles|impresszum|gyogyszer-labirintus|qrjatek)\.html$/.test(page)) return;      // jogi és játékoldalakon nem szakítjuk meg a látogatót
+    var page = GY_PG;
+    if (/^(adatkezeles|impresszum|gyogyszer-labirintus|qrjatek)$/.test(page)) return;      // jogi és játékoldalakon nem szakítjuk meg a látogatót
     if (/[?&]leiratkozas=1/.test(W.location.search)) return;
     var now = /[?&]nlpopup=now/.test(W.location.search);
     var st = nlpState();
@@ -831,7 +922,7 @@
     var Q = W.GY_QR, grid = D.getElementById('game-grid'); if (!Q || !Array.isArray(Q.games) || !grid) return;
     Q.games.forEach(function (g) {
       if (!g || !g.card || g.active === false || !/^[a-z0-9]{4,20}$/.test(String(g.id || '')) || D.querySelector('[data-qrcard="' + g.id + '"]')) return;
-      var a = D.createElement('a'); a.className = 'card'; a.setAttribute('data-card', 'qr-' + g.id); a.setAttribute('data-qrcard', g.id); a.setAttribute('data-cat', 'kviz video gyerek'); a.href = 'qrjatek.html?e=' + encodeURIComponent(g.id);
+      var a = D.createElement('a'); a.className = 'card'; a.setAttribute('data-card', 'qr-' + g.id); a.setAttribute('data-qrcard', g.id); a.setAttribute('data-cat', 'kviz video gyerek'); a.href = '/qrjatek?e=' + encodeURIComponent(g.id);
       a.innerHTML = '<div class="icon"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="4" fill="none" stroke="#365a7d" stroke-width="4"/><rect x="36" y="8" width="20" height="20" rx="4" fill="none" stroke="#365a7d" stroke-width="4"/><rect x="8" y="36" width="20" height="20" rx="4" fill="none" stroke="#365a7d" stroke-width="4"/><rect x="14" y="14" width="8" height="8" rx="2" fill="#2E7D32"/><rect x="42" y="14" width="8" height="8" rx="2" fill="#2E7D32"/><rect x="14" y="42" width="8" height="8" rx="2" fill="#2E7D32"/><rect x="38" y="38" width="7" height="7" rx="1.5" fill="#365a7d"/><rect x="49" y="38" width="7" height="7" rx="1.5" fill="#365a7d"/><rect x="38" y="49" width="7" height="7" rx="1.5" fill="#365a7d"/><rect x="49" y="49" width="7" height="7" rx="1.5" fill="#2E7D32"/></svg></div><h2></h2><p></p><span class="arrow">Belépés a játékba <svg class="ico ico-arrow-right"><use href="#ico-arrow-right"></use></svg></span>';
       a.querySelector('h2').textContent = str(g.title, 'QR-játék', 80); a.querySelector('p').textContent = str(g.desc, 'Keresd meg a QR-kódokat, és oldd meg a feladatokat!', 300);
       grid.appendChild(a);
@@ -1006,4 +1097,18 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
   W.addEventListener('load', function () { try { replaceTexts(D.body); } catch (e) {} });
   setInterval(function () { try { updatePhone(); updateStatus(); } catch (e) {} }, 30000);
+  /* A tartalomból (admin) vagy a kódból érkező belső „valami.html” hivatkozások tiszta címre cserélése (a KEEP_HTML oldalak kivételével). */
+  function cleanHref(h) {
+    var m = /^(?:\.\/|\/)?([A-Za-z0-9_-]+)\.html([?#].*)?$/.exec(h || '');
+    if (!m || KEEP_HTML[m[1].toLowerCase()]) return h;
+    return (m[1].toLowerCase() === 'index' ? '/' : '/' + m[1]) + (m[2] || '');
+  }
+  function cleanLinks() {
+    Array.prototype.forEach.call(D.querySelectorAll('a[href]'), function (a) { var h = a.getAttribute('href'), c = cleanHref(h); if (c !== h) a.setAttribute('href', c); });
+  }
+  (function () {
+    var t = 0, again = function () { clearTimeout(t); t = setTimeout(cleanLinks, 120); };
+    function start() { cleanLinks(); if (W.MutationObserver && D.body) new MutationObserver(again).observe(D.body, { childList: true, subtree: true }); }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
+  })();
 })();

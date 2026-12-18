@@ -2,7 +2,7 @@
 // v2: network-first stratégia a HTML oldalakhoz, hogy a telepített PWA-k
 // mindig a legfrissebb verziót kapják amint van internetkapcsolat, és csak
 // offline esetén essenek vissza a gyorsítótárazott változatra.
-const CACHE_NAME = 'gondviseles-gyogyszertar-v56';
+const CACHE_NAME = 'gondviseles-gyogyszertar-v59';
 // Azok a külső (más eredetű) domainek, amelyekről betöltött, ikonokhoz/betűtípusokhoz
 // szükséges erőforrásokat (CSS, woff2 fájlok) a PWA offline használatához is
 // gyorsítótárazzuk, hogy internet nélkül is helyesen jelenjenek meg az ikonok és
@@ -130,7 +130,11 @@ self.addEventListener('fetch', function (event) {
         return response;
       }).catch(function () {
         return caches.match(req).then(function (cached) {
-          return cached || caches.match('index.html');
+          if (cached) return cached;
+          // tiszta URL (pl. /receptek): a gyorsítótárban az oldal „.html” néven van elmentve
+          const f = reqUrl.pathname.replace(/^.*\//, '');
+          const alt = f === '' ? 'index.html' : (/\.[A-Za-z0-9]+$/.test(f) ? '' : f + '.html');
+          return (alt ? caches.match(alt) : Promise.resolve(null)).then(function (c2) { return c2 || caches.match('index.html'); });
         });
       })
     );

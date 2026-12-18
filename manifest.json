@@ -42,19 +42,19 @@
   "shortcuts": [
     {
       "name": "Nyitvatartás",
-      "url": "index.html#nyitvatartas"
+      "url": "./#nyitvatartas"
     },
     {
       "name": "Receptek",
-      "url": "receptek.html"
+      "url": "receptek"
     },
     {
       "name": "Tünetkereső",
-      "url": "tunetek-kereso.html"
+      "url": "tunetek-kereso"
     },
     {
       "name": "Gyógyszer-labirintus",
-      "url": "gyogyszer-labirintus.html"
+      "url": "gyogyszer-labirintus"
     }
   ]
 }

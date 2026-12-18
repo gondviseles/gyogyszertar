@@ -61,12 +61,12 @@
   }
 
   function pageId() {
-    var f = (W.location.pathname.split('/').pop() || '').toLowerCase();
-    if (f === '' || f === 'index.html' || f === 'index') {
+    var f = (W.location.pathname.split('/').pop() || '').toLowerCase().replace(/\.html$/, '');
+    if (f === '' || f === 'index') {
       var h = (W.location.hash || '').replace('#', '');
       return Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'fooldal';
     }
-    return Object.prototype.hasOwnProperty.call(FILES, f) ? FILES[f] : null;      // ismeretlen oldalt nem mérünk
+    return Object.prototype.hasOwnProperty.call(FILES, f + '.html') ? FILES[f + '.html'] : null;      // ismeretlen oldalt nem mérünk
   }
 
   function device() {
