@@ -20,7 +20,7 @@
         }
         .error-card {
             background: #ffffff;
-            max-width: 520px;
+            max-width: 560px;
             width: 100%;
             padding: 40px 30px;
             border-radius: 16px;
@@ -45,32 +45,48 @@
             line-height: 1.6;
             margin-bottom: 25px;
         }
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 25px;
-        }
         .btn-primary {
+            display: inline-block;
             background-color: #166534;
             color: #ffffff;
             text-decoration: none;
-            padding: 12px 24px;
+            padding: 13px 28px;
             border-radius: 8px;
             font-weight: 600;
+            font-size: 1rem;
             transition: background 0.2s;
+            margin-bottom: 28px;
         }
         .btn-primary:hover {
             background-color: #14532d;
         }
-        .btn-secondary {
-            background-color: #e2e8f0;
-            color: #1e293b;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 8px;
+        .suggestions-title {
+            font-size: 0.95rem;
             font-weight: 600;
+            color: #334155;
+            margin: 0 0 14px 0;
+        }
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            border-color: #cbd5e1;
         }
         .contact-box {
             border-top: 1px solid #e2e8f0;
@@ -89,9 +105,16 @@
         <h1>A keresett oldal nem található</h1>
         <p>Sajnáljuk, a megnyitott hivatkozás elavult, megváltozott vagy hibásan lett beírva.</p>
         
-        <div class="btn-group">
-            <a href="index.html" class="btn-primary">Vissza a főoldalra</a>
-            
+        <a href="index.html" class="btn-primary">Vissza a főoldalra</a>
+
+        <div class="suggestions-title">Esetleg ezt keresheti:</div>
+        <div class="btn-grid">
+            <a href="index.html#akciok" class="btn-secondary">Akciók</a>
+            <a href="gyogyszer-labirintus.html" class="btn-secondary">Játékok</a>
+            <a href="szinezok.html" class="btn-secondary">Színezők</a>
+            <a href="dokumentumtar.html" class="btn-secondary">Letölthető egészségügyi naplók</a>
+            <a href="receptek.html" class="btn-secondary">Receptek</a>
+            <a href="web-gyogyszeresz.html" class="btn-secondary">Web gyógyszerész</a>
         </div>
 
         <div class="contact-box">
