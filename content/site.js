@@ -190,6 +190,49 @@ window.GY_CONTENT = {
    "photos": []
   },
   {
+   "name": "Zsírszegény, diétás töltött káposzta",
+   "cat": "🎄KARÁCSONYI✨",
+   "cats": [
+    "🎄KARÁCSONYI✨",
+    "Főételek"
+   ],
+   "desc": "A klasszikus fogás könnyített, zsírszegény változata pulykahússal és bulgurral, amely kíméli a gyomrot, mégis megőrzi a hagyományos ízeket.",
+   "serv": "4-5 adag",
+   "prep": "30 perc",
+   "cook": "kb. 60 perc",
+   "oven": "",
+   "ingredients": [
+    "• 500 g darált pulykacomb (vagy pulykamell)",
+    "• 150 g száraz bulgur (vagy nagy szemű zabpehely)",
+    "• 8–10 db savanyú káposztalevél (vagy előfőzött édes káposztalevél)",
+    "• 500 g szálas savanyú káposzta",
+    "• 1 db közepes fej vöröshagyma (kb. 100 g), apró kockákra vágva",
+    "• 2 gerezd fokhagyma (átnyomva)",
+    "• 1 db egész tojás",
+    "• 2 evőkanál olívaolaj (vagy kókuszolaj)",
+    "• 300 ml sűrű paradicsomlé (passata)",
+    "• 1–1,5 liter tiszta víz (amennyi az alapanyagokat éppen elfedi)",
+    "• 2 db babérlevél",
+    "• 1 teáskanál édesnemes fűszerpaprika",
+    "• 1–1,5 teáskanál só (apránként adagolva – a káposzta sótartalmához igazítva)",
+    "• 0,5 teáskanál frissen őrölt fekete bors",
+    "• 0,5 teáskanál őrölt fűszerkömény",
+    "• 10–12%-os zsírszegény tejföl vagy sűrű natúr joghurt a tálaláshoz (elhagyható)"
+   ],
+   "steps": [
+    "1. A bulgurt folyó víz alatt átöblítjük, majd egy tálban forró vízzel felöntjük, lefedjük, és 10–15 percig pihentetjük, amíg felveszi a nedvességet, ezt követően alaposan lecsepegtetjük. Amennyiben a savanyú káposzta túl intenzív ízű vagy sós, hideg vízben átmossuk, és kinyomkodjuk belőle a felesleges levet.",
+    "2. A káposztalevelek vastagabb, középső erezetét egy éles késsel lapjában elvékonyítjuk, hogy a levelek rugalmasan hajlíthatók legyenek, és ne törjenek el göngyölés közben.",
+    "3. Egy serpenyőben felhevítjük az olívaolajat, és alacsony hőfokon áttetszőre pároljuk rajta az apróra vágott vöröshagymát. Levesszük a tűzhelyről, és még melegen elkeverjük benne az édesnemes fűszerpaprikát, hogy a színe és aromája kioldódjon, de ne égjen meg.",
+    "4. Egy mélyebb keverőtálban egynemű masszává gyúrjuk a darált pulykahúst, az előkészített bulgurt, a paprikás hagymás alapot, az átnyomott fokhagymát, a tojást, valamint a sót, a borsot és a fűszerköményt.",
+    "5. A fűszeres húsmasszából kisebb, hosszúkás hengereket formázunk, egy-egy káposztalevél tövébe helyezzük őket, majd szorosan felcsavarjuk. A levelek kilógó széleit óvatosan a tekercsek belseje felé tűrjük, hogy főzés alatt egyben maradjanak.",
+    "6. Egy szélesebb lábos alját kibéleljük a szálas savanyú káposzta felével. Erre sorakoztatjuk szorosan egymás mellé az elkészített batyukat, elhelyezzük köztük a babérleveleket, végül a maradék savanyú káposztával egyenletesen betakarjuk az egészet.",
+    "7. Annyi hideg vizet öntünk rá, amennyi éppen ellepi a felső káposztaréteget. Fedő alatt, takaréklángon, csendes gyöngyözéssel 30 percig pároljuk. Ekkor ráöntjük a paradicsomlevet – fakanál használata nélkül, csupán a lábast finoman megmozgatva oszlatjuk el –, és további 30 perc alatt minden alapanyagot vajpuhára főzünk."
+   ],
+   "tip": "Mivel sem lisztes sűrítést, sem füstölt zsiradékot nem tartalmaz, az étel könnyed marad, és nem okoz teltségérzetet. Légmentesen záródó dobozban, hűtőszekrényben 4–5 napig megőrzi frissességét, az ízek pedig az állás során még harmonikusabbá válnak. Adagolva kiválóan fagyasztható.",
+   "allergens": "tojás, glutén (a bulgur miatt; zabpehellyel vagy barna rizzsel gluténmentessé tehető), tejtermék (amennyiben tejföllel vagy joghurttal kínáljuk).",
+   "photos": []
+  },
+  {
    "name": "Görögdinnye-fetasaláta mentával",
    "cat": "Könnyű ételek",
    "desc": "Frissítő nyári saláta, sok folyadékkal és C-vitaminnal a hőségre.",
@@ -1103,64 +1146,66 @@ window.GY_CONTENT = {
     0,
     1,
     2,
-    3
+    3,
+    4
    ]
   },
   {
    "name": "Könnyű ételek",
    "idx": [
-    4,
     5,
     6,
     7,
     8,
     9,
-    10
+    10,
+    11
    ]
   },
   {
    "name": "Levesek",
    "idx": [
-    11,
     12,
     13,
     14,
     15,
+    16,
     0,
-    16
+    17
    ]
   },
   {
    "name": "Főételek",
    "idx": [
-    17,
     18,
     19,
     20,
     21,
-    22
+    22,
+    23,
+    4
    ]
   },
   {
    "name": "Italok",
    "idx": [
     2,
-    23,
-    3,
     24,
+    3,
     25,
-    26
+    26,
+    27
    ]
   },
   {
    "name": "Desszertek",
    "idx": [
-    27,
     28,
-    1,
     29,
+    1,
     30,
-    31
+    31,
+    32
    ]
   }
  ],
@@ -1666,5 +1711,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797625699294
+ "rev": 1797626275725
 };
