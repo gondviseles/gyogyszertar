@@ -1357,7 +1357,9 @@ window.GY_CONTENT = {
    ],
    "hidden": [
     "gy-ad-szekcio"
-   ]
+   ],
+   "custom": [],
+   "extra": {}
   }
  },
  "ai": {
@@ -1376,9 +1378,9 @@ window.GY_CONTENT = {
   "welcome": true,
   "popup": {
    "enabled": true,
-   "delay": 120,
-   "title": "",
-   "text": ""
+   "delay": 150,
+   "title": "Iratkozzon fel HÍRLEVELÜNKRE! - Nem marad le semmiről😊",
+   "text": "Értesüljön elsőként akcióinkról, egészségügyi tippjeinkről és híreinkről – közvetlenül a postaládájába. \nHavonta csak pár e-mailt küldünk, hogy ne zavarjuk nyugalmát! - Megéri 😉"
   },
   "fb": {
    "projectId": "gondviseles-web-admin",
@@ -1464,5 +1466,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797577364177
+ "rev": 1797582923053
 };
