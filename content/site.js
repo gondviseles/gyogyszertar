@@ -233,6 +233,65 @@ window.GY_CONTENT = {
    "photos": []
   },
   {
+   "name": "Diétás mákos és diós bejgli",
+   "cat": "🎄KARÁCSONYI✨",
+   "cats": [
+    "🎄KARÁCSONYI✨",
+    "Desszertek"
+   ],
+   "desc": "Az ünnepi asztal elmaradhatatlan süteményének tudatosabb, alakbarát változata: a finomított fehér lisztet teljes kiőrlésű és zabliszt keveréke, a hagyományos cukrot pedig energiamentes édesítőszer váltja fel, így vércukorszint-ingadozás nélkül élvezhető a megszokott, gazdag ízvilág.",
+   "serv": "2 rúd (kb. 24 szelet)",
+   "prep": "40 perc (+ pihentetés)",
+   "cook": "35 perc",
+   "oven": "",
+   "ingredients": [
+    "A tésztához:",
+    "• 250 g teljes kiőrlésű tönkölybúzaliszt",
+    "• 150 g finomra őrölt zabliszt",
+    "• 150 g hideg vaj (vagy laktózmentes margarin)",
+    "• 40 g eritrit (porrá őrölve)",
+    "• 15 g friss élesztő",
+    "• 1 dl langyos, zsírszegény tej (vagy cukrozatlan növényi ital)",
+    "• 1 db egész tojás + 1 db tojássárgája",
+    "• 1 csipet só",
+    "A mákos töltelékhez (1 rúdhoz):",
+    "• 200 g darált mák",
+    "• 80 g eritrit",
+    "• 1,2 dl víz (vagy tej)",
+    "• 1 db kezeletlen citrom reszelt héja",
+    "• 1 teáskanál őrölt fahéj",
+    "• 1 evőkanál cukormentes baracklekvár (a szaftossághoz)",
+    "A diós töltelékhez (1 rúdhoz):",
+    "• 200 g darált dió",
+    "• 80 g eritrit",
+    "• 1 dl víz (vagy tej)",
+    "• 1 db kezeletlen narancs reszelt héja",
+    "• 1 teáskanál őrölt fahéj",
+    "• 1 evőkanál cukormentes baracklekvár",
+    "A kenéshez:",
+    "• 1 db tojássárgája és 1 db tojásfehérje különválasztva"
+   ],
+   "steps": [
+    "1. A langyos tejben elkeverünk egy csipet eritritet, belemorzsoljuk a friss élesztőt, és 10 perc alatt hagyjuk felfutni.",
+    "2. Egy tálban elvegyítjük a kétféle lisztet, a porrá őrölt eritritet és a sót, majd elmorzsoljuk benne a felkockázott hideg vajat. Hozzáadjuk a tojást, a tojássárgáját és a felfuttatott élesztőt, majd gyors mozdulatokkal rugalmas tésztát gyúrunk belőle. Két egyenlő részre osztjuk, folpackba csomagoljuk, és 30 percre hűtőszekrénybe tesszük.",
+    "3. Közben elkészítjük a töltelékeket: a vizet az eritrittel felforraljuk, majd külön-külön edényben leforrázzuk vele a darált mákot és a darált diót. Belekeverjük a reszelt citrusok héját, a fahéjat és a cukormentes lekvárt, majd hagyjuk teljesen kihűlni.",
+    "4. A pihentetett tésztacipókat enyhén lisztezett felületen kb. 25x30 cm-es, egyenletes téglalapokká nyújtjuk.",
+    "5. Elosztjuk rajtuk a kihűlt töltelékeket úgy, hogy a tészta szélein mindenhol hagyunk egy 1,5–2 cm-es üres sávot. A két rövidebb szélét behajtjuk, majd a hosszabbik oldalától indulva szorosan feltekerjük a rudakat.",
+    "6. Sütőpapírral bélelt tepsire helyezzük őket, lekenjük a felvert tojássárgájával, és hűvös helyen pihentetjük, amíg a máz megszárad rajtuk (kb. 30–40 perc). Ezt követően átkenjük a tojásfehérjével is, és újabb 30 percet várunk – ettől kapja meg a klasszikus márványos mintázatot.",
+    "7. Sütés előtt egy hurkapálcával vagy villával több helyen egészen a tepsi aljáig megszurkáljuk a rudakat, hogy a gőz távozni tudjon, és a tészta ne repedjen szét. Előmelegített, 180 °C-os sütőben 30–35 perc alatt aranybarnára sütjük.",
+    "1. A langyos tejben elkeverünk egy csipet eritritet, belemorzsoljuk a friss élesztőt, és 10 perc alatt hagyjuk felfutni.",
+    "2. Egy tálban elvegyítjük a kétféle lisztet, a porrá őrölt eritritet és a sót, majd elmorzsoljuk benne a felkockázott hideg vajat. Hozzáadjuk a tojást, a tojássárgáját és a felfuttatott élesztőt, majd gyors mozdulatokkal rugalmas tésztát gyúrunk belőle. Két egyenlő részre osztjuk, folpackba csomagoljuk, és 30 percre hűtőszekrénybe tesszük.",
+    "3. Közben elkészítjük a töltelékeket: a vizet az eritrittel felforraljuk, majd külön-külön edényben leforrázzuk vele a darált mákot és a darált diót. Belekeverjük a reszelt citrusok héját, a fahéjat és a cukormentes lekvárt, majd hagyjuk teljesen kihűlni.",
+    "4. A pihentetett tésztacipókat enyhén lisztezett felületen kb. 25x30 cm-es, egyenletes téglalapokká nyújtjuk.",
+    "5. Elosztjuk rajtuk a kihűlt töltelékeket úgy, hogy a tészta szélein mindenhol hagyunk egy 1,5–2 cm-es üres sávot. A két rövidebb szélét behajtjuk, majd a hosszabbik oldalától indulva szorosan feltekerjük a rudakat.",
+    "6. Sütőpapírral bélelt tepsire helyezzük őket, lekenjük a felvert tojássárgájával, és hűvös helyen pihentetjük, amíg a máz megszárad rajtuk (kb. 30–40 perc). Ezt követően átkenjük a tojásfehérjével is, és újabb 30 percet várunk – ettől kapja meg a klasszikus márványos mintázatot.",
+    "7. Sütés előtt egy hurkapálcával vagy villával több helyen egészen a tepsi aljáig megszurkáljuk a rudakat, hogy a gőz távozni tudjon, és a tészta ne repedjen szét. Előmelegített, 180 °C-os sütőben 30–35 perc alatt aranybarnára sütjük."
+   ],
+   "tip": "A töltelék állaga kulcsfontosságú: ne legyen túl folyós, de száraz sem, különben kirepesztheti a tésztát. Szeletelés előtt várjuk meg, amíg a rudak teljesen kihűlnek. Folpackba vagy alufóliába tekerve, hűvös kamrában 1–2 hétig is megőrzi omlósságát.",
+   "allergens": "glutén (tönkölybúza, zab), tojás, tejtermék (vaj, tej – növényi alternatívákkal kiváltható), diófélék.",
+   "photos": []
+  },
+  {
    "name": "Görögdinnye-fetasaláta mentával",
    "cat": "Könnyű ételek",
    "desc": "Frissítő nyári saláta, sok folyadékkal és C-vitaminnal a hőségre.",
@@ -1147,42 +1206,43 @@ window.GY_CONTENT = {
     1,
     2,
     3,
-    4
+    4,
+    5
    ]
   },
   {
    "name": "Könnyű ételek",
    "idx": [
-    5,
     6,
     7,
     8,
     9,
     10,
-    11
+    11,
+    12
    ]
   },
   {
    "name": "Levesek",
    "idx": [
-    12,
     13,
     14,
     15,
     16,
+    17,
     0,
-    17
+    18
    ]
   },
   {
    "name": "Főételek",
    "idx": [
-    18,
     19,
     20,
     21,
     22,
     23,
+    24,
     4
    ]
   },
@@ -1190,22 +1250,23 @@ window.GY_CONTENT = {
    "name": "Italok",
    "idx": [
     2,
-    24,
-    3,
     25,
+    3,
     26,
-    27
+    27,
+    28
    ]
   },
   {
    "name": "Desszertek",
    "idx": [
-    28,
     29,
-    1,
     30,
+    1,
     31,
-    32
+    32,
+    33,
+    5
    ]
   }
  ],
@@ -1711,5 +1772,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797626275725
+ "rev": 1797626422577
 };
