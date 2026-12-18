@@ -63,6 +63,44 @@ window.GY_CONTENT = {
  },
  "receptek": [
   {
+   "name": "Csirkehúsleves gyökérzöldségekkel",
+   "cat": "🎄KARÁCSONYI✨",
+   "cats": [
+    "🎄KARÁCSONYI✨",
+    "Levesek"
+   ],
+   "desc": "Hagyományos erőleves, gyakran fogyasztott megfázás idején.",
+   "serv": "4–5 adag",
+   "prep": "20 perc",
+   "cook": "90 perc",
+   "oven": "",
+   "ingredients": [
+    "500 g csirkehús csonttal (pl. csirkecomb, szárny vagy csontos mell)",
+    "2 liter hideg víz",
+    "2 db sárgarépa (kb. 250 g)",
+    "1 db petrezselyemgyökér (kb. 80 g)",
+    "1/2 közepes zellergumó (kb. 150 g)",
+    "1 db vöröshagyma héjastul, félbevágva",
+    "5–6 szem egész fekete bors",
+    "1 db babérlevél (kihagyható)",
+    "1–1,5 teáskanál só (6–9 g), fokozatosan, kóstolgatva",
+    "2 evőkanál friss petrezselyemzöld (aprítva)",
+    "cérnametészta vagy csillagtészta a tálaláshoz (kihagyható)"
+   ],
+   "steps": [
+    "A húst megmossuk, nagy lábasba tesszük, és 2 liter hideg vízzel felöntjük. Hideg vízből indítva ízesebb lesz a leves.",
+    "Közepes lángon felforraljuk, a habját és a szennyeződést folyamatosan leszedjük (kb. 5–10 perc).",
+    "Hozzáadjuk a héjastul félbevágott hagymát (ez adja az arany színt), a borsot, a babérlevelet és 1 teáskanál sót.",
+    "Lefedve, nagyon kis lángon, gyöngyöző forrással 30 percig főzzük. Ezután hozzáadjuk a megtisztított, egészben hagyott sárgarépát, petrezselyemgyökeret és zellert.",
+    "A levest összesen 60–75 percig főzzük, amíg a hús a csontról könnyen leválik, és a zöldségek puhák. Ne forraljuk hevesen, mert a leves zavaros lesz.",
+    "A húst és a zöldségeket kiszedjük, a levest szitán átszűrjük. A húst csontról lefejtjük, kisebb darabokra szedjük. A répát és a petrezselyemgyökeret karikázzuk.",
+    "Kóstolás után sózzuk, és tálaláskor a leveshez adjuk a húst, a zöldségeket, a friss petrezselyemzöldet és (ha szeretjük) az előre külön megfőzött tésztát."
+   ],
+   "tip": "Ha kihűtjük, a zsír a tetején megdermed, és könnyen leszedhető. Hűtőben 3 napig eláll, fagyasztható. A húsleves finom, könnyen emészthető étel, de nem helyettesíti az orvosi kezelést.",
+   "allergens": "zeller, glutén (ha tésztával tálaljuk)",
+   "photos": []
+  },
+  {
    "name": "Görögdinnye-fetasaláta mentával",
    "cat": "Könnyű ételek",
    "desc": "Frissítő nyári saláta, sok folyadékkal és C-vitaminnal a hőségre.",
@@ -88,7 +126,11 @@ window.GY_CONTENT = {
     "Az öntetet a tetejére csorgatjuk, még egyszer óvatosan átforgatjuk, kóstolás után szükség esetén 1 csipet sóval ízesítjük, és azonnal tálaljuk."
    ],
    "tip": "Tálalás előtt ne keverjük össze túl korán: 20–30 perc után a dinnye leve kiengedi a salátát. Maradékot hűtőben, lefedve legfeljebb 1 napig érdemes tartani.",
-   "allergens": "tej"
+   "allergens": "tej",
+   "cats": [
+    "Könnyű ételek"
+   ],
+   "photos": []
   },
   {
    "name": "Cékla-kecskesajt saláta dióval",
@@ -118,7 +160,11 @@ window.GY_CONTENT = {
     "Az öntettel meglocsoljuk, és azonnal tálaljuk."
    ],
    "tip": "A cékla színezi a kezet: érdemes gumikesztyűt használni. A kecskesajtot hidegen könnyebb morzsolni. Az öntetet csak tálalás előtt öntsük rá, hogy a rukkola ropogós maradjon.",
-   "allergens": "tej, dió, mustár"
+   "allergens": "tej, dió, mustár",
+   "cats": [
+    "Könnyű ételek"
+   ],
+   "photos": []
   },
   {
    "name": "Avokádós-tojásos pirítós",
@@ -145,7 +191,11 @@ window.GY_CONTENT = {
     "A tojásokat szeletekre vágjuk, ráhelyezzük, megszórjuk borssal és (ha szeretjük) chilipehellyel. Azonnal fogyasszuk."
    ],
    "tip": "Az avokádó akkor érett, ha a hüvelykujjal megnyomva enyhén enged. A citromlé lassítja a megbarnulását. Sült tojáshoz: kevés olajon, fedő alatt, közepes lángon 3–4 percig sütjük.",
-   "allergens": "glutén, tojás"
+   "allergens": "glutén, tojás",
+   "cats": [
+    "Könnyű ételek"
+   ],
+   "photos": []
   },
   {
    "name": "Quinoasaláta grillzöldségekkel",
@@ -176,7 +226,11 @@ window.GY_CONTENT = {
     "A quinoát összeforgatjuk a zöldségekkel, a petrezselyemmel, 1 evőkanál olívaolajjal, a citromlével és a borssal. Szobahőmérsékleten vagy hidegen tálaljuk."
    ],
    "tip": "Hűtőben, lezárt dobozban 2 napig eláll, ebédre is jó. Ha nincs grillserpenyő, a zöldségeket 220 °C-ra előmelegített sütőben 20–25 percig sütjük, félidőben megfordítva.",
-   "allergens": "nincs a gyakori allergének közül"
+   "allergens": "nincs a gyakori allergének közül",
+   "cats": [
+    "Könnyű ételek"
+   ],
+   "photos": []
   },
   {
    "name": "Padlizsánkrém teljes kiőrlésű pitával",
@@ -205,7 +259,11 @@ window.GY_CONTENT = {
     "A pitákat száraz serpenyőben oldalanként 30 másodpercig, vagy 160 °C-os sütőben 3–4 percig melegítjük. A krémet mellé tálaljuk."
    ],
    "tip": "Hűtőben, lezárva 3 napig eláll. Ízesíthető 1 evőkanál tahinivel (szezám az allergén) és friss petrezselyemmel. Gázrózsán vagy parázson sütve még füstösebb lesz.",
-   "allergens": "glutén (pita)"
+   "allergens": "glutén (pita)",
+   "cats": [
+    "Könnyű ételek"
+   ],
+   "photos": []
   },
   {
    "name": "Sütőtökös-zabpelyhes reggeli kása",
@@ -230,7 +288,11 @@ window.GY_CONTENT = {
     "A tűzről levéve 2 percig pihentetjük, majd kóstolás után 1 evőkanál mézzel édesítjük, szükség esetén még egyel. Melegen tálaljuk."
    ],
    "tip": "Sütőtökpüré készítéséhez: 600 g nyers, hámozott sütőtököt 2–3 cm-es kockákra vágunk, és 200 °C-os előmelegített sütőben 25–30 percig sütjük, vagy gőzben 12–15 percig pároljuk, majd villával péppé törjük. A sütőtök természetesen édes, ezért gyakran kevés méz is elég.",
-   "allergens": "tej (ha tehéntejjel készül), glutén (a zab keresztszennyeződés miatt)"
+   "allergens": "tej (ha tehéntejjel készül), glutén (a zab keresztszennyeződés miatt)",
+   "cats": [
+    "Könnyű ételek"
+   ],
+   "photos": []
   },
   {
    "name": "Csicseriborsó saláta petrezselyemmel",
@@ -258,7 +320,11 @@ window.GY_CONTENT = {
     "15 percig állni hagyjuk, hogy az ízek összeérjenek, majd tálaljuk."
    ],
    "tip": "Szárított csicseriborsóból: 8–12 órát áztatjuk hideg vízben, leszűrjük, majd friss vízben 60–90 percig főzzük (kuktában 20–25 perc), amíg puha. Hűtőben, lezárva 3 napig eláll.",
-   "allergens": "nincs a gyakori allergének közül"
+   "allergens": "nincs a gyakori allergének közül",
+   "cats": [
+    "Könnyű ételek"
+   ],
+   "photos": []
   },
   {
    "name": "Gyömbéres sárgarépakrémleves",
@@ -287,7 +353,11 @@ window.GY_CONTENT = {
     "Sóval, borssal és citromlével ízesítjük. Melegen tálaljuk."
    ],
    "tip": "Hűtőben, lezárva 3 napig eláll, 3 hónapig fagyasztható. Tálalhatjuk egy kanál natúr joghurttal vagy pirított tökmaggal. Ha a zöldségalaplé zellert tartalmaz, az allergén lehet.",
-   "allergens": "zeller (az alaplétől függően)"
+   "allergens": "zeller (az alaplétől függően)",
+   "cats": [
+    "Levesek"
+   ],
+   "photos": []
   },
   {
    "name": "Zöldborsó krémleves mentával",
@@ -315,7 +385,11 @@ window.GY_CONTENT = {
     "Sóval és borssal ízesítjük, és melegen tálaljuk, tetejére kanálnyi joghurttal és egy-két mentalevéllel."
    ],
    "tip": "Hidegen is finom nyári levesként. Hűtőben 2 napig eláll. Ha gyorsan lehűtjük (pl. jeges vízfürdőben), a színe élénk marad.",
-   "allergens": "tej (vaj, joghurt), zeller (az alaplétől függően)"
+   "allergens": "tej (vaj, joghurt), zeller (az alaplétől függően)",
+   "cats": [
+    "Levesek"
+   ],
+   "photos": []
   },
   {
    "name": "Lencseleves fokhagymával",
@@ -347,7 +421,11 @@ window.GY_CONTENT = {
     "A babérlevelet kivesszük. Sóval és borssal ízesítjük, a végén egy kevés ecettel vagy citromlével élénkíthetjük. Melegen tálaljuk."
    ],
    "tip": "A sót a főzés vége felé tegyük bele, mert a korábbi sózás megkeményítheti a lencsét. Hűtőben 4 napig eláll, fagyasztható. Pirított kenyérkockával vagy egy kanál joghurttal is finom.",
-   "allergens": "zeller"
+   "allergens": "zeller",
+   "cats": [
+    "Levesek"
+   ],
+   "photos": []
   },
   {
    "name": "Karfiolkrémleves currylevelekkel",
@@ -376,7 +454,11 @@ window.GY_CONTENT = {
     "Hozzáadjuk a tejszínt, és 2 percig melegítjük (ne forraljuk fel). Sóval és borssal ízesítjük, melegen tálaljuk."
    ],
    "tip": "Könnyebb változat: tejszín helyett 100 ml növényi tejjel vagy a főzőlével is krémes marad. Hűtőben 3 napig eláll. A currypor mustárt is tartalmazhat.",
-   "allergens": "tej (tejszín), mustár (nyomokban), zeller (az alaplétől függően)"
+   "allergens": "tej (tejszín), mustár (nyomokban), zeller (az alaplétől függően)",
+   "cats": [
+    "Levesek"
+   ],
+   "photos": []
   },
   {
    "name": "Paradicsomleves bazsalikommal",
@@ -406,40 +488,11 @@ window.GY_CONTENT = {
     "Sóval, borssal ízesítjük, és ha túl savanyú, egy csipetnyi cukorral vagy reszelt sárgarépával lágyítjuk. Friss bazsalikommal tálaljuk."
    ],
    "tip": "Hidegen is finom. Hűtőben 3 napig eláll, fagyasztható. A bazsalikomot főzés végén tegyük bele, így megmarad az aromája.",
-   "allergens": "zeller (az alaplétől függően)"
-  },
-  {
-   "name": "Csirkehúsleves gyökérzöldségekkel",
-   "cat": "Levesek",
-   "desc": "Hagyományos erőleves, gyakran fogyasztott megfázás idején.",
-   "serv": "4–5 adag",
-   "prep": "20 perc",
-   "cook": "90 perc",
-   "oven": "",
-   "ingredients": [
-    "500 g csirkehús csonttal (pl. csirkecomb, szárny vagy csontos mell)",
-    "2 liter hideg víz",
-    "2 db sárgarépa (kb. 250 g)",
-    "1 db petrezselyemgyökér (kb. 80 g)",
-    "1/2 közepes zellergumó (kb. 150 g)",
-    "1 db vöröshagyma héjastul, félbevágva",
-    "5–6 szem egész fekete bors",
-    "1 db babérlevél (kihagyható)",
-    "1–1,5 teáskanál só (6–9 g), fokozatosan, kóstolgatva",
-    "2 evőkanál friss petrezselyemzöld (aprítva)",
-    "cérnametészta vagy csillagtészta a tálaláshoz (kihagyható)"
+   "allergens": "zeller (az alaplétől függően)",
+   "cats": [
+    "Levesek"
    ],
-   "steps": [
-    "A húst megmossuk, nagy lábasba tesszük, és 2 liter hideg vízzel felöntjük. Hideg vízből indítva ízesebb lesz a leves.",
-    "Közepes lángon felforraljuk, a habját és a szennyeződést folyamatosan leszedjük (kb. 5–10 perc).",
-    "Hozzáadjuk a héjastul félbevágott hagymát (ez adja az arany színt), a borsot, a babérlevelet és 1 teáskanál sót.",
-    "Lefedve, nagyon kis lángon, gyöngyöző forrással 30 percig főzzük. Ezután hozzáadjuk a megtisztított, egészben hagyott sárgarépát, petrezselyemgyökeret és zellert.",
-    "A levest összesen 60–75 percig főzzük, amíg a hús a csontról könnyen leválik, és a zöldségek puhák. Ne forraljuk hevesen, mert a leves zavaros lesz.",
-    "A húst és a zöldségeket kiszedjük, a levest szitán átszűrjük. A húst csontról lefejtjük, kisebb darabokra szedjük. A répát és a petrezselyemgyökeret karikázzuk.",
-    "Kóstolás után sózzuk, és tálaláskor a leveshez adjuk a húst, a zöldségeket, a friss petrezselyemzöldet és (ha szeretjük) az előre külön megfőzött tésztát."
-   ],
-   "tip": "Ha kihűtjük, a zsír a tetején megdermed, és könnyen leszedhető. Hűtőben 3 napig eláll, fagyasztható. A húsleves finom, könnyen emészthető étel, de nem helyettesíti az orvosi kezelést.",
-   "allergens": "zeller, glutén (ha tésztával tálaljuk)"
+   "photos": []
   },
   {
    "name": "Édesburgonya krémleves gyömbérrel",
@@ -468,7 +521,11 @@ window.GY_CONTENT = {
     "Sóval, borssal és citromlével ízesítjük, és melegen tálaljuk."
    ],
    "tip": "Hűtőben 3 napig eláll, fagyasztható. Pirított tökmaggal vagy egy kanál kókusztejjel különösen finom. Az édesburgonya természetes cukrot tartalmaz, ezt cukorbetegek vegyék figyelembe.",
-   "allergens": "zeller (az alaplétől függően)"
+   "allergens": "zeller (az alaplétől függően)",
+   "cats": [
+    "Levesek"
+   ],
+   "photos": []
   },
   {
    "name": "Sült lazac párolt zöldségekkel",
@@ -497,7 +554,11 @@ window.GY_CONTENT = {
     "A zöldségeket 1 evőkanál olívaolajjal és a maradék sóval összeforgatjuk, és a lazaccal, citromkarikával tálaljuk."
    ],
    "tip": "A lazac hűtőben legfeljebb 2 napig tartható el, újramelegítéskor 150 °C-on 8–10 percig melegítsük, hogy ne száradjon ki. Ha fagyasztott a hal, hűtőben, éjszaka olvasszuk ki.",
-   "allergens": "hal"
+   "allergens": "hal",
+   "cats": [
+    "Főételek"
+   ],
+   "photos": []
   },
   {
    "name": "Csirkemell brokkolival és barna rizzsel",
@@ -528,7 +589,11 @@ window.GY_CONTENT = {
     "A húst szeleteljük, és a rizzsel, brokkolival tálaljuk."
    ],
    "tip": "Ebédre is előkészíthető: hűtőben, lezárt dobozban 3 napig eláll. A rizst gyorsan hűtsük le, és 1 napnál tovább ne tartsuk szobahőmérsékleten.",
-   "allergens": "nincs a gyakori allergének közül"
+   "allergens": "nincs a gyakori allergének közül",
+   "cats": [
+    "Főételek"
+   ],
+   "photos": []
   },
   {
    "name": "Zöldséges quinoa tál csicseriborsóval",
@@ -559,7 +624,11 @@ window.GY_CONTENT = {
     "Szobahőmérsékleten vagy hidegen tálaljuk."
    ],
    "tip": "Hűtőben, lezárva 2 napig eláll, hideg ebédnek is kiváló. Gazdagíthatjuk 1 evőkanál magvakkal (tökmag, napraforgómag) vagy félbevágott koktélparadicsommal.",
-   "allergens": "nincs a gyakori allergének közül"
+   "allergens": "nincs a gyakori allergének közül",
+   "cats": [
+    "Főételek"
+   ],
+   "photos": []
   },
   {
    "name": "Töltött paprika teljes kiőrlésű rizzsel",
@@ -591,7 +660,11 @@ window.GY_CONTENT = {
     "Tálalás előtt 10 percig pihentetjük."
    ],
    "tip": "Hűtőben 3 napig eláll, fagyasztható. Hús nélkül (vegetáriánus változatban) kb. 15 perccel kevesebb főzési idő is elég lehet. Tejföllel vagy joghurttal tálalható.",
-   "allergens": "nincs a gyakori allergének közül (a hústól függően)"
+   "allergens": "nincs a gyakori allergének közül (a hústól függően)",
+   "cats": [
+    "Főételek"
+   ],
+   "photos": []
   },
   {
    "name": "Sült tofu ázsiai zöldségekkel",
@@ -623,7 +696,11 @@ window.GY_CONTENT = {
     "Tűzről levéve meglocsoljuk a szezámolajjal, megszórjuk a szezámmaggal. Rizzsel vagy rizstésztával tálaljuk."
    ],
    "tip": "A szójaszósz erősen sós, ezért további sózásra nincs szükség. Gluténmentesen: tamari szószt használjunk. A babcsírát gondosan mossuk meg, és tartsuk hűtőben.",
-   "allergens": "szója, szezám, glutén (a szójaszósztól függően)"
+   "allergens": "szója, szezám, glutén (a szójaszósztól függően)",
+   "cats": [
+    "Főételek"
+   ],
+   "photos": []
   },
   {
    "name": "Pulykamell currys zöldségraguval",
@@ -657,7 +734,11 @@ window.GY_CONTENT = {
     "Sóval, borssal ízesítjük, és rizzsel vagy bulgurral tálaljuk."
    ],
    "tip": "Ha sűrűbb szószt szeretnénk, a végén fedő nélkül 3–4 percig főzzük. Hűtőben 3 napig eláll. Frissen vágott korianderrel vagy petrezselyemmel tálalva még illatosabb.",
-   "allergens": "kókusz, mustár (a currypor nyomokban tartalmazhat)"
+   "allergens": "kókusz, mustár (a currypor nyomokban tartalmazhat)",
+   "cats": [
+    "Főételek"
+   ],
+   "photos": []
   },
   {
    "name": "Gyömbér-citrom-mézes forró ital",
@@ -681,7 +762,11 @@ window.GY_CONTENT = {
     "Langyosra hűlve (kb. 40 °C alatt) mézzel édesítjük, mert a forró vízben a méz értékes összetevői károsodhatnak. Melegen, kortyolgatva fogyasztjuk."
    ],
    "tip": "Egyéves kor alatti gyermeknek mézet nem szabad adni. Ha rendszeresen szed vérhígító vagy más gyógyszert, a napi több bögre gyömbérital előtt kérdezze meg orvosát vagy gyógyszerészét.",
-   "allergens": "nincs a gyakori allergének közül"
+   "allergens": "nincs a gyakori allergének közül",
+   "cats": [
+    "Italok"
+   ],
+   "photos": []
   },
   {
    "name": "Zöld turmix spenóttal és almával",
@@ -706,7 +791,11 @@ window.GY_CONTENT = {
     "Azonnal, hidegen fogyasztjuk."
    ],
    "tip": "Frissen a legfinomabb és a legvitaminosabb, de hűtőben, jól lezárt üvegben legfeljebb 24 óráig eltartható (fogyasztás előtt rázzuk össze). Az alma héjával turmixolva több rostot tartalmaz.",
-   "allergens": "nincs a gyakori allergének közül (a növényi italtól függően)"
+   "allergens": "nincs a gyakori allergének közül (a növényi italtól függően)",
+   "cats": [
+    "Italok"
+   ],
+   "photos": []
   },
   {
    "name": "Kamillás-mézes esti tea",
@@ -729,7 +818,11 @@ window.GY_CONTENT = {
     "Lassan, kortyolgatva, lefekvés előtt kb. fél órával igyuk meg."
    ],
    "tip": "Ha parlagfűre vagy más fészkesvirágzatúakra (pl. őszirózsa, körömvirág) allergiás, kamillát ne fogyasszon. Egyéves kor alatti gyermeknek mézet ne adjon. Vérhígító (pl. warfarin) szedése esetén rendszeres, nagy mennyiségű fogyasztás előtt kérdezze meg gyógyszerészét.",
-   "allergens": "fészkesvirágzatúak (kamilla), méz"
+   "allergens": "fészkesvirágzatúak (kamilla), méz",
+   "cats": [
+    "Italok"
+   ],
+   "photos": []
   },
   {
    "name": "Csipkebogyó-hibiszkusz tea",
@@ -752,7 +845,11 @@ window.GY_CONTENT = {
     "Ha szeretjük, langyosra hűlve (kb. 40 °C alatt) egy teáskanál mézzel édesítjük. Melegen vagy jéggel, hidegen is fogyasztható."
    ],
    "tip": "A csipkebogyó egész szemben is használható: durván megtörve 10–15 percig áztatjuk. A hibiszkusz enyhén vérnyomáscsökkentő hatású lehet, ezért alacsony vérnyomás, terhesség és rendszeres gyógyszerszedés esetén napi 1–2 csésze felett kérdezze meg gyógyszerészét.",
-   "allergens": "nincs a gyakori allergének közül"
+   "allergens": "nincs a gyakori allergének közül",
+   "cats": [
+    "Italok"
+   ],
+   "photos": []
   },
   {
    "name": "Currán-áfonya turmix",
@@ -776,7 +873,11 @@ window.GY_CONTENT = {
     "Pohárba töltve azonnal fogyasztjuk."
    ],
    "tip": "Ha a ribizli magjai zavarják, a turmixot szitán átszűrhetjük. Frissen a legfinomabb, de lezárva, hűtőben 1 napig eláll.",
-   "allergens": "tej (joghurt)"
+   "allergens": "tej (joghurt)",
+   "cats": [
+    "Italok"
+   ],
+   "photos": []
   },
   {
    "name": "Borsmentás-uborkás frissítő víz",
@@ -801,7 +902,11 @@ window.GY_CONTENT = {
     "Jégkockákkal, hidegen tálaljuk."
    ],
    "tip": "A vizet legfeljebb 12 órán belül fogyasszuk el, azután a citrom és az uborka héja keserűvé teheti. A gyümölcsdarabokat érdemes ekkor kiszűrni.",
-   "allergens": "nincs a gyakori allergének közül"
+   "allergens": "nincs a gyakori allergének közül",
+   "cats": [
+    "Italok"
+   ],
+   "photos": []
   },
   {
    "name": "Zabpelyhes-banános sütemény cukor nélkül",
@@ -830,7 +935,11 @@ window.GY_CONTENT = {
     "A tepsiben 10 percig hűtjük, majd kiemeljük, rácson teljesen kihűtjük, és 12 szeletre vágjuk."
    ],
    "tip": "Szobahőmérsékleten, lefedve 2 napig, hűtőben 4 napig eláll, szeletelve fagyasztható. Édesebb lesz, ha még érettebb a banán. Nem tartalmaz hozzáadott cukrot, de a banán és a mazsola természetes cukrot tartalmaz, ezt cukorbetegek vegyék figyelembe.",
-   "allergens": "tojás, dió, glutén (a zab keresztszennyeződése miatt)"
+   "allergens": "tojás, dió, glutén (a zab keresztszennyeződése miatt)",
+   "cats": [
+    "Desszertek"
+   ],
+   "photos": []
   },
   {
    "name": "Chia puding bogyós gyümölcsökkel",
@@ -855,7 +964,11 @@ window.GY_CONTENT = {
     "A bogyós gyümölcsöket a tetejére halmozzuk, és hidegen tálaljuk."
    ],
    "tip": "Lezárva, hűtőben 4 napig eláll, ezért előre elkészíthető reggelinek is. A chia magot mindig sok folyadékkal fogyasszuk, és ne együk szárazon.",
-   "allergens": "tej (ha tejjel készül), a növényi italtól függően szója vagy mandula"
+   "allergens": "tej (ha tejjel készül), a növényi italtól függően szója vagy mandula",
+   "cats": [
+    "Desszertek"
+   ],
+   "photos": []
   },
   {
    "name": "Sült alma fahéjjal és dióval",
@@ -882,7 +995,11 @@ window.GY_CONTENT = {
     "5 percig pihentetjük, majd melegen, akár egy kanál natúr joghurttal tálaljuk."
    ],
    "tip": "Hűtőben 2 napig eláll, újramelegítése mikróban 1 perc. A méz elhagyható, a gyümölcs magában is elég édes. Mikrohullámú sütőben is elkészíthető: lefedve, 4–5 percig, közepes fokozaton.",
-   "allergens": "dió"
+   "allergens": "dió",
+   "cats": [
+    "Desszertek"
+   ],
+   "photos": []
   },
   {
    "name": "Mézes-diós müzliszelet",
@@ -909,7 +1026,11 @@ window.GY_CONTENT = {
     "A tepsiben teljesen kihűtjük (kb. 1 óra), majd a sütőpapírral kiemeljük, és éles késsel 12 szeletre vágjuk."
    ],
    "tip": "Légmentesen záródó dobozban, szobahőmérsékleten 1 hétig eláll. Ha törik, nem hagytuk eléggé kihűlni vagy nem nyomkodtuk elég erősen. Kevésbé édes változathoz a méz mennyiségét 80 g-ra csökkenthetjük.",
-   "allergens": "diófélék, mogyoró, mandula, glutén (a zab keresztszennyeződése miatt)"
+   "allergens": "diófélék, mogyoró, mandula, glutén (a zab keresztszennyeződése miatt)",
+   "cats": [
+    "Desszertek"
+   ],
+   "photos": []
   },
   {
    "name": "Kókuszos-mangós chia desszert",
@@ -933,7 +1054,11 @@ window.GY_CONTENT = {
     "Tálalás előtt a pudingot átkeverjük, poharakba osztjuk, és a mangókockákkal díszítjük."
    ],
    "tip": "Lezárva, hűtőben 3 napig eláll (a mangót csak tálaláskor tegyük rá). Fagyasztott mangóból is jó, ekkor előbb engedjük fel. A mangó természetes cukrot tartalmaz, ezt cukorbetegek vegyék figyelembe.",
-   "allergens": "kókusz"
+   "allergens": "kókusz",
+   "cats": [
+    "Desszertek"
+   ],
+   "photos": []
   },
   {
    "name": "Fekete csokoládés-avokádó mousse",
@@ -961,7 +1086,76 @@ window.GY_CONTENT = {
     "Málnával vagy kakaónibssel díszítve, hidegen tálaljuk."
    ],
    "tip": "Hűtőben legfeljebb 1 napig eltartható. Hogy ne barnuljon meg a teteje, ételfóliát nyomjunk közvetlenül a mousse felszínére. Az avokádónak nagyon érettnek kell lennie, különben nem lesz selymes.",
-   "allergens": "tej (ha tejjel készül)"
+   "allergens": "tej (ha tejjel készül)",
+   "cats": [
+    "Desszertek"
+   ],
+   "photos": []
+  }
+ ],
+ "receptekKat": [
+  {
+   "name": "🎄KARÁCSONYI✨",
+   "idx": [
+    0
+   ]
+  },
+  {
+   "name": "Könnyű ételek",
+   "idx": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "Levesek",
+   "idx": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    0,
+    13
+   ]
+  },
+  {
+   "name": "Főételek",
+   "idx": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "name": "Italok",
+   "idx": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "name": "Desszertek",
+   "idx": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
   }
  ],
  "blog": [],
@@ -1466,5 +1660,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797587426248
+ "rev": 1797625375112
 };
