@@ -645,14 +645,10 @@ document.head.appendChild(c);d.classList.add('dz-pre');setTimeout(function(){d.c
             .pwa-pill-item.active { color: #fff; }
             .quick-phone { bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
 
-            /* A kezdőkép pontosan kitölti a látható területet (fejléc + alsó csúszka nélkül) */
-            .hero {
-                min-height: calc(100svh - 60px - env(safe-area-inset-top, 0px));
-                transform-origin: 50% 0; will-change: transform;
-                overflow: hidden;
-            }
-            /* A "Görgessen a részletekért" jelzés az alsó csúszka FÖLÉ kerül */
-            .scroll-down { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+            /* Telepített alkalmazás, főoldal: a kezdőkép nem tölti ki az egész képernyőt, így a hirdetés-panel és az „Aktuális akcióink” már az első képernyőn látszik.
+           (A kezdőkép magassága a min() értékeivel állítható: képernyő-arány és legnagyobb magasság.) */
+        .hero { min-height: min(56svh, 470px); transform-origin: 50% 0; will-change: transform; overflow: hidden; }
+        .scroll-down { display: none; }
 
             /* Hírek ablak: az alsó csúszka az ablak fölött marad látható és kattintható */
             .pwa-pill-nav { z-index: 98500; }
