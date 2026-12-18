@@ -1379,7 +1379,7 @@ window.GY_CONTENT = {
   "popup": {
    "enabled": true,
    "delay": 150,
-   "title": "Iratkozzon fel HÍRLEVELÜNKRE!",
+   "title": "",
    "text": "Értesüljön elsőként akcióinkról, egészségügyi tippjeinkről és híreinkről – közvetlenül a postaládájába. \nHavonta csak pár e-mailt küldünk, hogy ne zavarjuk nyugalmát! - Megéri 😉"
   },
   "fb": {
@@ -1466,5 +1466,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797587203754
+ "rev": 1797587426248
 };
