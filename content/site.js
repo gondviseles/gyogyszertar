@@ -101,6 +101,95 @@ window.GY_CONTENT = {
    "photos": []
   },
   {
+   "name": "Sült alma fahéjjal és dióval",
+   "cat": "Desszertek",
+   "desc": "Egyszerű, rostban gazdag, melegítő téli desszert.",
+   "serv": "4 adag",
+   "prep": "15 perc",
+   "cook": "25 perc",
+   "oven": "180 °C, előmelegített sütő (légkeveréses: 160 °C), középső rács",
+   "ingredients": [
+    "4 közepes alma (kb. 180–200 g/db; sütéshez jó: jonatán, idared, golden)",
+    "40 g dió (kb. 1 marék), durvára törve",
+    "1 teáskanál fahéj (kb. 2 g)",
+    "1 evőkanál méz (kb. 20 g)",
+    "50 ml víz a tepsibe",
+    "1 evőkanál mazsola (kihagyható)"
+   ],
+   "steps": [
+    "A sütőt 180 °C-ra előmelegítjük (kb. 10 perc).",
+    "Az almákat megmossuk. Mindegyiknek levágjuk a tetejét (ez lesz a sapka), és kanállal vagy gyümölcskivájóval kiemeljük a magházat úgy, hogy az alja ne törjön át (kb. 1 cm maradjon).",
+    "A diót, a fahéjat, a mézet és (ha használjuk) a mazsolát összekeverjük, és az almák üregébe nyomkodjuk. A sapkát visszatesszük.",
+    "Az almákat egy kisebb, magas peremű sütőformába vagy tepsibe állítjuk, és a formába öntjük az 50 ml vizet, hogy ne égjen oda.",
+    "20–25 percig sütjük, az alma méretétől függően. Akkor jó, ha egy kés vagy villa könnyedén belemegy, de az alma még megtartja alakját.",
+    "5 percig pihentetjük, majd melegen, akár egy kanál natúr joghurttal tálaljuk."
+   ],
+   "tip": "Hűtőben 2 napig eláll, újramelegítése mikróban 1 perc. A méz elhagyható, a gyümölcs magában is elég édes. Mikrohullámú sütőben is elkészíthető: lefedve, 4–5 percig, közepes fokozaton.",
+   "allergens": "dió",
+   "cats": [
+    "Desszertek",
+    "🎄KARÁCSONYI✨"
+   ],
+   "photos": []
+  },
+  {
+   "name": "Gyömbér-citrom-mézes forró ital",
+   "cat": "Italok",
+   "desc": "Hagyományosan melegítő, frissítő ital hűvösebb napokra.",
+   "serv": "2 adag (2 bögre)",
+   "prep": "5 perc",
+   "cook": "8 perc",
+   "oven": "",
+   "ingredients": [
+    "500 ml víz",
+    "2 cm friss gyömbér (kb. 10 g), vékony szeletekre vágva",
+    "1/2 citrom leve (kb. 2 evőkanál)",
+    "1 evőkanál méz (kb. 20 g), vagyis bögrénként 2 teáskanál"
+   ],
+   "steps": [
+    "A vizet felforraljuk, majd levesszük a tűzről. Kb. 1 percig hagyjuk hűlni.",
+    "A gyömbérszeleteket a forró vízbe tesszük, lefedjük, és 5–8 percig áztatjuk (minél tovább, annál erősebb).",
+    "A gyömbérszeleteket kiszedjük, vagy szűrőn átöntjük az italt.",
+    "Hozzáadjuk a citromlevet.",
+    "Langyosra hűlve (kb. 40 °C alatt) mézzel édesítjük, mert a forró vízben a méz értékes összetevői károsodhatnak. Melegen, kortyolgatva fogyasztjuk."
+   ],
+   "tip": "Egyéves kor alatti gyermeknek mézet nem szabad adni. Ha rendszeresen szed vérhígító vagy más gyógyszert, a napi több bögre gyömbérital előtt kérdezze meg orvosát vagy gyógyszerészét.",
+   "allergens": "nincs a gyakori allergének közül",
+   "cats": [
+    "Italok",
+    "🎄KARÁCSONYI✨"
+   ],
+   "photos": []
+  },
+  {
+   "name": "Kamillás-mézes esti tea",
+   "cat": "Italok",
+   "desc": "Hagyományosan nyugtató hatású gyógynövénytea lefekvés előtt.",
+   "serv": "1 adag",
+   "prep": "2 perc",
+   "cook": "5–7 perc áztatás",
+   "oven": "",
+   "ingredients": [
+    "1 evőkanál szárított kamillavirág (kb. 2–3 g) vagy 1 filteres kamillatea",
+    "250 ml forró víz (forrás után 1 perccel)",
+    "1 teáskanál méz (kb. 7 g)"
+   ],
+   "steps": [
+    "A vizet felforraljuk, majd 1 percig hűlni hagyjuk, hogy kb. 90–95 °C-os legyen.",
+    "A kamillavirágot csészébe tesszük, és leöntjük a forró vízzel.",
+    "Lefedjük (egy kis tányérral), hogy az illóolajok ne párologjanak el, és 5–7 percig áztatjuk.",
+    "Leszűrjük, majd langyosra hűlve (kb. 40 °C alatt) belekeverjük a mézet.",
+    "Lassan, kortyolgatva, lefekvés előtt kb. fél órával igyuk meg."
+   ],
+   "tip": "Ha parlagfűre vagy más fészkesvirágzatúakra (pl. őszirózsa, körömvirág) allergiás, kamillát ne fogyasszon. Egyéves kor alatti gyermeknek mézet ne adjon. Vérhígító (pl. warfarin) szedése esetén rendszeres, nagy mennyiségű fogyasztás előtt kérdezze meg gyógyszerészét.",
+   "allergens": "fészkesvirágzatúak (kamilla), méz",
+   "cats": [
+    "Italok",
+    "🎄KARÁCSONYI✨"
+   ],
+   "photos": []
+  },
+  {
    "name": "Görögdinnye-fetasaláta mentával",
    "cat": "Könnyű ételek",
    "desc": "Frissítő nyári saláta, sok folyadékkal és C-vitaminnal a hőségre.",
@@ -741,34 +830,6 @@ window.GY_CONTENT = {
    "photos": []
   },
   {
-   "name": "Gyömbér-citrom-mézes forró ital",
-   "cat": "Italok",
-   "desc": "Hagyományosan melegítő, frissítő ital hűvösebb napokra.",
-   "serv": "2 adag (2 bögre)",
-   "prep": "5 perc",
-   "cook": "8 perc",
-   "oven": "",
-   "ingredients": [
-    "500 ml víz",
-    "2 cm friss gyömbér (kb. 10 g), vékony szeletekre vágva",
-    "1/2 citrom leve (kb. 2 evőkanál)",
-    "1 evőkanál méz (kb. 20 g), vagyis bögrénként 2 teáskanál"
-   ],
-   "steps": [
-    "A vizet felforraljuk, majd levesszük a tűzről. Kb. 1 percig hagyjuk hűlni.",
-    "A gyömbérszeleteket a forró vízbe tesszük, lefedjük, és 5–8 percig áztatjuk (minél tovább, annál erősebb).",
-    "A gyömbérszeleteket kiszedjük, vagy szűrőn átöntjük az italt.",
-    "Hozzáadjuk a citromlevet.",
-    "Langyosra hűlve (kb. 40 °C alatt) mézzel édesítjük, mert a forró vízben a méz értékes összetevői károsodhatnak. Melegen, kortyolgatva fogyasztjuk."
-   ],
-   "tip": "Egyéves kor alatti gyermeknek mézet nem szabad adni. Ha rendszeresen szed vérhígító vagy más gyógyszert, a napi több bögre gyömbérital előtt kérdezze meg orvosát vagy gyógyszerészét.",
-   "allergens": "nincs a gyakori allergének közül",
-   "cats": [
-    "Italok"
-   ],
-   "photos": []
-  },
-  {
    "name": "Zöld turmix spenóttal és almával",
    "cat": "Italok",
    "desc": "Vitamindús, rostban gazdag turmix reggelire.",
@@ -792,33 +853,6 @@ window.GY_CONTENT = {
    ],
    "tip": "Frissen a legfinomabb és a legvitaminosabb, de hűtőben, jól lezárt üvegben legfeljebb 24 óráig eltartható (fogyasztás előtt rázzuk össze). Az alma héjával turmixolva több rostot tartalmaz.",
    "allergens": "nincs a gyakori allergének közül (a növényi italtól függően)",
-   "cats": [
-    "Italok"
-   ],
-   "photos": []
-  },
-  {
-   "name": "Kamillás-mézes esti tea",
-   "cat": "Italok",
-   "desc": "Hagyományosan nyugtató hatású gyógynövénytea lefekvés előtt.",
-   "serv": "1 adag",
-   "prep": "2 perc",
-   "cook": "5–7 perc áztatás",
-   "oven": "",
-   "ingredients": [
-    "1 evőkanál szárított kamillavirág (kb. 2–3 g) vagy 1 filteres kamillatea",
-    "250 ml forró víz (forrás után 1 perccel)",
-    "1 teáskanál méz (kb. 7 g)"
-   ],
-   "steps": [
-    "A vizet felforraljuk, majd 1 percig hűlni hagyjuk, hogy kb. 90–95 °C-os legyen.",
-    "A kamillavirágot csészébe tesszük, és leöntjük a forró vízzel.",
-    "Lefedjük (egy kis tányérral), hogy az illóolajok ne párologjanak el, és 5–7 percig áztatjuk.",
-    "Leszűrjük, majd langyosra hűlve (kb. 40 °C alatt) belekeverjük a mézet.",
-    "Lassan, kortyolgatva, lefekvés előtt kb. fél órával igyuk meg."
-   ],
-   "tip": "Ha parlagfűre vagy más fészkesvirágzatúakra (pl. őszirózsa, körömvirág) allergiás, kamillát ne fogyasszon. Egyéves kor alatti gyermeknek mézet ne adjon. Vérhígító (pl. warfarin) szedése esetén rendszeres, nagy mennyiségű fogyasztás előtt kérdezze meg gyógyszerészét.",
-   "allergens": "fészkesvirágzatúak (kamilla), méz",
    "cats": [
     "Italok"
    ],
@@ -971,37 +1005,6 @@ window.GY_CONTENT = {
    "photos": []
   },
   {
-   "name": "Sült alma fahéjjal és dióval",
-   "cat": "Desszertek",
-   "desc": "Egyszerű, rostban gazdag, melegítő téli desszert.",
-   "serv": "4 adag",
-   "prep": "15 perc",
-   "cook": "25 perc",
-   "oven": "180 °C, előmelegített sütő (légkeveréses: 160 °C), középső rács",
-   "ingredients": [
-    "4 közepes alma (kb. 180–200 g/db; sütéshez jó: jonatán, idared, golden)",
-    "40 g dió (kb. 1 marék), durvára törve",
-    "1 teáskanál fahéj (kb. 2 g)",
-    "1 evőkanál méz (kb. 20 g)",
-    "50 ml víz a tepsibe",
-    "1 evőkanál mazsola (kihagyható)"
-   ],
-   "steps": [
-    "A sütőt 180 °C-ra előmelegítjük (kb. 10 perc).",
-    "Az almákat megmossuk. Mindegyiknek levágjuk a tetejét (ez lesz a sapka), és kanállal vagy gyümölcskivájóval kiemeljük a magházat úgy, hogy az alja ne törjön át (kb. 1 cm maradjon).",
-    "A diót, a fahéjat, a mézet és (ha használjuk) a mazsolát összekeverjük, és az almák üregébe nyomkodjuk. A sapkát visszatesszük.",
-    "Az almákat egy kisebb, magas peremű sütőformába vagy tepsibe állítjuk, és a formába öntjük az 50 ml vizet, hogy ne égjen oda.",
-    "20–25 percig sütjük, az alma méretétől függően. Akkor jó, ha egy kés vagy villa könnyedén belemegy, de az alma még megtartja alakját.",
-    "5 percig pihentetjük, majd melegen, akár egy kanál natúr joghurttal tálaljuk."
-   ],
-   "tip": "Hűtőben 2 napig eláll, újramelegítése mikróban 1 perc. A méz elhagyható, a gyümölcs magában is elég édes. Mikrohullámú sütőben is elkészíthető: lefedve, 4–5 percig, közepes fokozaton.",
-   "allergens": "dió",
-   "cats": [
-    "Desszertek"
-   ],
-   "photos": []
-  },
-  {
    "name": "Mézes-diós müzliszelet",
    "cat": "Desszertek",
    "desc": "Energiadús, természetes édesítésű nassolnivaló.",
@@ -1097,61 +1100,64 @@ window.GY_CONTENT = {
   {
    "name": "🎄KARÁCSONYI✨",
    "idx": [
-    0
+    0,
+    1,
+    2,
+    3
    ]
   },
   {
    "name": "Könnyű ételek",
    "idx": [
-    1,
-    2,
-    3,
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9,
+    10
    ]
   },
   {
    "name": "Levesek",
    "idx": [
-    8,
-    9,
-    10,
     11,
     12,
+    13,
+    14,
+    15,
     0,
-    13
+    16
    ]
   },
   {
    "name": "Főételek",
    "idx": [
-    14,
-    15,
-    16,
     17,
     18,
-    19
+    19,
+    20,
+    21,
+    22
    ]
   },
   {
    "name": "Italok",
    "idx": [
-    20,
-    21,
-    22,
+    2,
     23,
+    3,
     24,
-    25
+    25,
+    26
    ]
   },
   {
    "name": "Desszertek",
    "idx": [
-    26,
     27,
     28,
+    1,
     29,
     30,
     31
@@ -1660,5 +1666,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797625523221
+ "rev": 1797625699294
 };
