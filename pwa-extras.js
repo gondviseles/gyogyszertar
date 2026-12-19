@@ -152,7 +152,7 @@ function steps(){
  [['a[href="#akciok-szekcio"]','Akcióink','Az aktuális akciós termékek.'],
   ['a[href="#szolgaltatasok"]','Szolgáltatások','Mit nyújt gyógyszertárunk, fizetési lehetőségek.'],
   ['#news-menu-btn','Híreink','Fontos hírek és közlemények.'],
-  ['a[href="#jatekok"]','Ismeretterjesztő játékok','Egészségügyi kvíz, videójátékok, napi kihívás és színezők.'],
+  ['a[href="/jatekok"]','Ismeretterjesztő játékok','Egészségügyi kvíz, videójátékok, napi kihívás és színezők.'],
   ['.nav-links a[href*="web-gyogyszeresz"]','Web gyógyszerész','Panaszkereső, diétás és egészséges receptek, egészségügyi tudnivalók.'],
   ['.nav-links a[href="#nyitvatartas"]','Nyitvatartás','Mikor várjuk Önt.'],
   ['.nav-links a[href="#terkep-szekcio"]','Térkép','Hol talál meg minket.'],

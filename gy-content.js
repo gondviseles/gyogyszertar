@@ -728,7 +728,7 @@
     return el;
   }
   /* ---------- menü (fejléc fülei) és főoldali panelek sorrendje ---------- */
-  var NAVKEY = [['news-menu-btn', 'hirek'], ['#akciok-szekcio', 'akciok'], ['#szolgaltatasok', 'szolgaltatasok'], ['#jatekok', 'jatekok'], ['web-gyogyszeresz', 'webgyogyszeresz'], ['#nyitvatartas', 'nyitvatartas'], ['#terkep-szekcio', 'terkep'], ['#kapcsolat', 'kapcsolat']];
+  var NAVKEY = [['news-menu-btn', 'hirek'], ['#akciok-szekcio', 'akciok'], ['#szolgaltatasok', 'szolgaltatasok'], ['jatekok', 'jatekok'], ['web-gyogyszeresz', 'webgyogyszeresz'], ['#nyitvatartas', 'nyitvatartas'], ['#terkep-szekcio', 'terkep'], ['#kapcsolat', 'kapcsolat']];
   function navKeyOf(li) {
     var a = li.querySelector('a'); if (!a) return '';
     if (a.id === 'news-menu-btn' || a.hasAttribute('data-news')) return 'hirek';

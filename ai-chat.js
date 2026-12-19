@@ -121,7 +121,7 @@
     { u: 'index.html#nyitvatartas', t: 'Nyitvatartás', k: 'nyitva nyitvatart ugyelet hanykor hanyig zarva', i: '🕐' },
     { u: 'index.html#kapcsolat', t: 'Kapcsolat', k: 'telefon elerhetos email kapcsolat hivj kossuth', i: '📞' },
     { u: 'index.html#terkep-szekcio', t: 'Térkép – hol találnak meg', k: 'terkep cim megkozel parkol talalhat utvonal kossuth', i: '📍' },
-    { u: 'index.html#jatekok', t: 'Ismeretterjesztő játékok', k: 'jatek kviz teszt szorakoz gyerek ismeretterjeszt napi kihivas', i: '🎮' },
+    { u: 'jatekok.html', t: 'Ismeretterjesztő játékok', k: 'jatek kviz teszt szorakoz gyerek ismeretterjeszt napi kihivas', i: '🎮' },
     { u: 'gyogyszer-labirintus.html', t: 'Gyógyszer-labirintus', k: 'labirint pacman', i: '🧩' },
     { u: 'szinezok.html', t: 'Színezők', k: 'szinezo kifest', i: '🎨' },
     { u: 'web-gyogyszeresz.html', t: 'Web gyógyszerész', k: 'web gyogyszeresz online egeszsegugyi tajekoztat', i: '🩺' },

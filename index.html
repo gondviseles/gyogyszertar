@@ -459,30 +459,6 @@ document.head.appendChild(c);d.classList.add('dz-pre');setTimeout(function(){d.c
         @media screen and (max-width: 768px) { .quick-phone { right: 16px; bottom: 16px; } }
         @keyframes blinker { 50% { opacity: 0.3; } }
 
-        /* --- STÍLUSOK: JÁTÉKOK MENÜ (JATEKOK.HTML) --- */
-        #view-jatekok { --navy:#365a7d; --green:#2e7d32; --ink:#243447; --paper:#f5f8fa; background: var(--paper); min-height: calc(100vh - 60px); }
-        #view-jatekok header { padding:45px 20px 60px; background:linear-gradient(135deg,#1d3854,#365a7d); color:#fff; text-align:center }
-        #view-jatekok h1, #view-jatekok h2 { font-family:Montserrat,sans-serif }
-        #view-jatekok h1 { margin:0 0 14px; font-size:clamp(1.8rem,5vw,2.8rem) }
-        #view-jatekok header p { max-width:650px; margin:auto; opacity:.9 }
-        #view-jatekok .wrap { max-width:1060px; margin:-38px auto 0; padding:0 20px 48px }
-        #view-jatekok .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px }
-        #view-jatekok .game-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
-        #view-jatekok .game-filter { display:inline-flex; align-items:center; gap:7px; border:1.5px solid #dbe3e8; background:#fff; color:#4a5966; padding:9px 18px; border-radius:50px; font:700 0.85rem 'Open Sans',sans-serif; cursor:pointer; transition:.2s; }
-        #view-jatekok .game-filter:hover { border-color:var(--navy); color:var(--navy); }
-        #view-jatekok .game-filter.active { background:var(--navy); border-color:var(--navy); color:#fff; }
-        #view-jatekok .card.is-hidden { display:none; }
-        #view-jatekok .card { display:block; position:relative; padding:30px 25px; background:#fff; border-radius:20px; box-shadow:0 12px 30px #20304016; text-decoration:none; color:inherit; transition:.25s; border:1px solid #edf1f4 }
-        #view-jatekok .card:hover { transform:translateY(-7px); box-shadow:0 18px 38px #20304025 }
-        #view-jatekok .icon { width:62px; height:62px; border-radius:17px; background:#eaf2f9; color:var(--navy); display:grid; place-items:center; font-size:1.7rem }
-        #view-jatekok .card h2 { font-size:1.25rem; margin:20px 0 10px }
-        #view-jatekok .card p { font-size:.96rem; line-height:1.65; margin:0 }
-        #view-jatekok .arrow { display:block; color:var(--green); font-weight:700; margin-top:21px }
-        #view-jatekok .note { margin:38px auto 0; max-width:780px; padding:19px 23px; border-left:4px solid var(--green); background:#fff; border-radius:10px; font-size:.9rem; line-height:1.6 }
-        #view-jatekok .back { display:inline-flex; align-items:center; gap:9px; margin:38px 0 0; color:#fff; background:#1d3854; text-decoration:none; padding:13px 20px; border-radius:30px; font-weight:700 }
-        #view-jatekok .back:hover { background:#142a40 }
-        @media(max-width:760px){ #view-jatekok .grid { grid-template-columns:1fr } #view-jatekok .wrap { margin-top:-28px } }
-
         /* --- STÍLUSOK: EGÉSZSÉGÜGYI KVÍZ --- */
         #view-kviz { --n:#365a7d; --g:#2e7d32; --r:#c62828; background:#f5f8fa; color:#26394b; min-height: calc(100vh - 60px); }
         #view-kviz .top { padding:28px 20px; background:var(--n); color:#fff; text-align:center }
@@ -767,7 +743,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                     </span>
                 </a>
             </li>
-            <li><a href="#jatekok" style="color: #365a7d; font-weight: 800;">Ismeretterjesztő játékok</a></li>
+            <li><a href="/jatekok" style="color: #365a7d; font-weight: 800;">Ismeretterjesztő játékok</a></li>
             <li><a href="/web-gyogyszeresz" style="color: #2E7D32; font-weight: 800;">Web gyógyszerész</a></li>
             <li><a href="#nyitvatartas">Nyitvatartás</a></li>
             <li><a href="#terkep-szekcio">Térkép</a></li>
@@ -824,7 +800,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                     <strong style="display:block; margin-bottom:12px;" data-gy="szolg.online">Online szolgáltatásaink:</strong>
                     <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
                         <a href="/web-gyogyszeresz" style="display:inline-flex; align-items:center; gap:8px; background:#365a7d; color:#fff; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:700; font-size:0.9rem;"><svg class="ico ico-laptop-medical"><use href="#ico-laptop-medical"></use></svg> Web gyógyszerész</a>
-                        <a href="#jatekok" style="display:inline-flex; align-items:center; gap:8px; background:#2E7D32; color:#fff; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:700; font-size:0.9rem;"><svg class="ico ico-puzzle-piece"><use href="#ico-puzzle-piece"></use></svg> Ismeretterjesztő játékok</a>
+                        <a href="/jatekok" style="display:inline-flex; align-items:center; gap:8px; background:#2E7D32; color:#fff; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:700; font-size:0.9rem;"><svg class="ico ico-puzzle-piece"><use href="#ico-puzzle-piece"></use></svg> Ismeretterjesztő játékok</a>
                     </div>
                 </div>
             </div>
@@ -979,107 +955,6 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
         </footer>
     </div>
 
-    <!-- NÉZET 2: JÁTÉKOK KÍNÁLATA (JATEKOK.HTML) -->
-    <div id="view-jatekok" class="page-view">
-        <header>
-            <h1><svg class="ico ico-puzzle-piece"><use href="#ico-puzzle-piece"></use></svg> Ismeretterjesztő játékok</h1>
-            <p>Könnyed, rövid feladatok az egészségtudatos mindennapokhoz — minden korosztálynak.</p>
-        </header>
-        <main class="wrap"><div class="back-btn-row"><a class="back-btn" href="#index"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a főoldalra</a></div>
-            <div class="game-filters" id="game-filters">
-                <button type="button" class="game-filter active" data-cat="all"><svg class="ico ico-border-all"><use href="#ico-border-all"></use></svg> Összes</button>
-                <button type="button" class="game-filter" data-cat="kviz"><svg class="ico ico-brain"><use href="#ico-brain"></use></svg> Kvíz játékok</button>
-                <button type="button" class="game-filter" data-cat="gyerek"><svg class="ico ico-child-reaching"><use href="#ico-child-reaching"></use></svg> Gyerekeknek</button>
-                <button type="button" class="game-filter" data-cat="video"><svg class="ico ico-gamepad"><use href="#ico-gamepad"></use></svg> Videójátékok</button>
-            </div>
-            <div class="grid" id="game-grid">
-                <a class="card" data-card="egeszsegugyi-kviz" href="#egeszsegugyi-kviz" data-cat="kviz">
-                    <div class="icon"><svg class="ico ico-heart-pulse"><use href="#ico-heart-pulse"></use></svg></div>
-                    <h2>Egészségügyi kvíz</h2>
-                    <p>90 másodperc, véletlenszerű kérdések és azonnali összegzés. Vajon mennyi helyes választ érsz el?</p>
-                    <span class="arrow">Játék indítása <svg class="ico ico-arrow-right"><use href="#ico-arrow-right"></use></svg></span>
-                </a>
-                <a class="card" data-card="gyogynoveny-teszt" href="#gyogynoveny-teszt" data-cat="kviz">
-                    <div class="icon"><svg class="ico ico-leaf"><use href="#ico-leaf"></use></svg></div>
-                    <h2>Gyógynövény-párosító</h2>
-                    <p>Párosítsd össze a gyógynövényeket a hagyományos felhasználásukkal — hat feladvány minden körben.</p>
-                    <span class="arrow">Teszt indítása <svg class="ico ico-arrow-right"><use href="#ico-arrow-right"></use></svg></span>
-                </a>
-                <a class="card" data-card="napi-kihivas" href="#napi-kihivas" data-cat="kviz">
-                    <div class="icon"><svg class="ico ico-arrows-spin"><use href="#ico-arrows-spin"></use></svg></div>
-                    <h2>Napi kihívás</h2>
-                    <p>Pörgesd meg a tárcsát egy egyszerű, egészséges napi szokásért. Melyik kihívást vállalod ma?</p>
-                    <span class="arrow"><span id="spin-card-label">Tárcsa megpörgetése</span> <svg class="ico ico-arrow-right"><use href="#ico-arrow-right"></use></svg></span>
-                </a>
-                <a class="card" data-card="gyogyszer-labirintus" href="/gyogyszer-labirintus" data-cat="gyerek video">
-                    <div class="icon">
-                        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-                            <path d="M6,18 H30 V8 M58,18 H44 M6,46 H18 V56 M58,46 H40 V56" fill="none" stroke="#365a7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"></path>
-                            <path d="M20,60 Q20,43 32,41 Q44,43 44,60 Z" fill="#ffffff" stroke="#365a7d" stroke-width="2" stroke-linejoin="round"></path>
-                            <path d="M32,41 V60" stroke="#c8d3da" stroke-width="1.5"></path>
-                            <circle cx="32" cy="29" r="8.5" fill="#f3d2b3" stroke="#365a7d" stroke-width="1.5"></circle>
-                            <path d="M22.5,27 A9.5,9 0 0,1 41.5,27 Z" fill="#2E7D32" stroke="#1b5e20" stroke-width="1.2" stroke-linejoin="round"></path>
-                            <path d="M32,17.2 V24 M28.6,20.6 H35.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
-                            <circle cx="29.2" cy="30.2" r="1.1" fill="#1a1a1a"></circle><circle cx="34.8" cy="30.2" r="1.1" fill="#1a1a1a"></circle>
-                            <g transform="rotate(-35 51 30)"><rect x="44" y="26" width="14" height="8" rx="4" fill="#9cc3e0"></rect><path d="M51,26 H48 A4,4 0 0,0 48,34 H51 Z" fill="#ffffff" stroke="#c8d3da" stroke-width=".8"></path></g>
-                            <circle cx="11" cy="32" r="3.6" fill="#8e44ad"></circle><path d="M11,26.6 V28 M11,36 V37.4 M5.6,32 H7 M15,32 H16.4" stroke="#8e44ad" stroke-width="1.6" stroke-linecap="round"></path>
-                        </svg>
-                    </div>
-                    <h2>Gyógyszer-labirintus</h2>
-                    <p>Vezesd a gyógyszerészt a patika alaprajzú labirintusban, gyűjtsd a pirulákat, és kerüld a kórokozókat!</p>
-                    <span class="arrow">Játék indítása <svg class="ico ico-arrow-right"><use href="#ico-arrow-right"></use></svg></span>
-                </a>
-                <a class="card" data-card="szinezok" href="/szinezok" data-cat="gyerek">
-                    <div class="icon"><svg class="ico ico-palette"><use href="#ico-palette"></use></svg></div>
-                    <h2>Színezők – gyerekeknek</h2>
-                    <p>Egészséges életmódhoz, gyógynövényekhez és a gyógyszertárhoz kapcsolódó, ingyenesen letölthető színezők a legkisebbeknek.</p>
-                    <span class="arrow">Színezők megnyitása <svg class="ico ico-arrow-right"><use href="#ico-arrow-right"></use></svg></span>
-                </a>
-            </div>
-            <aside class="note"><strong>Fontos:</strong> A játékok ismeretterjesztő célt szolgálnak, nem helyettesítik az egyéni gyógyszerészi vagy orvosi tanácsadást. Panasz esetén kérje gyógyszerésze tanácsát.</aside>
-            <div class="back-btn-row bottom"><a class="back-btn" href="#index"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a főoldalra</a></div>
-        </main>
-        <footer style="background-color: #1a1a1a; color: rgba(255,255,255,0.6); padding: 40px 20px; text-align: center; font-size: 0.9rem; border-top: 1px solid #333;">
-            <div style="max-width: 1200px; margin: 0 auto;">
-                <p style="margin-bottom: 10px; color: white; font-weight: 600;">Gondviselés Gyógyszertár Orgovány</p>
-                <p class="copyright-text" style="margin-bottom: 20px; font-weight: 300;">&copy; 2026 Minden jog fenntartva.</p>
-                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 8px;">
-                    <span style="font-weight: 300;">Készítette: <a href="#" style="color: #4CAF50; text-decoration: none;">Vetési Ábel Márk</a></span>
-                </div>
-                <div style="margin-bottom: 20px; display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; font-size: 0.8rem;">
-                    <a href="/impresszum" style="color: #aaa; text-decoration: underline;">Impresszum</a>
-                    <a href="/adatkezeles" style="color: #aaa; text-decoration: underline;">Adatkezelési és süti tájékoztató</a>
-                    <a href="javascript:void(0)" onclick="if(typeof openCookieSettings==='function')openCookieSettings();" style="color: #aaa; text-decoration: underline;">Sütibeállítások</a>
-                </div>
-                <p style="font-size: 0.75rem; line-height: 1.5; max-width: 600px; margin: 0 auto; color: #666;">
-                    Az oldalon megjelenő információk tájékoztató jellegűek. <br>
-                    A kockázatokról és a mellékhatásokról olvassa el a betegtájékoztatót, vagy kérdezze meg kezelőorvosát, gyógyszerészét!<br>Egyes szövegek és illusztrációk mesterséges intelligencia segítségével készültek; a tartalomért az üzemeltető felel (<a href="/impresszum" style="color:inherit; text-decoration:underline;">Impresszum</a>).
-                </p>
-            </div>
-        </footer>
-    </div>
-
-    <script>
-    (function () {
-        var filtersEl = document.getElementById('game-filters');
-        var gridEl = document.getElementById('game-grid');
-        if (!filtersEl || !gridEl) return;
-        var cards = gridEl.querySelectorAll('.card');
-        filtersEl.addEventListener('click', function (e) {
-            var btn = e.target.closest('.game-filter');
-            if (!btn) return;
-            filtersEl.querySelectorAll('.game-filter').forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            var cat = btn.dataset.cat;
-            cards.forEach(function (card) {
-                var cardCats = (card.dataset.cat || '').split(' ');
-                var show = cat === 'all' || cardCats.indexOf(cat) !== -1;
-                card.classList.toggle('is-hidden', !show);
-            });
-        });
-    })();
-    </script>
-
     <!-- NÉZET 3: EGÉSZSÉGÜGYI KVÍZ -->
     <div id="view-egeszsegugyi-kviz" class="page-view">
         <div id="view-kviz">
@@ -1087,7 +962,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                 <h1><svg class="ico ico-heart-pulse"><use href="#ico-heart-pulse"></use></svg> Egészségügyi kvíz</h1>
                 <div>90 másodperc alatt minél több helyes válasz</div>
             </header>
-            <main class="wrap"><div class="back-btn-row"><a class="back-btn" href="#jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
+            <main class="wrap"><div class="back-btn-row"><a class="back-btn" href="/jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
                 <div class="stats">
                     <span class="pill">Idő: <span id="time">1:30</span></span>
                     <span class="pill">Pont: <span id="points">0</span></span>
@@ -1107,7 +982,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                     <button class="again" id="again">Újrapróbálom</button>
                 </section>
                 <p class="notice">A kvíz ismeretterjesztő célú, nem helyettesít orvosi vagy gyógyszerészi tanácsadást.</p>
-                <div class="back-btn-row bottom"><a class="back-btn" href="#jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
+                <div class="back-btn-row bottom"><a class="back-btn" href="/jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
             </main>
             <footer style="background-color: #1a1a1a; color: rgba(255,255,255,0.6); padding: 40px 20px; text-align: center; font-size: 0.9rem; border-top: 1px solid #333; margin-top: 40px; border-radius: 12px;">
                     <div style="max-width: 1200px; margin: 0 auto;">
@@ -1137,7 +1012,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                 <h1><svg class="ico ico-arrows-spin"><use href="#ico-arrows-spin"></use></svg> Napi kihívás</h1>
                 <div>Egy apró lépés az egészségtudatosabb napért</div>
             </header>
-            <main class="wrap"><div class="back-btn-row"><a class="back-btn" href="#jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
+            <main class="wrap"><div class="back-btn-row"><a class="back-btn" href="/jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
                 <div class="wheelbox">
                     <div class="pointer"></div>
                     <div class="wheel" id="wheel"></div>
@@ -1148,7 +1023,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                     <p id="result-kihivas">Pörgesd meg a tárcsát!</p>
                 </section>
                 <p class="note">Válassz a saját állapotodhoz illő, biztonságosan teljesíthető feladatot. Ha bármilyen panaszod vagy korlátozásod van, kérj tanácsot szakembertől.</p>
-                <div class="back-btn-row bottom"><a class="back-btn" href="#jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
+                <div class="back-btn-row bottom"><a class="back-btn" href="/jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
             </main>
             <footer style="background-color: #1a1a1a; color: rgba(255,255,255,0.6); padding: 40px 20px; text-align: center; font-size: 0.9rem; border-top: 1px solid #333; margin-top: 40px; border-radius: 12px;">
                     <div style="max-width: 1200px; margin: 0 auto;">
@@ -1178,7 +1053,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                 <h1><svg class="ico ico-leaf"><use href="#ico-leaf"></use></svg> Gyógynövény-párosító</h1>
                 <div>Hat véletlen feladat minden körben</div>
             </header>
-            <main class="wrap"><div class="back-btn-row"><a class="back-btn" href="#jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
+            <main class="wrap"><div class="back-btn-row"><a class="back-btn" href="/jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
                 <section class="card" id="game-gyogynoveny">
                     <div class="count" id="count-gyogynoveny"></div>
                     <div class="task" id="task-gyogynoveny"></div>
@@ -1193,7 +1068,7 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
                     <button class="again" id="again-gyogynoveny">Új teszt</button>
                 </section>
                 <p class="note">A felsoroltak hagyományos felhasználási területek. Egyéni panasz, várandósság, gyógyszerszedés vagy tartós tünet esetén kérjen gyógyszerészi tanácsot.</p>
-                <div class="back-btn-row bottom"><a class="back-btn" href="#jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
+                <div class="back-btn-row bottom"><a class="back-btn" href="/jatekok"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a játékokhoz</a></div>
             </main>
             <footer style="background-color: #1a1a1a; color: rgba(255,255,255,0.6); padding: 40px 20px; text-align: center; font-size: 0.9rem; border-top: 1px solid #333; margin-top: 40px; border-radius: 12px;">
                     <div style="max-width: 1200px; margin: 0 auto;">
@@ -1336,13 +1211,14 @@ html.dz-anim *, html.dz-anim *::before, html.dz-anim *::after { -webkit-backdrop
     /* --- ROUTER (NÉZETVÁLTÓ LOGIKA) --- */
     function handleRouting() {
         let hash = window.location.hash.substring(1);
+        if (hash === 'jatekok') { window.location.replace('/jatekok'); return; }   // a játékok menü külön oldal: régi #jatekok linkek átirányítása
         
         // Ha a hash egy főoldali szekcióra mutat (pl. #nyitvatartas), maradjunk az index nézeten
         const mainSections = ['akciok-szekcio', 'szolgaltatasok', 'nyitvatartas', 'terkep-szekcio', 'kapcsolat'];
         
         let targetView = 'index';
         
-        if (hash === 'jatekok' || hash === 'egeszsegugyi-kviz' || hash === 'napi-kihivas' || hash === 'gyogynoveny-teszt') {
+        if (hash === 'egeszsegugyi-kviz' || hash === 'napi-kihivas' || hash === 'gyogynoveny-teszt') {
             targetView = hash;
         } else if (mainSections.includes(hash)) {
             targetView = 'index';
@@ -1892,7 +1768,7 @@ if (window.GY && GY.newsSeen) GY.newsSeen();
     <div class="pwa-pill-nav" id="pwa-pill-nav">
         <span class="pwa-pill-lens" id="pwa-pill-lens" aria-hidden="true"></span>
         <a href="#akciok-szekcio" class="pwa-pill-item" data-key="akciok-szekcio">Akciók</a>
-        <a href="#jatekok" class="pwa-pill-item" data-key="jatekok">Játékok</a>
+        <a href="/jatekok" class="pwa-pill-item" data-key="jatekok">Játékok</a>
         <a href="/web-gyogyszeresz" class="pwa-pill-item" data-key="webgyogyszeresz">Web gyógyszerész</a>
         <a href="#nyitvatartas" class="pwa-pill-item" data-key="nyitvatartas">Nyitvatartás</a>
         <a href="javascript:void(0)" id="pwa-pill-news" class="pwa-pill-item" data-key="hireink">Hírek</a>

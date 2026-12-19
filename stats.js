@@ -32,7 +32,7 @@
     'web-gyogyszeresz.html': 'web-gyogyszeresz', 'receptek.html': 'receptek', 'tunetek-kereso.html': 'tunetek-kereso',
     'gyogyszer-labirintus.html': 'gyogyszer-labirintus', 'dokumentumtar.html': 'dokumentumtar', 'szinezok.html': 'szinezok',
     'blog-tortenelem.html': 'blog-tortenelem', 'tortenelmunk-galeria.html': 'tortenelmunk-galeria',
-    'adatkezeles.html': 'adatkezeles', 'impresszum.html': 'impresszum'
+    'adatkezeles.html': 'adatkezeles', 'impresszum.html': 'impresszum', 'jatekok.html': 'jatekok'
   };
   var VIEWS = { 'jatekok': 1, 'egeszsegugyi-kviz': 1, 'napi-kihivas': 1, 'gyogynoveny-teszt': 1 };
   var EVENTS = { game_start: 1, game_over: 1, quiz_start: 1, phone_open: 1, news_open: 1, install_click: 1, ai_chat_open: 1 };
