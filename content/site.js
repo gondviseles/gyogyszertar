@@ -3,7 +3,7 @@ window.GY_CONTENT = {
  "cookieVersion": 2,
  "contact": {
   "phone": "+36 76 591 020",
-  "email": "gyogyszertar76@gmail.com",
+  "email": "ugyfelszolgalat@gyogyszertarorgovany.hu",
   "address": "6077 Orgovány, Kossuth Lajos utca 65.",
   "facebook": "https://www.facebook.com/gondviselesgyogyszertar/",
   "instagram": "https://www.instagram.com/gondviseles_gyogyszertar/"
@@ -1814,5 +1814,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797627148035
+ "rev": 1797640404548
 };
