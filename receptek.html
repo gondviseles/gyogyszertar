@@ -153,6 +153,53 @@
 .rgal-nav.prev { left:8px; } .rgal-nav.next { right:8px; }
 .rgal-dots { position:absolute; left:0; right:0; top:8px; display:flex; justify-content:center; gap:6px; }
 .rgal-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.55); border:0; padding:0; cursor:pointer; } .rgal-dot.active { background:#fff; }
+.recipe-title-link { color:inherit; text-decoration:none; } .recipe-title-link:hover { text-decoration:underline; }
+.recipe-card .rgal-slide img { cursor:pointer; }
+.recipe-card .recipe-open { display:inline-flex; align-items:center; gap:6px; }
+/* lebegő recept-ablak */
+.rmodal { position:fixed; inset:0; z-index:100000; display:flex; align-items:center; justify-content:center; padding:20px; }
+.rmodal[hidden] { display:none; }
+.rmodal-backdrop { position:absolute; inset:0; background:rgba(20,30,40,0.62); }
+.rmodal-panel { position:relative; background:#fff; border-radius:18px; width:min(980px,100%); max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); display:flex; flex-direction:column; box-shadow:0 24px 70px rgba(0,0,0,0.4); outline:none; overflow:hidden; }
+.rmodal-bar { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid #e6ecf0; background:#f5f8fa; flex-wrap:wrap; }
+.rmodal-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.rmodal-bar button { font:inherit; font-weight:700; font-size:0.85rem; border-radius:50px; padding:8px 16px; cursor:pointer; border:1px solid var(--navy); background:#fff; color:var(--navy); }
+.rmodal-bar button:hover { background:var(--navy); color:#fff; }
+.rmodal-bar .rmodal-x { border-color:#b3261e; color:#b3261e; } .rmodal-bar .rmodal-x:hover { background:#b3261e; color:#fff; }
+.rmodal-body { overflow:auto; padding:20px 26px 24px; -webkit-overflow-scrolling:touch; }
+.rmodal-body .recipe-cat { display:inline-block; background:#e7f3ea; color:var(--green); font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:50px; margin:0 4px 4px 0; }
+.rmodal-body h2 { font-family:'Montserrat',sans-serif; color:var(--ink); font-size:1.6rem; margin:6px 0 8px; }
+.rmodal-body h3 { font-size:0.98rem; color:var(--navy); margin:0 0 6px; }
+.rmodal-body .recipe-meta span { font-size:0.82rem; padding:4px 10px; }
+.rm-desc { color:#5b6b78; margin-bottom:10px; }
+.rm-cols { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:26px; margin-top:16px; }
+.rmodal-body ul, .rmodal-body ol { margin-left:20px; color:#33414d; } .rmodal-body li { margin-bottom:6px; line-height:1.5; }
+.rmodal-body .rgal { margin:0 0 14px; border-radius:12px; } .rmodal-body .rgal img { aspect-ratio:16/9; max-height:420px; }
+.rm-note { margin-top:16px; font-size:0.76rem; color:#7a8893; }
+html.rm-open, html.rm-open body { overflow:hidden; }
+@media (max-width:700px) { .rm-cols { grid-template-columns:1fr; gap:6px; } .rmodal { padding:0; } .rmodal-panel { max-height:100vh; max-height:100dvh; height:100vh; height:100dvh; border-radius:0; } .rmodal-body { padding:16px 16px 22px; } }
+/* nyomtatás: levélfejléces recept-lap */
+#rp-sheet { display:none; }
+@media print {
+  @page { size:A4; margin:14mm 14mm 16mm; }
+  html.rp-printing body { padding-top:0 !important; background:#fff !important; }
+  html.rp-printing body > *:not(#rp-sheet) { display:none !important; }
+  html.rp-printing #rp-sheet { display:block !important; font-family:'Open Sans',Arial,sans-serif; color:#111; font-size:11pt; line-height:1.45; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .rp-head { display:flex; align-items:center; gap:14px; border-bottom:2.5px solid #365a7d; padding-bottom:9px; margin-bottom:14px; }
+  .rp-logo { width:68px; height:68px; object-fit:contain; flex:none; }
+  .rp-info { font-size:9.5pt; line-height:1.4; color:#2c3a47; }
+  .rp-name { font-family:'Montserrat',Arial,sans-serif; font-size:15pt; font-weight:800; letter-spacing:0.02em; color:#365a7d; text-transform:uppercase; margin-bottom:2px; }
+  .rp-cats { font-size:9pt; font-weight:700; color:#2E7D32; text-transform:uppercase; letter-spacing:0.05em; }
+  #rp-sheet h1 { font-family:'Montserrat',Arial,sans-serif; font-size:21pt; line-height:1.2; margin:2px 0 6px; color:#111; }
+  #rp-sheet h2 { font-family:'Montserrat',Arial,sans-serif; font-size:12.5pt; color:#365a7d; margin:14px 0 5px; border-bottom:1px solid #cfd8de; padding-bottom:2px; break-after:avoid; page-break-after:avoid; }
+  .rp-desc { margin:0 0 6px; color:#33414d; }
+  .rp-meta { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:10pt; margin:4px 0 8px; }
+  .rp-photo { margin:8px 0 4px; text-align:center; break-inside:avoid; page-break-inside:avoid; } .rp-photo img { max-width:100%; max-height:72mm; object-fit:cover; border-radius:6px; } .rp-photo figcaption { font-size:8.5pt; font-style:italic; color:#555; margin-top:2px; }
+  #rp-sheet ul, #rp-sheet ol { margin:0 0 4px 20px; padding:0; } #rp-sheet li { margin-bottom:4px; break-inside:avoid; page-break-inside:avoid; }
+  .rp-box { margin:10px 0 0; padding:6px 10px; background:#f1f8f2; border-left:3px solid #2E7D32; break-inside:avoid; page-break-inside:avoid; }
+  .rp-note { margin-top:14px; font-size:8.5pt; color:#555; }
+  .rp-foot { margin-top:10px; padding-top:6px; border-top:1px solid #cfd8de; font-size:8pt; color:#666; word-break:break-all; }
+}
   .recipe-meta { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }
   .recipe-meta span { background:#f3f6f8; border-radius:8px; padding:3px 8px; font-size:0.74rem; color:#4a5966; }
   .recipe-meta b { color:var(--navy); }
@@ -394,6 +441,13 @@ h1 .ico, h2 .ico, h3 .ico { vertical-align:-0.14em; margin-right:2px; }
     <div class="recipe-filters" id="recipe-filters"></div>
   </div>
   <div class="recipe-grid" id="recipe-grid"></div>
+  <div id="rmodal" class="rmodal" hidden aria-hidden="true">
+    <div class="rmodal-backdrop" data-rclose></div>
+    <div class="rmodal-panel" role="dialog" aria-modal="true" aria-labelledby="rmodal-title" tabindex="-1">
+      <div class="rmodal-bar"><div class="rmodal-actions"><button type="button" id="rm-print">Nyomtatás</button><button type="button" id="rm-copy">Link másolása</button></div><button type="button" class="rmodal-x" data-rclose aria-label="Bezárás">✕ Bezárás</button></div>
+      <div class="rmodal-body" id="rmodal-body"></div>
+    </div>
+  </div>
   <p class="recipe-note">A receptek saját fogalmazású, tájékoztató jellegű elkészítési javaslatok, amelyek nem helyettesítik a szakember (orvos, dietetikus, gyógyszerész) tanácsát. Ételérzékenység, allergia, várandósság vagy krónikus betegség esetén az összetevők felhasználása előtt kérje szakember véleményét.</p>
   <div class="back-btn-row bottom">
     <a class="back-btn" href="/web-gyogyszeresz"><svg class="ico ico-arrow-left"><use href="#ico-arrow-left"></use></svg> Vissza a Web gyógyszerészhez</a>
@@ -456,17 +510,30 @@ const RECIPES = [
 ];
 
 const CATEGORIES = ["Összes","Könnyű ételek","Levesek","Főételek","Italok","Desszertek"];
-const CATIDX = {};   // kategória → a receptek (RECIPES) indexei az admin által beállított sorrendben
+const CATIDX = {};
+const plainTxt = s => { const d = document.createElement('textarea'); d.innerHTML = String(s == null ? '' : s); return d.value; };
+function assignRecipeIds() {   // a recept neve alapján: pl. #recept-tokfozelek-tejfolosen (egyedi, ékezet nélkül)
+  const used = {};
+  RECIPES.forEach(r => {
+    let s = plainTxt(r.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'recept';
+    let id = 'recept-' + s, n = 2; while (used[id]) id = 'recept-' + s + '-' + (n++);
+    used[id] = 1; r._id = id;
+  });
+}   // kategória → a receptek (RECIPES) indexei az admin által beállított sorrendben
 (function(){var g=window.GY&&GY.recipes();if(!g)return;RECIPES.length=0;g.forEach(function(x){RECIPES.push(x)});CATEGORIES.length=1;
   var rc=window.GY&&GY.recipeCats&&GY.recipeCats();
   if(rc){rc.forEach(function(k){CATEGORIES.push(k.name);CATIDX[k.name]=k.idx});}
   else{RECIPES.forEach(function(x){(x.cats||[x.cat]).forEach(function(c){if(CATEGORIES.indexOf(c)<0)CATEGORIES.push(c)})});}})();
+assignRecipeIds();
 const filtersEl = document.getElementById('recipe-filters');
 const gridEl = document.getElementById('recipe-grid');
 const searchEl = document.getElementById('recipe-search-input');
 let activeCat = "Összes";
 
 filtersEl.innerHTML = CATEGORIES.map((c, i) => `<button class="recipe-filter${c==='Összes'?' active':''}" data-i="${i}">${c}</button>`).join('');
+
+const cookChip = c => !c ? '' : (/^[\d–\- ]+ ?(perc|óra)$/.test(c) ? '<span><b>Főzés/sütés:</b> ' + c + '</span>' : '<span>' + c + '</span>');
+const gal = r => !r.photos || !r.photos.length ? '' : `<div class="rgal"><div class="rgal-slides">${r.photos.map((p, j) => `<figure class="rgal-slide${j===0?' active':''}"><img src="${p.src}" alt="${p.cap || r.name}" loading="lazy">${p.cap ? `<figcaption class="rgal-cap">${p.cap}</figcaption>` : ''}</figure>`).join('')}</div>${r.photos.length > 1 ? `<button type="button" class="rgal-nav prev" aria-label="Előző kép">‹</button><button type="button" class="rgal-nav next" aria-label="Következő kép">›</button><div class="rgal-dots">${r.photos.map((p, j) => `<button type="button" class="rgal-dot${j===0?' active':''}" data-j="${j}" aria-label="${j + 1}. kép"></button>`).join('')}</div>` : ''}</div>`;
 
 function renderRecipes() {
   const term = searchEl.value.trim().toLowerCase();
@@ -476,41 +543,20 @@ function renderRecipes() {
     gridEl.innerHTML = '<div class="recipe-empty"><svg class="ico ico-utensils" style="font-size:1.4rem; display:block; margin-bottom:8px;"><use href="#ico-utensils"></use></svg>Nincs találat.</div>';
     return;
   }
-  const cookChip = c => !c ? '' : (/^[\d–\- ]+ ?(perc|óra)$/.test(c) ? '<span><b>Főzés/sütés:</b> ' + c + '</span>' : '<span>' + c + '</span>');
-  const gal = r => !r.photos || !r.photos.length ? '' : `<div class="rgal"><div class="rgal-slides">${r.photos.map((p, j) => `<figure class="rgal-slide${j===0?' active':''}"><img src="${p.src}" alt="${p.cap || r.name}" loading="lazy">${p.cap ? `<figcaption class="rgal-cap">${p.cap}</figcaption>` : ''}</figure>`).join('')}</div>${r.photos.length > 1 ? `<button type="button" class="rgal-nav prev" aria-label="Előző kép">‹</button><button type="button" class="rgal-nav next" aria-label="Következő kép">›</button><div class="rgal-dots">${r.photos.map((p, j) => `<button type="button" class="rgal-dot${j===0?' active':''}" data-j="${j}" aria-label="${j + 1}. kép"></button>`).join('')}</div>` : ''}</div>`;
   gridEl.innerHTML = filtered.map((r, i) => `
-    <div class="recipe-card">
+    <div class="recipe-card" id="${r._id}">
       ${gal(r)}
       ${(r.cats || [r.cat]).map(c => '<span class="recipe-cat">' + c + '</span>').join(' ')}
-      <h4>${r.name}</h4>
+      <h4><a class="recipe-title-link" href="#${r._id}" data-id="${r._id}">${r.name}</a></h4>
       <p>${r.desc}</p>
       <div class="recipe-meta">
         ${r.serv ? '<span><b>Adag:</b> ' + r.serv + '</span>' : ''}
         ${r.prep ? '<span><b>Előkészítés:</b> ' + r.prep + '</span>' : ''}
         ${cookChip(r.cook)}
       </div>
-      <button class="recipe-toggle" data-idx="${i}">Hozzávalók és elkészítés <svg class="ico ico-chevron-down"><use href="#ico-chevron-down"></use></svg></button>
-      <div class="recipe-detail" id="recipe-detail-${i}">
-        ${r.oven ? '<div class="recipe-oven"><b>Sütőbeállítás:</b> ' + r.oven + '</div>' : ''}
-        <h5>Hozzávalók (${r.serv || ''}):</h5>
-        <ul>${r.ingredients.map(x => `<li>${x}</li>`).join('')}</ul>
-        <h5>Elkészítés:</h5>
-        <ol>${r.steps.map(x => `<li>${x}</li>`).join('')}</ol>
-        ${r.tip ? '<div class="recipe-tip"><b>Tipp, tárolás:</b> ' + r.tip + '</div>' : ''}
-        ${r.allergens ? '<div class="recipe-allergen"><b>Allergének:</b> ' + r.allergens + '</div>' : ''}
-      </div>
+      <button type="button" class="recipe-toggle recipe-open" data-id="${r._id}">Recept megnyitása <svg class="ico ico-chevron-right"><use href="#ico-chevron-right"></use></svg></button>
     </div>
   `).join('');
-  gridEl.querySelectorAll('.recipe-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const detail = document.getElementById('recipe-detail-' + btn.dataset.idx);
-      detail.classList.toggle('open');
-      btn.closest('.recipe-card').classList.toggle('open', detail.classList.contains('open'));
-      btn.innerHTML = detail.classList.contains('open')
-        ? 'Elrejtés <svg class="ico ico-chevron-up"><use href="#ico-chevron-up"></use></svg>'
-        : 'Hozzávalók és elkészítés <svg class="ico ico-chevron-down"><use href="#ico-chevron-down"></use></svg>';
-    });
-  });
 }
 
 filtersEl.addEventListener('click', e => {
@@ -522,7 +568,7 @@ filtersEl.addEventListener('click', e => {
   renderRecipes();
 });
 
-gridEl.addEventListener('click', e => {   // fényképgaléria lapozása a recept kártyáján
+function galClick(e) {   // fényképgaléria lapozása (kártyán és az ablakban is)
   const b = e.target.closest('.rgal-nav, .rgal-dot');
   if (!b) return;
   const g = b.closest('.rgal'), sl = g.querySelectorAll('.rgal-slide'), ds = g.querySelectorAll('.rgal-dot');
@@ -531,11 +577,108 @@ gridEl.addEventListener('click', e => {   // fényképgaléria lapozása a recep
   nx = (nx + sl.length) % sl.length;
   sl.forEach((s, k) => s.classList.toggle('active', k === nx));
   ds.forEach((d, k) => d.classList.toggle('active', k === nx));
-});
+}
+gridEl.addEventListener('click', galClick);
 
 searchEl.addEventListener('input', renderRecipes);
 
+/* ---------- lebegő recept-ablak, #-horgony, nyomtatás ---------- */
+const rmEl = document.getElementById('rmodal'), rmBody = document.getElementById('rmodal-body'), rmPanel = rmEl.querySelector('.rmodal-panel');
+const baseTitle = document.title;
+let curRecipe = null, lastFocus = null, openedByUser = false;
+const byId = id => RECIPES.find(r => r._id === id);
+const recipeUrl = r => location.origin + location.pathname + '#' + r._id;
+const contactInfo = () => {
+  const c = (window.GY && GY.contact) || {};
+  return { address: c.address || '6077 Orgovány, Kossuth Lajos utca 65.', phone: c.phone || '+36 76 591 020', email: c.email || 'gyogyszertar76@gmail.com', hours: (window.GY && GY.hoursCompact) ? GY.hoursCompact() : [] };
+};
+function recipeDetail(r) {
+  return `${gal(r)}
+    <div>${(r.cats || [r.cat]).map(c => '<span class="recipe-cat">' + c + '</span>').join(' ')}</div>
+    <h2 id="rmodal-title">${r.name}</h2>
+    ${r.desc ? '<p class="rm-desc">' + r.desc + '</p>' : ''}
+    <div class="recipe-meta">${r.serv ? '<span><b>Adag:</b> ' + r.serv + '</span>' : ''}${r.prep ? '<span><b>Előkészítés:</b> ' + r.prep + '</span>' : ''}${cookChip(r.cook)}</div>
+    ${r.oven ? '<div class="recipe-oven"><b>Sütőbeállítás:</b> ' + r.oven + '</div>' : ''}
+    <div class="rm-cols">
+      <div><h3>Hozzávalók${r.serv ? ' (' + r.serv + ')' : ''}</h3><ul>${r.ingredients.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div><h3>Elkészítés</h3><ol>${r.steps.map(x => `<li>${x}</li>`).join('')}</ol></div>
+    </div>
+    ${r.tip ? '<div class="recipe-tip"><b>Tipp, tárolás:</b> ' + r.tip + '</div>' : ''}
+    ${r.allergens ? '<div class="recipe-allergen"><b>Allergének:</b> ' + r.allergens + '</div>' : ''}
+    <p class="rm-note">A recept tájékoztató jellegű, nem helyettesíti a szakember (orvos, dietetikus, gyógyszerész) tanácsát.</p>`;
+}
+function showRecipe(r) {
+  curRecipe = r; lastFocus = document.activeElement;
+  rmBody.innerHTML = recipeDetail(r); rmBody.scrollTop = 0; rmPanel.scrollTop = 0;
+  rmEl.hidden = false; rmEl.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('rm-open');
+  document.title = plainTxt(r.name) + ' – Gondviselés Gyógyszertár';
+  rmPanel.focus();
+}
+function hideRecipe() {
+  if (rmEl.hidden) return;
+  rmEl.hidden = true; rmEl.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('rm-open');
+  document.title = baseTitle; curRecipe = null;
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+}
+function openRecipe(id) { if (location.hash === '#' + id) syncFromHash(); else { openedByUser = true; location.hash = id; } }   // a hashchange nyitja meg: a Vissza gomb bezárja
+function closeRecipe() {
+  if (rmEl.hidden) return;
+  if (openedByUser) { openedByUser = false; history.back(); }                         // a saját nyitásunkat visszalépéssel zárjuk
+  else { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} hideRecipe(); }
+}
+function syncFromHash() {
+  const id = decodeURIComponent((location.hash || '').slice(1)), r = id ? byId(id) : null;
+  if (r) showRecipe(r); else hideRecipe();
+}
+window.addEventListener('hashchange', syncFromHash);
+gridEl.addEventListener('click', e => {
+  const o = e.target.closest('.recipe-open, .recipe-title-link, .rgal-slide img');
+  if (!o) return;
+  const card = o.closest('.recipe-card'); if (!card) return;
+  e.preventDefault(); openRecipe(o.dataset.id || card.id);
+});
+rmEl.addEventListener('click', e => { if (e.target.closest('[data-rclose]')) closeRecipe(); });
+rmBody.addEventListener('click', galClick);
+document.addEventListener('keydown', e => {
+  if (rmEl.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeRecipe(); }
+  else if (e.key === 'Tab') {   // a fókusz az ablakon belül marad
+    const f = [...rmPanel.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.offsetParent !== null);
+    if (!f.length) return; const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === rmPanel)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+document.getElementById('rm-copy').addEventListener('click', ev => {
+  if (!curRecipe) return; const btn = ev.currentTarget, url = recipeUrl(curRecipe);
+  const done = () => { btn.textContent = 'Link másolva ✓'; setTimeout(() => { btn.textContent = 'Link másolása'; }, 2200); };
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); if (ok) done(); else window.prompt('Másold ki a recept linkjét:', url); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fb); else fb();
+});
+/* nyomtatás: levélfejléces A4-lap (a gyógyszertár összes adatával), csak az éppen megnyitott recepttel */
+function buildSheet(r) {
+  const rpSheet = document.getElementById('rp-sheet'); if (!rpSheet) return;
+  const c = contactInfo(), logo = document.querySelector('nav img[alt*="logó"]'), first = (r.photos && r.photos[0]) || null;
+  rpSheet.innerHTML = `<div class="rp-head">${logo ? '<img class="rp-logo" alt="" src="' + logo.src + '">' : ''}<div class="rp-info"><div class="rp-name">Gondviselés Gyógyszertár</div><div>${c.address}</div><div>Telefon: ${c.phone} · E-mail: ${c.email}</div><div>Web: gyogyszertarorgovany.hu</div>${c.hours.length ? '<div>Nyitvatartás: ' + c.hours.join(' · ') + '</div>' : ''}</div></div>
+    <div class="rp-cats">${(r.cats || [r.cat]).join(' · ')}</div><h1>${r.name}</h1>
+    ${r.desc ? '<p class="rp-desc">' + r.desc + '</p>' : ''}
+    <div class="rp-meta">${r.serv ? '<span><b>Adag:</b> ' + r.serv + '</span>' : ''}${r.prep ? '<span><b>Előkészítés:</b> ' + r.prep + '</span>' : ''}${r.cook ? '<span><b>Főzés/sütés:</b> ' + r.cook + '</span>' : ''}${r.oven ? '<span><b>Sütő:</b> ' + r.oven + '</span>' : ''}</div>
+    ${first ? '<figure class="rp-photo"><img src="' + first.src + '" alt="">' + (first.cap ? '<figcaption>' + first.cap + '</figcaption>' : '') + '</figure>' : ''}
+    <h2>Hozzávalók${r.serv ? ' (' + r.serv + ')' : ''}</h2><ul>${r.ingredients.map(x => `<li>${x}</li>`).join('')}</ul>
+    <h2>Elkészítés</h2><ol>${r.steps.map(x => `<li>${x}</li>`).join('')}</ol>
+    ${r.tip ? '<p class="rp-box"><b>Tipp, tárolás:</b> ' + r.tip + '</p>' : ''}
+    ${r.allergens ? '<p class="rp-box"><b>Allergének:</b> ' + r.allergens + '</p>' : ''}
+    <p class="rp-note">A recept tájékoztató jellegű, nem helyettesíti a szakember (orvos, dietetikus, gyógyszerész) tanácsát. Ételérzékenység, allergia, várandósság vagy krónikus betegség esetén kérje szakember véleményét.</p>
+    <p class="rp-foot">${recipeUrl(r)} · Nyomtatva: ${new Date().toLocaleDateString('hu-HU')}</p>`;
+}
+const printOn = () => { if (!curRecipe) return false; buildSheet(curRecipe); document.documentElement.classList.add('rp-printing'); return true; };
+const printOff = () => document.documentElement.classList.remove('rp-printing');
+document.getElementById('rm-print').addEventListener('click', () => { if (printOn()) window.print(); });
+window.addEventListener('beforeprint', () => { if (!rmEl.hidden) printOn(); });   // Ctrl+P is a megnyitott receptet nyomtatja
+window.addEventListener('afterprint', printOff);
+
 renderRecipes();
+syncFromHash();   // közvetlen recept-link (#recept-…) esetén azonnal megnyílik
 </script>
 
 <script>
@@ -550,6 +693,7 @@ renderRecipes();
 })();
 </script>
 
+    <div id="rp-sheet" aria-hidden="true"></div>
     <div id="gyszt-overlay" aria-hidden="true"></div>
     <div id="gyszt-notice" role="dialog" aria-modal="true" aria-labelledby="gyszt-notice-title">
         <p id="gyszt-notice-title">
