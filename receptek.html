@@ -529,6 +529,13 @@ const filtersEl = document.getElementById('recipe-filters');
 const gridEl = document.getElementById('recipe-grid');
 const searchEl = document.getElementById('recipe-search-input');
 let activeCat = "Összes";
+/* a fülek (kategóriák) külön horgonyozhatók: pl. #konnyuetelek – az azonosító a névből készül (ékezet, szóköz nélkül) */
+const catSlug = c => plainTxt(c).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const CATSLUG = {};   // azonosító → kategórianév (ütközésnél: levesek2, levesek3…)
+CATEGORIES.forEach((c, i) => { if (!i) return; const s = catSlug(c) || 'kategoria'; let t = s, n = 2; while (CATSLUG[t]) t = s + (n++); CATSLUG[t] = c; });
+const slugOf = c => Object.keys(CATSLUG).find(k => CATSLUG[k] === c) || '';
+const catHash = () => activeCat === "Összes" ? '' : '#' + slugOf(activeCat);   // az aktuális fül hash-e ("Összes": nincs)
+window.gyRecipeHash = catHash;
 
 filtersEl.innerHTML = CATEGORIES.map((c, i) => `<button class="recipe-filter${c==='Összes'?' active':''}" data-i="${i}">${c}</button>`).join('');
 
@@ -559,13 +566,20 @@ function renderRecipes() {
   `).join('');
 }
 
+function setCategory(cat) {   // fül váltása (a megjelenést frissíti, az URL-hez nem nyúl)
+  if (cat === activeCat) return;
+  activeCat = cat;
+  filtersEl.querySelectorAll('.recipe-filter').forEach(x => x.classList.toggle('active', CATEGORIES[Number(x.dataset.i)] === cat));
+  renderRecipes();
+}
 filtersEl.addEventListener('click', e => {
   const b = e.target.closest('.recipe-filter');
   if (!b) return;
-  filtersEl.querySelectorAll('.recipe-filter').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  activeCat = CATEGORIES[Number(b.dataset.i)] || "Összes";
-  renderRecipes();
+  const cat = CATEGORIES[Number(b.dataset.i)] || "Összes";
+  if (cat === activeCat) return;
+  setCategory(cat);
+  const h = catHash();   // új előzményi bejegyzés: a Vissza gomb az előző fülre lép
+  try { if (h) location.hash = h.slice(1); else history.pushState(null, '', location.pathname + location.search); } catch (err) {}
 });
 
 function galClick(e) {   // fényképgaléria lapozása (kártyán és az ablakban is)
@@ -624,11 +638,15 @@ function openRecipe(id) { if (location.hash === '#' + id) syncFromHash(); else {
 function closeRecipe() {
   if (rmEl.hidden) return;
   if (openedByUser) { openedByUser = false; history.back(); }                         // a saját nyitásunkat visszalépéssel zárjuk
-  else { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} hideRecipe(); }
+  else { try { history.replaceState(null, '', location.pathname + location.search + catHash()); } catch (e) {} hideRecipe(); }
 }
-function syncFromHash() {
-  const id = decodeURIComponent((location.hash || '').slice(1)), r = id ? byId(id) : null;
-  if (r) showRecipe(r); else hideRecipe();
+function syncFromHash() {   // #recept-… → recept-ablak; #konnyuetelek → a megfelelő fül; üres hash → „Összes”
+  let id = (location.hash || '').slice(1); try { id = decodeURIComponent(id); } catch (err) {}
+  const r = id ? byId(id) : null;
+  if (r) { showRecipe(r); return; }
+  hideRecipe();
+  if (!id) setCategory("Összes");
+  else if (CATSLUG[id.toLowerCase()]) setCategory(CATSLUG[id.toLowerCase()]);
 }
 window.addEventListener('hashchange', syncFromHash);
 gridEl.addEventListener('click', e => {
@@ -678,7 +696,7 @@ window.addEventListener('beforeprint', () => { if (!rmEl.hidden) printOn(); }); 
 window.addEventListener('afterprint', printOff);
 
 renderRecipes();
-syncFromHash();   // közvetlen recept-link (#recept-…) esetén azonnal megnyílik
+syncFromHash();   // közvetlen recept-link (#recept-…) esetén azonnal megnyílik, fül-link (#levesek) esetén azonnal az a fül látszik
 </script>
 
 <script>
@@ -883,7 +901,7 @@ syncFromHash();   // közvetlen recept-link (#recept-…) esetén azonnal megny�
             };
             if (settingsBtn) settingsBtn.onclick = function () { window.openCookieSettings(); };
 
-            if (settingsCloseX && settingsModal) settingsCloseX.onclick = function () { settingsModal.style.display = 'none'; restoreFocus(); if (location.hash === '#gyszt-sutibeallitasok') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } };
+            if (settingsCloseX && settingsModal) settingsCloseX.onclick = function () { settingsModal.style.display = 'none'; restoreFocus(); if (location.hash === '#gyszt-sutibeallitasok') { try { history.replaceState(null, '', location.pathname + location.search + (window.gyRecipeHash ? window.gyRecipeHash() : '')); } catch (e) {} } };
             if (settingsCloseX) {
                 settingsCloseX.addEventListener('keydown', function (e) {
                     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); settingsCloseX.click(); }
