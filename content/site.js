@@ -1505,6 +1505,11 @@ window.GY_CONTENT = {
    "text": "Bárkinek ajánlom a gyogyszertárt",
    "stars": 5,
    "source": "Google-értékelés"
+  },
+  {
+   "text": "Minden szuper",
+   "stars": 5,
+   "source": "Google-értékelés"
   }
  ],
  "pwa": {
@@ -1814,5 +1819,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797679038656
+ "rev": 1797679223135
 };
