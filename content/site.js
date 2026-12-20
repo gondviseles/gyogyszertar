@@ -1743,7 +1743,7 @@ window.GY_CONTENT = {
   "enabled": true,
   "url": "https://jolly-frost-36dd.gyogyszertar76.workers.dev/",
   "welcome": "",
-  "extra": "",
+  "extra": "Az egészségpénztári kártyák közül az OTP-s kivételével mindegyik elfogadott a gyógyszertárban, de az OTP-s egészségpénztári számlára is állítunk ki számlát, csak a kártya nem elfogadott. A rendkívüli nyitvatartások ha fel vannak töltve az oldalon (ugyanúgy a nyitvatartás részen), abból nyugodtan válaszolhatsz. Ha a gyógyszertár méltóságát, és jogszabályi kereteket nem sérti, akkor egyéb kérdésekre is válaszolhatsz: pl viccet mondhatsz, rövid verset írhatsaz, történelmi, egyéb, nem konkurenciához köthető kérdésre is válaszolhatsz, más gyógyszertárat, konkurenciát semmi képp nem ajánlhatsz, de ezt nem kell a felhasználóorra aládorgölni (azaz ne írd le neki). Ha a web gyógyszerészről kérdeznek, nyugodtan válaszolhatsz, mivel ez saját szolgáltatás az oldalon, még nem is ütközik gyógyszertári stb jogszabályba.",
   "qa": ""
  },
  "hirlevel": {
@@ -1843,5 +1843,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797801993174
+ "rev": 1797807226414
 };
