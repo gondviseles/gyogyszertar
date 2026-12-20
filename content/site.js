@@ -1338,7 +1338,15 @@ window.GY_CONTENT = {
    "fbEmbed": "https://www.facebook.com/gondviselesgyogyszertar/posts/pfbid0dBbW4YhCCttUh1xwt8WXvZxe2WQY7NJUrCdhGZrAFPs9KPEbg4bXrobBbeJvY8dal"
   }
  ],
- "rendkivuli": [],
+ "rendkivuli": [
+  {
+   "from": "2026-12-24",
+   "to": "2026-12-27",
+   "mode": "zarva",
+   "slots": [],
+   "note": "Karácsony 🎄"
+  }
+ ],
  "szinezok": [
   {
    "id": "1",
@@ -1819,5 +1827,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797797407580
+ "rev": 1797801843261
 };
