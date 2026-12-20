@@ -1345,6 +1345,22 @@ window.GY_CONTENT = {
    "mode": "zarva",
    "slots": [],
    "note": "Karácsony 🎄"
+  },
+  {
+   "from": "2026-12-31",
+   "to": "",
+   "mode": "ido",
+   "slots": [
+    "08:00-12:00"
+   ],
+   "note": "Szilveszteri nyitvatartás"
+  },
+  {
+   "from": "2027-01-01",
+   "to": "",
+   "mode": "zarva",
+   "slots": [],
+   "note": "Boldog újévet kívánunk! 🍾"
   }
  ],
  "szinezok": [
@@ -1827,5 +1843,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797801843261
+ "rev": 1797801993174
 };
