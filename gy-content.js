@@ -958,8 +958,8 @@
   }
 
   /* ---------- QR-játékok kártyái az „Ismeretterjesztő játékok” rácsban (a qr/index.js jegyzékből) ---------- */
-  function buildQrCards() {
-    var Q = W.GY_QR, grid = D.getElementById('game-grid'); if (!Q || !Array.isArray(Q.games) || !grid) return;
+  function buildQrCards(Qin) {
+    var Q = Qin || W.GY_QR, grid = D.getElementById('game-grid'); if (!Q || !Array.isArray(Q.games) || !grid) return;
     Q.games.forEach(function (g) {
       if (!g || !g.card || g.active === false || !/^[a-z0-9]{4,20}$/.test(String(g.id || '')) || D.querySelector('[data-qrcard="' + g.id + '"]')) return;
       var a = D.createElement('a'); a.className = 'card'; a.setAttribute('data-card', 'qr-' + g.id); a.setAttribute('data-qrcard', g.id); a.setAttribute('data-cat', 'kviz video gyerek'); a.href = '/qrjatek?e=' + encodeURIComponent(g.id);
@@ -1103,7 +1103,7 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
   W.GY = {
     contact: contact, hours: hours, days: DAYS, cookieVersion: W.GY_COOKIE_VER, content: C,
     isOpen: isOpen, nextOpen: nextOpen, hoursCompact: hoursCompact, newsAlert: newsAlert, newsSeen: newsSeen, renderTestimonials: renderTestimonials, hoursText: hoursText, updatePhone: updatePhone, updateStatus: updateStatus,
-    recipes: recipes, recipeCats: recipeCats, colorings: colorings, renderNews: renderNews, ads: ads, sanitize: sanitize, esc: esc, stats: (C.stats && typeof C.stats === 'object') ? C.stats : null,
+    buildQr: function (Q) { buildQrCards(Q); }, recipes: recipes, recipeCats: recipeCats, colorings: colorings, renderNews: renderNews, ads: ads, sanitize: sanitize, esc: esc, stats: (C.stats && typeof C.stats === 'object') ? C.stats : null,
     footerContact: function () { return [contact.addressShort, 'Tel.: ' + contact.phone + ' · ' + contact.email, 'gyogyszertarorgovany.hu']; }
   };
 

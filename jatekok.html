@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<script src="content/site.js"></script><script src="gy-content.js?v=20261215"></script><script src="news-panel.js?v=20261208" defer></script>
+<script src="content/site.js"></script><script src="gy-content.js?v=20261215"></script><script src="qr/index.js?v=1"></script><script src="news-panel.js?v=20261208" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){try{var ua=navigator.userAgent||"";var isiOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(isiOS&&isStandalone){document.documentElement.classList.add("ios-pwa-glass");}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -452,6 +452,30 @@ h1 .ico, h2 .ico, h3 .ico { vertical-align:-0.14em; margin-right:2px; }
 (function () {   // a „Napi kihívás” kártya felirata: 24 órán belüli pörgetés után „Újat pörgetek”
     var l = document.getElementById('spin-card-label'); if (!l) return;
     try { var t = parseInt(localStorage.getItem('gondviseles_napi_kihivas_utolso_porgetes_v1') || '0', 10); if (t > 0 && Date.now() - t < 86400000 && Date.now() - t >= 0) l.textContent = 'Újat pörgetek'; } catch (e) {}
+})();
+</script>
+<script>
+/* QR-játékok kártyái: a jegyzéket (qr/index.js) mindig frissen is lekérjük, így a gyorsítótár vagy a betöltési sorrend nem tüntetheti el a kártyát.
+   Hibakeresés: a /jatekok?qrdebug=1 cím az oldal alján megmutatja, mit talált az oldal. */
+(function () {
+  var dbg = /[?&]qrdebug=1/.test(location.search), log = [];
+  function count(Q) { var gs = (Q && Array.isArray(Q.games)) ? Q.games : []; return gs.length + ' játék, ebből kártyával és aktív: ' + gs.filter(function (x) { return x && x.card && x.active !== false; }).length; }
+  function show() {
+    if (!dbg) return; var grid = document.getElementById('game-grid'); if (!grid) return;
+    var p = document.createElement('pre'); p.style.cssText = 'margin:14px 0;padding:10px 12px;border:1px dashed #888;border-radius:10px;font:12px/1.5 monospace;white-space:pre-wrap;background:#fff;color:#222';
+    p.textContent = 'QR-diagnosztika\n' + log.join('\n'); grid.parentNode.insertBefore(p, grid.nextSibling);
+  }
+  function run() {
+    log.push('Az oldallal betöltött jegyzék: ' + (window.GY_QR ? 'rev ' + window.GY_QR.rev + ', ' + count(window.GY_QR) : 'NINCS (a qr/index.js nem töltődött be)'));
+    log.push('QR-kártya a rácsban: ' + document.querySelectorAll('[data-qrcard]').length);
+    fetch('/qr/index.js?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { log.push('Friss letöltés: HTTP ' + r.status); return r.text(); }).then(function (t) {
+      var m = t.match(/window\.GY_QR\s*=\s*(\{[\s\S]*\})\s*;?\s*$/); if (!m) { log.push('A jegyzék nem értelmezhető.'); return; }
+      var Q = JSON.parse(m[1]); log.push('Friss jegyzék: rev ' + Q.rev + ', ' + count(Q));
+      if (window.GY && window.GY.buildQr) window.GY.buildQr(Q); else log.push('GY.buildQr nem elérhető.');
+      log.push('QR-kártya a rácsban (utána): ' + document.querySelectorAll('[data-qrcard]').length);
+    }).catch(function (e) { log.push('Hiba: ' + e.message); }).then(show);
+  }
+  if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
 })();
 </script>
 
