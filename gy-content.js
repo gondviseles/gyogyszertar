@@ -9,7 +9,7 @@
   /* Tiszta URL-ek: a régi „.html” végű címek (pl. a nyomtatott QR-kódok) továbbra is működnek, de a böngésző címsorából eltűnik a kiterjesztés
      (újratöltés nélkül). Kivétel: a KEEP_HTML listában lévő oldalak (ha valamelyik oldalnál a tiszta cím nem működne), ezek .html végűek maradnak. */
   var KEEP_HTML = {};
-  var GY_PG = (W.location.pathname.split('/').pop() || 'index').replace(/\.html$/i, '').toLowerCase();
+  var GY_PG = (function () { var sg = W.location.pathname.split('/').filter(Boolean); return ((sg.length > 1 && sg[0].toLowerCase() === 'receptek') ? 'receptek' : (W.location.pathname.split('/').pop() || 'index')).replace(/\.html$/i, '').toLowerCase(); })();   // a /receptek/<recept> aloldalak is „receptek”
   try {
     var p0 = W.location.pathname, p1 = p0.replace(/(^|\/)index\.html$/i, '$1');
     if (!KEEP_HTML[GY_PG]) p1 = p1.replace(/\.html$/i, '');
@@ -647,6 +647,26 @@
       });
     }
   }
+  /* ---------- telepített alkalmazás (PWA): a felugró ablakok a fejléc alatt kezdődnek ----------
+     A státuszsor (óra, akkumulátor) az oldal fölé rajzolódik; a középre igazított ablakok teteje és a bezáró gombjuk ide csúszott ki.
+     Itt minden ablak teteje a fejléc alá kerül (fejléc: 60px + a biztonsági sáv), az ablak pedig a maradék helyen belül görgethető. */
+  (function () {
+    var st = D.createElement('style'); st.id = 'gy-pwa-popups';
+    st.textContent = '@media (display-mode: standalone){' +
+      ':root{--gyp-t:calc(68px + env(safe-area-inset-top,0px));--gyp-b:calc(16px + env(safe-area-inset-bottom,0px))}' +
+      '.gy-nlp{padding:var(--gyp-t) 14px var(--gyp-b)!important;align-items:flex-start!important;box-sizing:border-box}' +      /* hírlevél-ablak */
+      '.gy-nlp>*{margin:auto!important}' +
+      '.modal-overlay,.qj-modal{padding:var(--gyp-t) 14px var(--gyp-b)!important;box-sizing:border-box}' +                    /* játékszabály, QR-játék ablakai */
+      '.modal-box,.qj-modal-box{max-height:calc(100vh - var(--gyp-t) - var(--gyp-b))!important;max-height:calc(100dvh - var(--gyp-t) - var(--gyp-b))!important}' +
+      '.chat-modal{padding:var(--gyp-t) 16px var(--gyp-b)!important}' +                                                       /* kórokozó-napló */
+      '.gyszt-modal-style{padding-top:var(--gyp-t)!important;padding-bottom:var(--gyp-b)!important}' +                          /* süti-beállítások */
+      '.news-modal{padding-top:var(--gyp-t)!important}.news-content{margin-top:0!important}' +                                  /* hírek */
+      '#gyai{height:min(620px,calc(100vh - var(--gyp-t) - 100px - env(safe-area-inset-bottom,0px)))!important;height:min(620px,calc(100dvh - var(--gyp-t) - 100px - env(safe-area-inset-bottom,0px)))!important}' +   /* AI-asszisztens */
+      '#gy-lb button,.qj-lb .qj-x{top:calc(12px + env(safe-area-inset-top,0px))!important}' +                                   /* nagyított kép bezáró gombja */
+      '}';
+    D.head.appendChild(st);
+  })();
+
   /* ---------- hírek: a képek nagyíthatók (koppintás/kattintás: megnyit, újabb koppintás: nagyít; × vagy Esc: bezár) ---------- */
   (function () {
     var st = D.createElement('style');
