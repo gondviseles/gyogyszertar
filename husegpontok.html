@@ -43,14 +43,16 @@ async function tasks(u){const box=$('tasks');try{const[t,q]=await Promise.all([g
 $('use').onclick=()=>claim($('code').value);
 const say=t=>$('m').textContent=t;
 let up=false,gName=null;
-$('sw').onclick=e=>{e.preventDefault();up=!up;document.querySelectorAll('.reg').forEach(x=>x.hidden=!up);$('ft').textContent=$('go').textContent=up?'Regisztráció':'Belépés';$('sw').textContent=up?'Már van fiókja? Belépés':'Nincs még fiókja? Regisztráció';$('fp').hidden=up;say('')};
+const err=(x,d)=>{const c=x&&x.code||'';return /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?(up?d:'Hibás e-mail-cím vagy jelszó.'):c==='auth/too-many-requests'?'Túl sok próbálkozás. Várjon néhány percet, vagy kérjen új jelszót.':c==='auth/weak-password'?'A jelszó legalább 8 karakter legyen.':c==='auth/invalid-email'?'Érvénytelen e-mail-cím.':c==='auth/network-request-failed'?'Nincs internetkapcsolat.':c==='auth/operation-not-allowed'?'Ez a belépési mód nincs bekapcsolva a Firebase-ben.':c==='auth/unauthorized-domain'?'Ez a webcím nincs felvéve a Firebase engedélyezett domainjei közé.':(c==='auth/email-already-in-use'?d:d+' ('+(c||x)+')')};
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.standalone)$('gg').hidden=true;
+$('sw').onclick=e=>{e.preventDefault();up=!up;document.querySelectorAll('.reg').forEach(x=>x.hidden=!up);$('ft').textContent=$('go').textContent=up?'Regisztráció':'Belépés';$('sw').textContent=up?'Már van fiókja? Belépés':'Nincs még fiókja? Regisztráció';say('')};
 f.onsubmit=async ev=>{ev.preventDefault();const d=f.elements,em=d.e.value.trim(),pw=d.p.value;
  if(up&&(!d.v.value.trim()||!d.k.value.trim()||!d.ok.checked))return say('Adja meg a nevét, és fogadja el a tájékoztatót.');
  pend=up?{last:d.v.value.trim(),first:d.k.value.trim()}:null;
  try{await(up?reg:login)(au,em,pw);say('')}catch(x){
-  if(x.code==='auth/email-already-in-use'){try{await login(au,em,pw);say('')}catch{say('Ehhez az e-mail-címhez már tartozik fiók. Lépjen be Google-fiókkal, vagy kérjen új jelszót az „Elfelejtett jelszó” linkkel a Belépés nézetben.')}}
-  else say(up?'A regisztráció nem sikerült ('+x.code+').':'Hibás e-mail-cím vagy jelszó.')}};
-$('gg').onclick=async()=>{pend=null;try{const r=await signInWithPopup(au,new GoogleAuthProvider());gName=getAdditionalUserInfo(r)?.profile}catch(x){say('A Google-belépés nem sikerült ('+x.code+').')}};
+  if(x.code==='auth/email-already-in-use'){try{await login(au,em,pw);say('')}catch(y){say(err(y,'Ehhez az e-mail-címhez már tartozik fiók, de a megadott jelszó nem egyezik. Kérjen új jelszót az „Elfelejtett jelszó” linkkel.'))}}
+  else say(err(x,'A regisztráció nem sikerült.'))}};
+$('gg').onclick=async()=>{pend=null;try{const r=await signInWithPopup(au,new GoogleAuthProvider());gName=getAdditionalUserInfo(r)?.profile}catch(x){say(err(x,'A Google-belépés nem sikerült.'))}};
 $('cx').onclick=()=>signOut(au);
 $('cs').onclick=async()=>{const u=au.currentUser,last=$('cv').value.trim(),first=$('ck').value.trim();if(!last||!first||!$('cok').checked)return $('cmm').textContent='Adja meg a nevét, és fogadja el a tájékoztatót.';
  try{await setDoc(doc(db,'members',u.uid),{last,first,email:u.email,points:0,created:serverTimestamp()});location.reload()}catch(x){$('cmm').textContent='Nem sikerült menteni ('+x.code+').'}};
@@ -61,7 +63,7 @@ onAuthStateChanged(au,async u=>{off.forEach(x=>x());off=[];$('comp').hidden=true
  try{if(!(await getDoc(r)).exists()){
   if(!pend||!u.email){$('me').hidden=true;$('comp').hidden=false;$('ce').textContent=u.email;$('cv').value=gName?.family_name||'';$('ck').value=gName?.given_name||'';return}
   await setDoc(r,{last:pend.last,first:pend.first,email:u.email,points:0,created:serverTimestamp()})}}
- catch(x){signOut(au);return say('A fiók adatai nem érhetők el ('+x.code+').')}
+ catch(x){signOut(au);return say(x.code==='permission-denied'?'A hűségrendszer szabályai még nincsenek közzétéve a Firebase-ben (permission-denied).':'A fiók adatai nem érhetők el ('+(x.code||x)+').')}
  const q=qrcode(0,'M');q.addData('GY:'+u.uid);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true});
  taj();tasks(u);
  const k=new URLSearchParams(location.search).get('k');if(k){history.replaceState(null,'',location.pathname);claim(k)}
