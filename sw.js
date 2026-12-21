@@ -5,7 +5,7 @@
 // ---------------------------------------------------------------------------------------------
 const VERSION = '1.0.0';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
-const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v1';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
+const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
 
 // Külső, verziózott ikon/betűtípus erőforrások: cache-first, hogy offline is működjenek.

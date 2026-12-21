@@ -476,3 +476,10 @@
   function loadUpdater() { if (D.getElementById('gy-upd-js')) return; var sc = D.createElement('script'); sc.id = 'gy-upd-js'; sc.src = baseUrl + 'pwa-update.js?v=1.0.0'; sc.async = true; D.head.appendChild(sc); }
   onReady(function () { start(); (W.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { warm(); loadUpdater(); }); });
 })();
+
+/* lebegő nyitvatartás-gomb az app főoldalán */
+(function(){var D=document;
+var c=D.createElement('style');c.textContent='#gy-open{display:none;position:fixed;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:900;width:86px;height:128px;padding:14px 5px;border:4px solid #14211a;border-radius:22px;color:#fff;font:800 15px/1.2 system-ui;transform:rotate(-9deg);box-shadow:0 14px 28px #0006}#gy-open::before{content:"";position:absolute;top:4px;left:28px;width:22px;height:5px;border-radius:9px;background:#14211a}#gy-open small{display:block;margin-top:8px;font-size:11px}html.gy-home #gy-open[data-st]{display:block}#gy-open[data-st=open]{background:#2e7d32}#gy-open[data-st=soon]{background:#f9b800;color:#221a00}#gy-open[data-st=closed]{background:#c62828}';D.head.appendChild(c);
+var b=D.createElement('button');b.id='gy-open';b.type='button';b.onclick=function(){location.hash='nyitvatartas'};D.body.appendChild(b);
+function up(){var d=D.getElementById('status-dot');if(!d||!d.dataset.st)return;var s=d.dataset.st;b.dataset.st=s;b.innerHTML={open:'Nyitva',soon:'Hamarosan zár',closed:'Zárva'}[s]+'<small></small>';b.lastChild.textContent=d.dataset.l2}
+up();setInterval(up,3000)})();

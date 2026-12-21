@@ -332,6 +332,9 @@
     var dot = D.getElementById('status-dot'), text = D.getElementById('status-text'), next = D.getElementById('next-open-text');
     if (!dot || !text || !next) return;
     var t = now(), soon = closingSoon(t), e0 = excFor(0);
+    var cur = effSlots(0).filter(function (s) { return t.mins >= s[0] && t.mins < s[1]; })[0], nn = nextOpen(t);
+    dot.dataset.st = cur ? (soon ? 'soon' : 'open') : 'closed';
+    dot.dataset.l2 = cur ? 'Eddig: ' + cur[3] : (nn ? 'Nyitás: ' + (nn.today ? '' : nn.name + ' ') + nn.time : '');
     refreshRows();
     if (e0) {
       var op = isOpen(t), n1 = nextOpen(t);
