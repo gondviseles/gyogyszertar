@@ -378,6 +378,7 @@
     showSheet(s, null, null);
     if (!reduce && s.animate) { try { s.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) {} }
   }
+  W.gyOpenSection = openSection;
   var closing = false;
   function doClose(animated) {
     if (!sheet || closing) return;
@@ -477,13 +478,20 @@
   onReady(function () { start(); (W.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { warm(); loadUpdater(); }); });
 })();
 
-/* lebegő nyitvatartás-gomb az app főoldalán */
-(function(){var D=document;
-var c=D.createElement('style');c.textContent='#gy-open{display:none;position:fixed;left:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:97000;width:86px;height:128px;padding:14px 5px;border:4px solid #14211a;border-radius:22px;color:#fff;font:800 15px/1.2 system-ui;transform:rotate(-9deg);box-shadow:0 14px 28px #0006}#gy-open::before{content:"";position:absolute;top:4px;left:28px;width:22px;height:5px;border-radius:9px;background:#14211a}#gy-open small{display:block;margin-top:8px;font-size:11px}html.gy-home #gy-open[data-st]{display:block}#gy-open[data-st=open]{background:#2e7d32}#gy-open[data-st=soon]{background:#f9b800;color:#221a00}#gy-open[data-st=closed]{background:#c62828}';D.head.appendChild(c);
-var b=D.createElement('button');b.id='gy-open';b.type='button';b.onclick=function(){location.hash='nyitvatartas'};function add(){D.body.appendChild(b)}if(D.body)add();else D.addEventListener('DOMContentLoaded',add);
+/* lebegő nyitvatartás-kapszula az app főoldalán */
+(function(){var D=document,W=window;
+var c=D.createElement('style');c.textContent='#gy-open{display:none;position:fixed;left:14px;bottom:calc(85px + env(safe-area-inset-bottom,0px));z-index:97000;height:54px;padding:0 20px;border:3px solid #ffffff59;border-radius:999px;color:#fff;font:800 15px/1.1 system-ui,-apple-system,sans-serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 20px var(--gy-oc,#2e7d3299);background:var(--gy-ob,#5f9f66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#gy-open small{display:block;margin-top:2px;font-size:11px;font-weight:700;opacity:.92}html.gy-home #gy-open[data-st]{display:block}#gy-open[data-st=open]{--gy-ob:#5fa066;--gy-oc:#2e7d3299}#gy-open[data-st=soon]{--gy-ob:#f2b705;--gy-oc:#f2b70599;color:#2a2000}#gy-open[data-st=closed]{--gy-ob:#d84a4a;--gy-oc:#c6282899}';D.head.appendChild(c);
+var b=D.createElement('button');b.id='gy-open';b.type='button';b.setAttribute('aria-label','Nyitvatartás megnyitása');
+b.onclick=function(){if(W.gyOpenSection)W.gyOpenSection('nyitvatartas');else W.location.hash='nyitvatartas'};
+function add(){D.body.appendChild(b)}if(D.body)add();else D.addEventListener('DOMContentLoaded',add);
+function p2(n){return(n<10?'0':'')+n}
+function nowMins(){try{var q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;q.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}catch(e){var d=new Date();return d.getHours()*60+d.getMinutes()}}
+function endTxt(){var G=W.GY;if(!G||!G.isOpen)return'';var m=nowMins(),k=0;while(k<1440&&m<1440&&G.isOpen({mins:m})){m++;k++}return m<1440?'Eddig: '+p2(Math.floor(m/60))+':'+p2(m%60):''}
+function nextTxt(){var G=W.GY,n=G&&G.nextOpen&&G.nextOpen();return n?'Nyitás: '+(n.today?'':n.name+' ')+n.time:''}
 function up(){var d=D.getElementById('status-dot');if(!d)return;
 var s=d.dataset.st||(/dot-open/.test(d.className)?'open':/dot-soon/.test(d.className)?'soon':/dot-(closed|exc)/.test(d.className)?'closed':'');if(!s)return;
-var n=D.getElementById('next-open-text');b.dataset.st=s;b.innerHTML={open:'Nyitva',soon:'Hamarosan zár',closed:'Zárva'}[s]+'<small></small>';b.lastChild.textContent=d.dataset.l2||(s==='open'||!n?'':n.textContent.split('·')[0])}
+var l1={open:'Nyitva',soon:'Hamarosan zár',closed:'Zárva'}[s],l2=s==='closed'?nextTxt():endTxt();
+b.dataset.st=s;b.innerHTML=l1+(l2?'<small></small>':'');if(l2)b.lastChild.textContent=l2}
 up();setInterval(up,3000)})();
 
 /* teljes képernyő vagy felugró ablak alatt a lebegő elemek eltűnnek */
