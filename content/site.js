@@ -1838,7 +1838,7 @@ window.GY_CONTENT = {
   }
  ],
  "app": {
-  "husegRejtett": true,
+  "husegRejtett": false,
   "fiokok": [
    {
     "label": "Nyitvatartás",
@@ -1859,5 +1859,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797854478989
+ "rev": 1797854634026
 };
