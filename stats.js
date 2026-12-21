@@ -61,7 +61,7 @@
   }
 
   function pageId() {
-    var f = (W.location.pathname.split('/').pop() || '').toLowerCase().replace(/\.html$/, '');
+    var sg = W.location.pathname.toLowerCase().split('/').filter(Boolean), f = ((sg.length > 1 && sg[0] === 'receptek') ? 'receptek' : (sg.pop() || '')).replace(/\.html$/, '');   // a /receptek/<recept> aloldalak is „receptek”
     if (f === '' || f === 'index') {
       var h = (W.location.hash || '').replace('#', '');
       return Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'fooldal';

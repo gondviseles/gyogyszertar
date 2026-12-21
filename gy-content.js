@@ -922,7 +922,13 @@
     try { if (set) { sessionStorage.setItem('gy_nlp', JSON.stringify(set)); return set; } return JSON.parse(sessionStorage.getItem('gy_nlp')) || null; } catch (e) { return set || nlpMem; }
   }
   var nlpMem = null, nlpShown = false;
+  /* Telepített alkalmazás (PWA / Google Play): ott nincs hírlevél-felugró; az üzenetekhez az admin „Alkalmazás” fülén állítható rendszerüzenet való. */
+  function isApp() {
+    try { if (/[?&]gyapp=1(&|$)/.test(W.location.search) || W.sessionStorage.getItem('gyapp') === '1') return true; } catch (e) {}
+    try { return W.matchMedia('(display-mode: standalone)').matches || W.navigator.standalone === true; } catch (e) { return false; }
+  }
   function setupNlPopup() {
+    if (isApp()) return;
     var P = nlpCfg(); if (!P) return;
     var page = GY_PG;
     if (/^(adatkezeles|impresszum|gyogyszer-labirintus|qrjatek)$/.test(page)) return;      // jogi és játékoldalakon nem szakítjuk meg a látogatót
@@ -995,6 +1001,33 @@
     });
     if (W.location.hash === '#qr-jatek') { var tg = D.getElementById('qr-jatek'); if (tg && tg.scrollIntoView) setTimeout(function () { tg.scrollIntoView(); }, 50); }
   }
+  /* ---------- alkalmazás (PWA / Google Play): rendszerüzenetek és fiókok – adatkezelési tájékoztató ---------- */
+  function appCfg() { return (C.app && typeof C.app === 'object') ? C.app : null; }
+  function ensureAppLegal() {
+    var A = appCfg(); if (!A) return;
+    var msgs = (Array.isArray(A.uzenetek) ? A.uzenetek : []).filter(function (m) { return m && m.on !== false; }).length;
+    var fio = (Array.isArray(A.fiokok) ? A.fiokok : []).filter(function (f) { return f && f.label && f.href; });
+    var ext = fio.some(function (f) { return /^https?:\/\//i.test(String(f.href)) && String(f.href).indexOf(W.location.origin) !== 0; });
+    if (!msgs && !ext) return;
+    var el = D.getElementById('gy-legal'); if (!el || el.getAttribute('data-legal') !== 'adatkezeles' || D.getElementById('alkalmazas')) return;
+    var h2s = el.querySelectorAll('h2'), mod = null, k;
+    for (k = h2s.length - 1; k >= 0; k--) if (/módosítása/i.test(h2s[k].textContent)) { mod = h2s[k]; break; }
+    var num = mod ? (parseInt(mod.textContent, 10) || h2s.length) : h2s.length + 1;
+    var sec = D.createElement('div');
+    sec.innerHTML = '<h2 id="alkalmazas">' + num + '. Alkalmazás (telepített weboldal, Google Play): rendszerüzenetek, fiókok</h2>' +
+      (msgs ? '<p><strong>Rendszerüzenetek.</strong> A telepített alkalmazásban a gyógyszertár időszakosan tájékoztató üzenetet (pl. nyitvatartási változás, fontos közlemény) jeleníthet meg felugró ablakban. Az üzenet a beállított időszakban látszik; azt, hogy az üzenetet Ön már látta, az eszköz helyi tárolója (<code>localStorage</code>, <code>gy_sysmsg</code> elem: az üzenet azonosítója, verziója és a megjelenés napja; illetve a munkamenet-tároló <code>gy_sysmsg_…</code> eleme) jegyzi meg, hogy ugyanazt feleslegesen ne mutassuk újra. Ez a technikai érték nem tartalmaz személyes adatot, nem azonosít, nem követ és nem kerül a szerverre.</p>' +
+        '<p><strong>Jogalap, megőrzés.</strong> GDPR 6. cikk (1) bekezdés f) pont – jogos érdek: a közlemények megfelelő, nem ismétlődő megjelenítése; a tárolás a felület működéséhez szükséges, ezért külön hozzájárulást nem igényel. Az érték az alkalmazás vagy a böngésző adatainak törlésével bármikor törölhető; az üzenet ekkor – a beállításától függően – újra megjelenhet.</p>' : '') +
+      (ext ? '<p><strong>Külső hivatkozású fiókok.</strong> Az alkalmazás főoldalán lévő „fiókok” a gyógyszertár saját aloldalait nyitják meg. Ha egy fiók külső oldalra mutat, annak megnyitásakor az Ön eszköze kapcsolatba lép az adott külső szolgáltatóval (technikai adatok, pl. IP-cím juthatnak el hozzá); erre az adott szolgáltató adatkezelési tájékoztatója vonatkozik. A külső oldal megnyitása csak az Ön koppintására történik.</p>' : '') +
+      '<p><strong>Az Ön jogai.</strong> Az „Az Ön jogai” pontban felsorolt jogok az itt leírt adatkezelésre is vonatkoznak.</p>';
+    if (mod) mod.parentNode.insertBefore(sec, mod); else el.appendChild(sec);
+    while (sec.firstChild) { sec.parentNode.insertBefore(sec.firstChild, sec); } sec.parentNode.removeChild(sec);
+    if (mod) mod.textContent = mod.textContent.replace(/^\s*\d+\./, (num + 1) + '.');
+    Array.prototype.forEach.call(el.querySelectorAll('table'), function (t) {
+      var th = t.querySelector('th'), h = th ? th.textContent.trim() : '';
+      if (h === 'Funkció' && msgs) t.insertAdjacentHTML('beforeend', '<tr><td>Rendszerüzenet (alkalmazás)</td><td>Az üzenet azonosítója, verziója és a megjelenés napja (az ismételt megjelenés elkerüléséhez); nem azonosít, nem kerül a szerverre</td><td>localStorage (<code>gy_sysmsg</code>) és sessionStorage (<code>gy_sysmsg_…</code>); az alkalmazás adatainak törléséig</td></tr>');
+    });
+    if (W.location.hash === '#alkalmazas') { var tg = D.getElementById('alkalmazas'); if (tg && tg.scrollIntoView) setTimeout(function () { tg.scrollIntoView(); }, 50); }
+  }
   function $q(s, r) { return (r || D).querySelector(s); }
   function ensureNlLegal() {
     if (!nlOn()) return;
@@ -1006,7 +1039,7 @@
       '<p><strong>Cél.</strong> A hírlevélre feliratkozók tájékoztatása a gyógyszertár akcióiról, szolgáltatásairól, híreiről és egészségügyi tájékoztató jellegű tartalmairól. A hírlevél <strong>gazdasági reklámot</strong> is tartalmazhat.</p>' +
       '<p><strong>Kezelt adatok.</strong> A megadott e-mail-cím, a feliratkozás időpontja és a hozzájárulási nyilatkozat szövegének verziószáma. Más személyes adatot (pl. nevet) nem kérünk. A hírlevelekben <strong>nincs követőpixel és nyomkövető hivatkozás</strong>, IP-címet nem rögzítünk, a feliratkozás sütit és helyi tárolást nem használ.</p>' +
       (C.hirlevel && C.hirlevel.welcome ? '<p><strong>Automatikus üzenet.</strong> Feliratkozás után a megadott címre egyszeri, automatikus üdvözlő (visszaigazoló) e-mailt küldünk, amely a feliratkozás megtörténtéről és a leiratkozás módjáról tájékoztat. Ehhez a cím tárolását és a levél kiküldését végző szolgáltatók (Google) a fent leírt módon járnak el; további adatot nem kezelünk.</p>' : '') +
-      (C.hirlevel && C.hirlevel.popup && C.hirlevel.popup.enabled ? '<p><strong>Felugró feliratkozási panel.</strong> Az oldal egy beállított idő elteltével felugró panelen is felkínálja a feliratkozást. A panel időzítéséhez és ahhoz, hogy a bezárása után ne jelenjen meg újra, a böngésző munkamenet-tárolója (<code>sessionStorage</code>, <code>gy_nlp</code> elem: az első megnyitás időpontja és a bezárás ténye) egy technikai értéket tárol; ez nem azonosít, nem követ, és a lap/ablak bezárásakor törlődik. A panelen a feliratkozás ugyanúgy hozzájáruláson alapul, mint az oldal alján.</p>' : '') +
+      (C.hirlevel && C.hirlevel.popup && C.hirlevel.popup.enabled ? '<p><strong>Felugró feliratkozási panel.</strong> Az oldal a böngészőben egy beállított idő elteltével felugró panelen is felkínálja a feliratkozást (a telepített alkalmazásban ez a panel nem jelenik meg). A panel időzítéséhez és ahhoz, hogy a bezárása után ne jelenjen meg újra, a böngésző munkamenet-tárolója (<code>sessionStorage</code>, <code>gy_nlp</code> elem: az első megnyitás időpontja és a bezárás ténye) egy technikai értéket tárol; ez nem azonosít, nem követ, és a lap/ablak bezárásakor törlődik. A panelen a feliratkozás ugyanúgy hozzájáruláson alapul, mint az oldal alján.</p>' : '') +
       '<p><strong>Időzített kiküldés.</strong> A hírlevelek az adatkezelő által meghatározott időpontban is kiküldhetők; ez az adatkezelés körét nem változtatja.</p>' +
       '<p><strong>Jogalap.</strong> GDPR 6. cikk (1) bekezdés a) pont – az Ön hozzájárulása, amelyet a feliratkozási űrlap jelölőnégyzetének bejelölésével és a „Feliratkozom” gomb megnyomásával ad meg; gazdasági reklám küldéséhez a gazdasági reklámtevékenység alapvető feltételeiről és egyes korlátairól szóló 2008. évi XLVIII. törvény (Grt.) 6. §-a szerinti előzetes, egyértelmű és kifejezett hozzájárulás. Hírlevelet kizárólag olyan személynek küldünk, aki feliratkozott.</p>' +
       '<p><strong>A hozzájárulás visszavonása, leiratkozás.</strong> Bármikor, indoklás nélkül, ingyenesen: a weboldal Hírlevél paneljén a „Már feliratkozott, és leiratkozna?” hivatkozással, a hírlevél láblécében lévő leiratkozási hivatkozással, vagy e-mailben a Kapcsolat szekcióban megadott címen. Leiratkozáskor az e-mail-címet a hírlevél-listáról azonnal töröljük. A visszavonás nem érinti a visszavonás előtti adatkezelés jogszerűségét (GDPR 7. cikk (3) bekezdés).</p>' +
@@ -1129,6 +1162,7 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
     try { ensureAiLegal(); } catch (e) {}
     try { ensureNlLegal(); } catch (e) {}
     try { ensureQrLegal(); } catch (e) {}
+    try { ensureAppLegal(); } catch (e) {}
     try { renderBlog(); } catch (e) {}
     try { renderNews(); extNow(); } catch (e) {}
     try { renderHoursTable(); } catch (e) {}
@@ -1152,4 +1186,19 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
     function start() { cleanLinks(); if (W.MutationObserver && D.body) new MutationObserver(again).observe(D.body, { childList: true, subtree: true }); }
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
   })();
+})();
+
+/* Alkalmazás (telepített PWA / Google Play): az új felület (pwa-shell.js) szinkron, már a <head>-ben betöltődik,
+   így az oldal első kirajzolása is az alkalmazás-elrendezést mutatja, a régi nézet nem villan fel. A böngészőben nem fut. */
+(function () {
+  try {
+    var W = window, D = document, S = false;
+    try { S = W.matchMedia('(display-mode: standalone)').matches || W.navigator.standalone === true; } catch (e) {}
+    var F = /[?&]gyapp=1(&|$)/.test(W.location.search);
+    try { if (F) W.sessionStorage.setItem('gyapp', '1'); else if (W.sessionStorage.getItem('gyapp') === '1') F = true; } catch (e) {}
+    if (!S && !F) return;
+    if (D.readyState !== 'loading' || D.body || D.getElementById('gy-shell-js')) return;       // csak amíg az oldal <head>-je épül
+    var cs = D.currentScript, base = cs && cs.src ? cs.src.replace(/gy-content\.js.*$/, '') : '/';
+    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.0"><\/script>');
+  } catch (e) {}
 })();

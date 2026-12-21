@@ -1,158 +1,150 @@
 // Gondviselés Gyógyszertár – service worker
-// v2: network-first stratégia a HTML oldalakhoz, hogy a telepített PWA-k
-// mindig a legfrissebb verziót kapják amint van internetkapcsolat, és csak
-// offline esetén essenek vissza a gyorsítótárazott változatra.
-const CACHE_NAME = 'gondviseles-gyogyszertar-v66';
-// Azok a külső (más eredetű) domainek, amelyekről betöltött, ikonokhoz/betűtípusokhoz
-// szükséges erőforrásokat (CSS, woff2 fájlok) a PWA offline használatához is
-// gyorsítótárazzuk, hogy internet nélkül is helyesen jelenjenek meg az ikonok és
-// a webes betűtípusok. Ezek verziózott, változatlan (immutable) fájlok, ezért
-// "cache-first" stratégiával, egyszeri betöltés után tartósan tárolhatók.
-const OFFLINE_ASSET_HOSTS = [
-  'cdnjs.cloudflare.com',
-  'fonts.googleapis.com',
-  'fonts.gstatic.com'
-];
-const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v1';
+// ---------------------------------------------------------------------------------------------
+// ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
+// Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
+// ---------------------------------------------------------------------------------------------
+const VERSION = '1.0.0';
+const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
+const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v1';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
+const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
+
+// Külső, verziózott ikon/betűtípus erőforrások: cache-first, hogy offline is működjenek.
+const OFFLINE_ASSET_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+
+// Az alkalmazás váza: telepítéskor letöltődik, offline is elérhető.
 const APP_SHELL = [
-  './',
-  'index.html',
-  'web-gyogyszeresz.html',
-  'receptek.html',
-  'tunetek-kereso.html',
-  'gyogyszer-labirintus.html',
-  'dokumentumtar.html',
-  'szinezok.html',
-  'jatekok.html',
-  'blog-tortenelem.html',
-  'tortenelmunk-galeria.html',
-  'impresszum.html',
-  'adatkezeles.html',
-  'manifest.json',
-  'icon-192.png',
-  'icon-512.png',
-  'icon-512-maskable.png',
-  'stats.js',
-  'gy-content.js',
-  'receptek-core.js',
-  'news-panel.js',
-  'qrjatek.html',
-  'qrjatek.js',
-  'qrjatek.css',
-  'qr-gen.min.js',
-  'qr/index.js',
-  'content/site.js'
+  './', 'index.html', 'web-gyogyszeresz.html', 'receptek.html', 'tunetek-kereso.html', 'gyogyszer-labirintus.html',
+  'dokumentumtar.html', 'szinezok.html', 'jatekok.html', 'blog-tortenelem.html', 'tortenelmunk-galeria.html',
+  'impresszum.html', 'adatkezeles.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
+  'stats.js', 'gy-content.js', 'receptek-core.js', 'news-panel.js', 'pwa-shell.js', 'pwa-update.js',
+  'qrjatek.html', 'qrjatek.js', 'qrjatek.css', 'qr-gen.min.js', 'qr/index.js', 'content/site.js'
 ];
 
+// Admin által közzétett / gyakran változó tartalom: mindig előbb a hálózat (a gyorsítótár csak offline tartalék).
+function isLiveContent(p) {
+  return p.indexOf('/hirdetesek/') !== -1 || /\/(AD\d+\.(jpg|jpeg|png|webp)|linkek\.js)$/.test(p) ||
+         /\/content\/site\.js$/.test(p) || /\/qr\//.test(p) || /\/manifest\.json$/.test(p);
+}
+
 self.addEventListener('install', function (event) {
+  // NINCS skipWaiting itt: az új verzió megvárja a felhasználó jóváhagyását (Frissítés gomb), így nem törik félbehagyott állapot.
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
       return Promise.all(APP_SHELL.map(function (url) {
-        return cache.add(url).catch(function () {});
+        // cache: 'reload' – a böngésző HTTP-gyorsítótárát megkerülve a legfrissebb fájlt tároljuk el
+        return fetch(new Request(url, { cache: 'reload' })).then(function (r) { if (r && r.ok) return cache.put(url, r); }).catch(function () {});
       }));
     })
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', function (event) {
   event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(
-        keys.filter(function (key) { return key !== CACHE_NAME && key !== ASSET_CACHE_NAME; })
-            .map(function (key) { return caches.delete(key); })
-      );
-    }).then(function () {
-      return self.clients.claim();
-    })
+    Promise.all([
+      caches.keys().then(function (keys) {
+        return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME && k !== ASSET_CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+      }),
+      // navigációs előtöltés: a hálózati kérés már az SW indulásával párhuzamosan elindul (gyorsabb oldalbetöltés)
+      (self.registration.navigationPreload ? self.registration.navigationPreload.enable().catch(function () {}) : Promise.resolve())
+    ]).then(function () { return self.clients.claim(); })
   );
+});
+
+// Üzenetek az oldalaktól (pwa-update.js)
+self.addEventListener('message', function (event) {
+  const d = event.data || {};
+  if (d.type === 'SKIP_WAITING') { self.skipWaiting(); return; }
+  if (d.type === 'GET_VERSION' && event.ports && event.ports[0]) { event.ports[0].postMessage({ version: VERSION }); }
 });
 
 function isHTMLRequest(req) {
   return req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
 }
+function putCopy(req, response) {
+  if (response && response.status === 200 && response.type === 'basic') {
+    const copy = response.clone();
+    caches.open(CACHE_NAME).then(function (c) { c.put(req, copy); }).catch(function () {});
+  }
+}
+// Tiszta URL-ek (pl. /receptek) offline tartaléka: az oldal „.html” néven van eltárolva.
+function offlineFallback(reqUrl) {
+  return caches.match(reqUrl.pathname).then(function (hit) {
+    if (hit) return hit;
+    const f = reqUrl.pathname.replace(/^.*\//, '');
+    const alt = /^\/receptek\//.test(reqUrl.pathname) ? 'receptek.html' : (f === '' ? 'index.html' : (/\.[A-Za-z0-9]+$/.test(f) ? '' : f + '.html'));
+    return (alt ? caches.match(alt) : Promise.resolve(null)).then(function (c2) { return c2 || caches.match('index.html'); });
+  });
+}
 
 self.addEventListener('fetch', function (event) {
   const req = event.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || req.headers.has('range')) return;
+  const url = new URL(req.url);
 
-  if (req.headers.has('range')) return;
+  // A Digital Asset Links ellenőrzés (TWA / Play Áruház) SOHA ne menjen gyorsítótáron át: a böngésző közvetlenül a hálózatot kapja.
+  if (url.origin === self.location.origin && url.pathname.indexOf('/.well-known/') === 0) return;
+  // Az admin felületet a service worker nem érinti.
+  if (url.pathname.indexOf('/admin/') !== -1) return;
 
-  const reqUrl = new URL(req.url);
-  if (reqUrl.pathname.indexOf('/admin/') !== -1) return;   // az admin felületet a service worker nem érinti
-
-  if (reqUrl.origin !== self.location.origin) {
-    if (OFFLINE_ASSET_HOSTS.indexOf(reqUrl.hostname) === -1) return;
-    // Cache-first: ha már megvan a gyorsítótárban (pl. egy korábbi online
-    // látogatáskor lementődött), azonnal onnan szolgáljuk ki - offline is működik.
-    // Ha még nincs meg, megpróbáljuk letölteni és elmenteni későbbre.
-    event.respondWith(
-      caches.open(ASSET_CACHE_NAME).then(function (cache) {
-        return cache.match(req).then(function (cached) {
-          if (cached) return cached;
-          return fetch(req, { mode: 'cors' }).then(function (response) {
-            if (response && (response.status === 200 || response.type === 'opaque')) {
-              cache.put(req, response.clone());
-            }
-            return response;
-          }).catch(function () {
-            // Se gyorsítótár, se hálózat - az ikon/betűtípus egyszerűen nem jelenik
-            // meg, de ez nem töri el az oldal működését.
-            return new Response('', { status: 504, statusText: 'Offline és nincs gyorsítótárazva' });
-          });
-        });
-      })
-    );
+  // Külső ikon/betűtípus fájlok: cache-first
+  if (url.origin !== self.location.origin) {
+    if (OFFLINE_ASSET_HOSTS.indexOf(url.hostname) === -1) return;
+    event.respondWith(caches.open(ASSET_CACHE_NAME).then(function (cache) {
+      return cache.match(req).then(function (cached) {
+        if (cached) return cached;
+        return fetch(req, { mode: 'cors' }).then(function (r) {
+          if (r && (r.status === 200 || r.type === 'opaque')) cache.put(req, r.clone());
+          return r;
+        }).catch(function () { return new Response('', { status: 504, statusText: 'Offline és nincs gyorsítótárazva' }); });
+      });
+    }));
     return;
   }
 
-  // A hirdetések (hirdetesek/ mappa) mindig friss állapotban jelenjenek meg: előbb hálózat, csak offline esetén a gyorsítótár.
-  if (reqUrl.pathname.indexOf('/hirdetesek/') !== -1 || /\/(AD\d+\.(jpg|jpeg|png|webp)|linkek\.js)$/.test(reqUrl.pathname) || /\/content\/site\.js$/.test(reqUrl.pathname) || /\/qr\//.test(reqUrl.pathname) || /\/manifest\.json$/.test(reqUrl.pathname) || /\.js$/.test(reqUrl.pathname) || /\/ikon\//.test(reqUrl.pathname) || /\/kepek\//.test(reqUrl.pathname)) {
-    event.respondWith(
-      fetch(req).then(function (response) {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, clone); });
-        }
-        return response;
-      }).catch(function () {
-        return caches.match(req).then(function (cached) { return cached || new Response('', { status: 404 }); });
-      })
-    );
+  // version.json: mindig a hálózatról, gyorsítótár nélkül (ebből látszik, hogy van-e új kiadás).
+  if (url.pathname === '/version.json' || /\/version\.json$/.test(url.pathname)) {
+    event.respondWith(fetch(new Request(req, { cache: 'no-store' })));
     return;
   }
 
+  // HTML / navigáció: NETWORK-FIRST. A hálózat válasza (akár 404/500 is) változtatás nélkül megy tovább,
+  // a gyorsítótár csak akkor segít, ha nincs hálózat (hiba) vagy túl lassú (időtúllépés).
   if (isHTMLRequest(req)) {
-    event.respondWith(
-      fetch(req).then(function (response) {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, clone); });
-        }
-        return response;
-      }).catch(function () {
-        return caches.match(req).then(function (cached) {
-          if (cached) return cached;
-          // tiszta URL (pl. /receptek): a gyorsítótárban az oldal „.html” néven van elmentve
-          const f = reqUrl.pathname.replace(/^.*\//, '');
-          const alt = /^\/receptek\//.test(reqUrl.pathname) ? 'receptek.html' : (f === '' ? 'index.html' : (/\.[A-Za-z0-9]+$/.test(f) ? '' : f + '.html'));   // /receptek/<recept>: offline a receptek oldal
-          return (alt ? caches.match(alt) : Promise.resolve(null)).then(function (c2) { return c2 || caches.match('index.html'); });
-        });
-      })
-    );
+    event.respondWith((async function () {
+      const net = (async function () {
+        const pre = event.preloadResponse ? await event.preloadResponse : null;
+        const r = pre || await fetch(req);
+        putCopy(req, r);
+        return r;
+      })();
+      const timeout = new Promise(function (res) { setTimeout(function () { res(null); }, NAV_TIMEOUT_MS); });
+      try {
+        const first = await Promise.race([net.then(function (r) { return { r: r }; }), timeout.then(function () { return { r: null }; })]);
+        if (first.r) return first.r;
+        // lassú hálózat: ha van gyorsítótárazott oldal, azt adjuk, a hálózati válasz közben eltárolódik a következő alkalomra
+        const cached = await offlineFallback(url);
+        if (cached) { net.catch(function () {}); return cached; }
+        return await net;
+      } catch (e) {
+        const cached = await offlineFallback(url);
+        if (cached) return cached;
+        throw e;                                                  // se hálózat, se gyorsítótár: a böngésző saját hibaoldala jelenik meg
+      }
+    })());
     return;
   }
 
-  event.respondWith(
-    caches.match(req).then(function (cached) {
-      const network = fetch(req).then(function (response) {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, clone); });
-        }
-        return response;
-      }).catch(function () { return cached; });
-      return cached || network;
-    })
-  );
+  // Admin által közzétett tartalom: network-first
+  if (isLiveContent(url.pathname)) {
+    event.respondWith(fetch(req).then(function (r) { putCopy(req, r); return r; })
+      .catch(function () { return caches.match(req).then(function (c) { return c || new Response('', { status: 404 }); }); }));
+    return;
+  }
+
+  // Statikus fájlok (JS/CSS/képek…): STALE-WHILE-REVALIDATE a verziózott gyorsítótárból.
+  // Verzióváltáskor új gyorsítótár-név → a régi tartalom törlődik, az új verzió friss fájlokat tölt le.
+  event.respondWith(caches.match(req).then(function (cached) {
+    const network = fetch(req).then(function (r) { putCopy(req, r); return r; }).catch(function () { return cached; });
+    return cached || network;
+  }));
 });

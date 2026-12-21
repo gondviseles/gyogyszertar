@@ -1,0 +1,58 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Hűségpontok – Gondviselés Gyógyszertár</title><link rel="manifest" href="/manifest.json">
+<style>body{margin:0;font:16px system-ui,sans-serif;background:#f4f7f4;color:#1d2420;padding:calc(20px + env(safe-area-inset-top)) 16px 120px}main{max-width:420px;margin:auto}.c{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 6px 18px #0001;text-align:center}input:not([type=checkbox]),button{box-sizing:border-box;width:100%;padding:12px;margin:5px 0;font:inherit;border-radius:12px;border:1px solid #cdd8ce}button{background:#2E7D32;color:#fff;font-weight:700}#qr svg{width:200px;height:200px}details{text-align:left;border-top:1px solid #eee;padding:10px 0}[hidden]{display:none!important}</style></head>
+<body><main><h1>Hűségpontok</h1>
+<form id="f" class="c"><input name="v" placeholder="Vezetéknév" maxlength="60" autocomplete="family-name"><input name="k" placeholder="Keresztnév" maxlength="60" autocomplete="given-name"><input name="e" type="email" placeholder="E-mail-cím" required><input name="p" type="password" placeholder="Jelszó (min. 8 karakter)" minlength="8" required><label><input type="checkbox" name="ok"> Elfogadom az <a href="/adatkezeles">adatkezelési tájékoztatót</a> (regisztrációhoz)</label><button value="in">Belépés</button><button value="up">Regisztráció</button><a href="#" id="fp">Elfelejtett jelszó</a><p id="m" role="status"></p></form>
+<div id="soon" class="c" hidden><h2>Hamarosan elérhető</h2><p>Jelenleg nem gyűjthető pont.</p></div>
+<div id="me" hidden><div class="c"><input id="code" placeholder="Promóciós kód"><button id="use">Beváltás</button><p id="cm" role="status"></p></div><div id="wallet"></div><div class="c"><h3>Extra pontok</h3><div id="tasks"></div></div>
+<div class="c"><h3>TAJ-kártya</h3><div id="tajf"><input id="taj" inputmode="numeric" maxlength="11" placeholder="TAJ-szám" autocomplete="off"><label><input type="checkbox" id="tajok"> Kifejezetten hozzájárulok, hogy a TAJ-számomat ez a készülék titkosítás nélkül tárolja. Nem kerül szerverre.</label><button id="tajs">Mentés</button></div><div id="tajv" hidden><b id="tajn"></b><svg id="bc" preserveAspectRatio="none" style="width:100%;height:50px;background:#fff"></svg><button id="tajd">Törlés erről a készülékről</button></div></div><div class="c"><b id="n"></b><div id="qr"></div><small>Mutassa fel a kódot a gyógyszertárban.</small></div><div class="c"><h2 id="pt"></h2><div id="log"></div></div><button id="out">Kijelentkezés</button></div></main>
+<script src="/qr-gen.min.js"></script><script src="/pwa-shell.js" defer></script>
+<script src="/content/site.js"></script>
+<script type="module">
+import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword as reg,signInWithEmailAndPassword as login,signOut,sendPasswordResetEmail as reset} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,getDocs,collection,onSnapshot,query,orderBy,where,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const app=initializeApp({
+  apiKey: "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o",
+  authDomain: "gondviseles-web-admin.firebaseapp.com",
+  projectId: "gondviseles-web-admin",
+  appId: "1:617670756001:web:414dcd99e31d6e1b5052e0"
+}),au=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i),f=$('f');let pend=null,off=[];
+const hide=!!window.GY_CONTENT?.app?.husegRejtett,cm=t=>$('cm').textContent=t;
+async function claim(code){const u=au.currentUser;code=code.trim().toUpperCase();if(!u||!/^[A-Z0-9]{4,20}$/.test(code))return cm('Érvénytelen kód.');
+ try{await runTransaction(db,async t=>{const m=doc(db,'members',u.uid),cl=doc(m,'claims',code),c=(await t.get(doc(db,'coupons',code))).data();
+  if(!c)throw 'Ismeretlen kód.';if((await t.get(cl)).exists())throw 'Ezt a kódot már beváltotta.';
+  if(Date.now()<c.from.toMillis()||Date.now()>c.to.toMillis())throw 'A kód most nem érvényes.';
+  if(c.single){const x=doc(db,'used',code);if((await t.get(x)).exists())throw 'Ezt a kódot már felhasználták.';t.set(x,{uid:u.uid})}
+  const p=(await t.get(m)).data().points;t.set(cl,{title:c.title,type:c.type,redeemed:false,at:serverTimestamp()});
+  if(c.type==='points'){t.update(m,{points:p+c.value,lastClaim:code});t.set(doc(m,'log',code),{delta:c.value,note:c.title,at:serverTimestamp()})}});cm('Sikeres beváltás.')}
+ catch(x){cm(typeof x==='string'?x:'Nem sikerült, próbálja újra.')}}
+var C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function taj(){const u=au.currentUser,v=u&&localStorage.getItem('gy_taj_'+u.uid);$('tajf').hidden=!!v;$('tajv').hidden=!v;$('taj').value='';$('tajok').checked=false;$('tajn').textContent=v?v.replace(/(...)(?=.)/g,'$1 '):'';$('bc').innerHTML='';if(!v)return;
+ let sum=104,x=6,r='';const codes=[104];[...v].forEach((ch,i)=>{const n=ch.charCodeAt(0)-32;codes.push(n);sum+=n*(i+1)});codes.push(sum%103,106);
+ codes.forEach(n=>[...C128[n]].forEach((w,j)=>{if(j%2===0)r+=`<rect x="${x}" width="${w}" height="10"/>`;x+=+w}));$('bc').setAttribute('viewBox',`0 0 ${x+6} 10`);$('bc').innerHTML=r}
+$('tajs').onclick=()=>{const v=$('taj').value.replace(/\D/g,'');const ok=v.length===9&&[...v.slice(0,8)].reduce((a,n,i)=>a+n*(i%2?7:3),0)%10===+v[8];if(!ok||!$('tajok').checked)return alert('Adjon meg érvényes TAJ-számot, és jelölje be a hozzájárulást.');localStorage.setItem('gy_taj_'+au.currentUser.uid,v);taj()};
+$('tajd').onclick=()=>{localStorage.removeItem('gy_taj_'+au.currentUser.uid);taj()};
+async function tasks(u){const box=$('tasks');try{const[t,q]=await Promise.all([getDocs(collection(db,'tasks')),getDocs(query(collection(db,'requests'),where('uid','==',u.uid)))]);const st={};q.forEach(d=>st[d.data().task]=d.data().status);box.textContent=t.empty?'Jelenleg nincs feladat.':'';
+ t.docs.sort((a,b)=>a.data().order-b.data().order).forEach(d=>{const x=d.data(),c=document.createElement('details'),add=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt||'';c.append(e);return e};add('summary',x.title+' · +'+x.points+' pont');
+  if(/^https:\/\//.test(x.link)){const a=add('a',x.linkText||x.link);a.href=x.link;a.target='_blank';a.rel='noopener'}
+  if(st[d.id])add('p',st[d.id]==='done'?'Jóváírva':st[d.id]==='rejected'?'Elutasítva':'Jóváhagyásra vár');
+  else{const i=add('input');i.placeholder=x.ask||'Megjegyzés';i.maxLength=100;add('button','Elküldöm jóváhagyásra').onclick=async()=>{if(x.ask&&!i.value.trim())return alert('Töltse ki a mezőt.');try{await setDoc(doc(db,'requests',u.uid+'_'+d.id),{uid:u.uid,task:d.id,value:i.value.trim(),status:'pending',at:serverTimestamp()});tasks(u)}catch{alert('Nem sikerült.')}}}
+  box.append(c)})}catch{box.textContent='Most nem tölthető be.'}}
+$('use').onclick=()=>claim($('code').value);
+const say=t=>$('m').textContent=t;
+f.onsubmit=async ev=>{ev.preventDefault();const d=f.elements,up=ev.submitter?.value==='up';
+ if(up&&(!d.v.value.trim()||!d.k.value.trim()||!d.ok.checked))return say('Adja meg a nevét, és fogadja el a tájékoztatót.');
+ try{if(up){pend={last:d.v.value.trim(),first:d.k.value.trim()};await reg(au,d.e.value,d.p.value)}else await login(au,d.e.value,d.p.value);say('')}catch(x){say(x.code==='auth/email-already-in-use'?'Ez az e-mail-cím már regisztrált.':'Nem sikerült, ellenőrizze az adatokat.')}};
+$('fp').onclick=async e=>{e.preventDefault();try{await reset(au,f.elements.e.value);say('Ha van ilyen fiók, elküldtük a levelet.')}catch{say('Írja be az e-mail-címét.')}};
+$('out').onclick=()=>signOut(au);
+onAuthStateChanged(au,async u=>{off.forEach(x=>x());off=[];$('wallet').textContent='';cm('');if(hide){f.hidden=true;$('me').hidden=true;$('soon').hidden=false;return}f.hidden=!!u;$('me').hidden=!u;if(!u){$('log').textContent=$('n').textContent=$('pt').textContent=$('qr').innerHTML='';return}
+ const r=doc(db,'members',u.uid);
+ if(!(await getDoc(r)).exists())await setDoc(r,{last:pend?.last||'',first:pend?.first||'',email:u.email,points:0,created:serverTimestamp()});
+ const q=qrcode(0,'M');q.addData('GY:'+u.uid);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true});
+ taj();tasks(u);
+ const k=new URLSearchParams(location.search).get('k');if(k){history.replaceState(null,'',location.pathname);claim(k)}
+ off=[onSnapshot(collection(r,'claims'),s=>{$('wallet').textContent='';s.forEach(d=>{const x=d.data();if(x.type!=='discount')return;const c=document.createElement('div'),h=document.createElement('b');c.className='c';h.textContent=x.title+(x.redeemed?' – beváltva':'');c.append(h);if(!x.redeemed){const q=qrcode(0,'M');q.addData('KP:'+u.uid+':'+d.id);q.make();const i=document.createElement('img');i.src=q.createDataURL(5);i.alt='Kupon QR-kód';c.append(i)}$('wallet').append(c)})}),
+ onSnapshot(r,s=>{const x=s.data();$('n').textContent=x.last+' '+x.first;$('pt').textContent=x.points+' pont'}),
+ onSnapshot(query(collection(r,'log'),orderBy('at','desc')),s=>{$('log').textContent=s.empty?'Még nincs pontmozgás.':'';s.forEach(h=>{const x=h.data(),el=document.createElement('details'),a=document.createElement('summary'),b=document.createElement('p');a.textContent=(x.at?.toDate().toLocaleDateString('hu-HU')||'')+' · '+(x.delta>0?'+':'')+x.delta+' pont';b.textContent=x.note;el.append(a,b);$('log').append(el)})})]});
+</script></body></html>
