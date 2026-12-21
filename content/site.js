@@ -1733,7 +1733,7 @@ window.GY_CONTENT = {
     "szolgaltatasok": [],
     "szolg-bal": [
      {
-      "t": "h",
+      "t": "li",
       "x": "Lejárt gyógyszer átvétel"
      }
     ]
@@ -1844,5 +1844,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797811628748
+ "rev": 1797811724708
 };
