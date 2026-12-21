@@ -479,7 +479,16 @@
 
 /* lebegő nyitvatartás-gomb az app főoldalán */
 (function(){var D=document;
-var c=D.createElement('style');c.textContent='#gy-open{display:none;position:fixed;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:900;width:86px;height:128px;padding:14px 5px;border:4px solid #14211a;border-radius:22px;color:#fff;font:800 15px/1.2 system-ui;transform:rotate(-9deg);box-shadow:0 14px 28px #0006}#gy-open::before{content:"";position:absolute;top:4px;left:28px;width:22px;height:5px;border-radius:9px;background:#14211a}#gy-open small{display:block;margin-top:8px;font-size:11px}html.gy-home #gy-open[data-st]{display:block}#gy-open[data-st=open]{background:#2e7d32}#gy-open[data-st=soon]{background:#f9b800;color:#221a00}#gy-open[data-st=closed]{background:#c62828}';D.head.appendChild(c);
+var c=D.createElement('style');c.textContent='#gy-open{display:none;position:fixed;left:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:97000;width:86px;height:128px;padding:14px 5px;border:4px solid #14211a;border-radius:22px;color:#fff;font:800 15px/1.2 system-ui;transform:rotate(-9deg);box-shadow:0 14px 28px #0006}#gy-open::before{content:"";position:absolute;top:4px;left:28px;width:22px;height:5px;border-radius:9px;background:#14211a}#gy-open small{display:block;margin-top:8px;font-size:11px}html.gy-home #gy-open[data-st]{display:block}#gy-open[data-st=open]{background:#2e7d32}#gy-open[data-st=soon]{background:#f9b800;color:#221a00}#gy-open[data-st=closed]{background:#c62828}';D.head.appendChild(c);
 var b=D.createElement('button');b.id='gy-open';b.type='button';b.onclick=function(){location.hash='nyitvatartas'};D.body.appendChild(b);
-function up(){var d=D.getElementById('status-dot');if(!d||!d.dataset.st)return;var s=d.dataset.st;b.dataset.st=s;b.innerHTML={open:'Nyitva',soon:'Hamarosan zár',closed:'Zárva'}[s]+'<small></small>';b.lastChild.textContent=d.dataset.l2}
+function up(){var d=D.getElementById('status-dot');if(!d)return;
+var s=d.dataset.st||(/dot-open/.test(d.className)?'open':/dot-soon/.test(d.className)?'soon':/dot-(closed|exc)/.test(d.className)?'closed':'');if(!s)return;
+var n=D.getElementById('next-open-text');b.dataset.st=s;b.innerHTML={open:'Nyitva',soon:'Hamarosan zár',closed:'Zárva'}[s]+'<small></small>';b.lastChild.textContent=d.dataset.l2||(s==='open'||!n?'':n.textContent.split('·')[0])}
 up();setInterval(up,3000)})();
+
+/* teljes képernyő vagy felugró ablak alatt a lebegő elemek eltűnnek */
+(function(){var D=document,H=D.documentElement;
+var c=D.createElement('style');c.textContent='html.gy-hide-float :is(#gy-open,#gy-tabbar,.quick-phone,#gy-ai-root,#gyai){display:none!important}';D.head.appendChild(c);
+function seen(e){if(e.closest('#gy-ai-root,#gyai,#gy-tabbar,.quick-phone'))return false;var r=e.getBoundingClientRect(),k=getComputedStyle(e);return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&k.visibility!=='hidden'&&+k.opacity>0}
+function chk(){var on=!!(D.fullscreenElement||D.webkitFullscreenElement||H.classList.contains('pseudo-fs-lock'))||Array.prototype.some.call(D.querySelectorAll('.pseudo-fullscreen,.news-modal,#news-modal,.modal-box,.rules-box,dialog[open],[aria-modal="true"]'),seen);H.classList.toggle('gy-hide-float',on)}
+setInterval(chk,300);D.addEventListener('click',function(){setTimeout(chk,30)},true)})();
