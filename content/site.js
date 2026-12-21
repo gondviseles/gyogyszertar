@@ -1607,13 +1607,6 @@ window.GY_CONTENT = {
     "fixedCta": false
    },
    {
-    "id": "hirdetes-panel",
-    "ad": true,
-    "nodel": true,
-    "title": "Hirdetés – figyelmébe ajánljuk:",
-    "hidden": true
-   },
-   {
     "id": "blog-tortenelem",
     "title": "Gyógyszertári Blog & Történelmünk",
     "desc": "Ismerje meg a Gondviselés Gyógyszertár történetét alapításától napjainkig.",
@@ -1626,6 +1619,13 @@ window.GY_CONTENT = {
     "desc": "Receptgyűjtemény egészséges levesekkel, főételekkel, italokkal és desszertekkel!",
     "cta": "Megnyitás",
     "fixedCta": false
+   },
+   {
+    "id": "hirdetes-panel",
+    "ad": true,
+    "nodel": true,
+    "title": "Hirdetés – figyelmébe ajánljuk:",
+    "hidden": true
    },
    {
     "id": "tunetek-kereso",
@@ -1859,5 +1859,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797868173478
+ "rev": 1797869318685
 };
