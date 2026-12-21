@@ -1600,13 +1600,6 @@ window.GY_CONTENT = {
   ],
   "web": [
    {
-    "id": "tunetek-kereso",
-    "title": "Gyakori panaszok – tájékoztató",
-    "desc": "Panaszai alapján kereshet gyógyhatású készítmény-kategóriákra. Tájékoztató jellegű, nem helyettesíti az orvosi diagnózist.",
-    "cta": "Kereső megnyitása",
-    "fixedCta": false
-   },
-   {
     "id": "dokumentumtar",
     "title": "EESZT, Dokumentumtár és hasznos linkek",
     "desc": "Az EESZT online felülete, letölthető dokumentumok és hasznos tudnivalók a gyógyszertári ügyintézéshez.",
@@ -1632,6 +1625,13 @@ window.GY_CONTENT = {
     "title": "Diétás és egészséges RECEPTEK",
     "desc": "Receptgyűjtemény egészséges levesekkel, főételekkel, italokkal és desszertekkel!",
     "cta": "Megnyitás",
+    "fixedCta": false
+   },
+   {
+    "id": "tunetek-kereso",
+    "title": "Gyakori panaszok – tájékoztató",
+    "desc": "Panaszai alapján kereshet gyógyhatású készítmény-kategóriákra. Tájékoztató jellegű, nem helyettesíti az orvosi diagnózist.",
+    "cta": "Kereső megnyitása",
     "fixedCta": false
    },
    {
@@ -1859,5 +1859,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797854634026
+ "rev": 1797868173478
 };
