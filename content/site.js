@@ -1730,7 +1730,6 @@ window.GY_CONTENT = {
    ],
    "custom": [],
    "extra": {
-    "szolgaltatasok": [],
     "szolg-bal": [
      {
       "t": "li",
@@ -1834,9 +1833,20 @@ window.GY_CONTENT = {
    "alt": "Receptgyűjtemény-egészséges és diétás receptek",
    "from": "",
    "to": "",
-   "newTab": false
+   "newTab": false,
+   "where": ""
   }
  ],
+ "app": {
+  "husegRejtett": true,
+  "fiokok": [],
+  "uzenetek": [],
+  "hirdetes": {
+   "slot": "",
+   "width": 80,
+   "align": "kozep"
+  }
+ },
  "stats": {
   "mode": "firestore",
   "firebase": {
@@ -1844,5 +1854,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797811724708
+ "rev": 1797854179892
 };
