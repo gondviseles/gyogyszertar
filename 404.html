@@ -1,18 +1,126 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>Az oldal nem található - Gondviselés Gyógyszertár</title>
-<script>if (/^\/receptek\//i.test(location.pathname)) location.replace('/receptek');</script>
-<style>body{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#f4f6f8;color:#1f2d3a;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}main{max-width:460px}h1{font-size:1.5rem;color:#365a7d;margin:0 0 10px}p{line-height:1.5;margin:0 0 18px}a{display:inline-block;background:#365a7d;color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:30px}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Az oldal nem található | Gondviselés Gyógyszertár</title>
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="stylesheet" href="design.css">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f4f8f6;
+            color: #1e293b;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .error-card {
+            background: #ffffff;
+            max-width: 560px;
+            width: 100%;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            border-top: 6px solid #166534;
+        }
+        .error-code {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #166534;
+            line-height: 1;
+            margin: 0 0 10px 0;
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin: 0 0 15px 0;
+            color: #0f172a;
+        }
+        p {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: #166534;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s;
+            margin-bottom: 28px;
+        }
+        .btn-primary:hover {
+            background-color: #14532d;
+        }
+        .suggestions-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 0 0 14px 0;
+        }
+        .btn-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+        .contact-box {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .contact-box strong {
+            color: #1e293b;
+        }
+    </style>
 </head>
 <body>
-<main>
-<h1>Az oldal nem található</h1>
-<p>A keresett cím nem létezik vagy időközben megváltozott.</p>
-<a href="/">Vissza a főoldalra</a>
-</main>
+    <div class="error-card">
+        <div class="error-code">404</div>
+        <h1>A keresett oldal nem található</h1>
+        <p>Sajnáljuk, a megnyitott hivatkozás elavult, megváltozott vagy hibásan lett beírva.</p>
+        
+        <a href="index.html" class="btn-primary">Vissza a főoldalra</a>
+
+        <div class="suggestions-title">Esetleg ezt keresheti:</div>
+        <div class="btn-grid">
+            <a href="index.html#akciok" class="btn-secondary">Akciók</a>
+            <a href="gyogyszer-labirintus.html" class="btn-secondary">Játékok</a>
+            <a href="szinezok.html" class="btn-secondary">Színezők</a>
+            <a href="dokumentumtar.html" class="btn-secondary">Letölthető egészségügyi naplók</a>
+            <a href="receptek.html" class="btn-secondary">Receptek</a>
+            <a href="web-gyogyszeresz.html" class="btn-secondary">Web gyógyszerész</a>
+        </div>
+
+        <div class="contact-box">
+            <strong>Gondviselés Gyógyszertár – Orgovány</strong><br>
+            6077 Orgovány, Kossuth Lajos u. 65. • Tel: <a href="tel:+3676591020" style="color: #166534; text-decoration: none;">+36 76 591 020</a>
+        </div>
+    </div>
 </body>
 </html>
