@@ -1,7 +1,8 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Hűségpontok – Gondviselés Gyógyszertár</title><link rel="manifest" href="/manifest.json">
 <style>body{margin:0;font:16px system-ui,sans-serif;background:#f4f7f4;color:#1d2420;padding:calc(20px + env(safe-area-inset-top)) 16px 120px}main{max-width:420px;margin:auto}.c{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 6px 18px #0001;text-align:center}input:not([type=checkbox]),button{box-sizing:border-box;width:100%;padding:12px;margin:5px 0;font:inherit;border-radius:12px;border:1px solid #cdd8ce}button{background:#2E7D32;color:#fff;font-weight:700}#qr svg{width:200px;height:200px}details{text-align:left;border-top:1px solid #eee;padding:10px 0}[hidden]{display:none!important}</style></head>
 <body><main><h1>Hűségpontok</h1>
-<form id="f" class="c"><input name="v" placeholder="Vezetéknév" maxlength="60" autocomplete="family-name"><input name="k" placeholder="Keresztnév" maxlength="60" autocomplete="given-name"><input name="e" type="email" placeholder="E-mail-cím" required><input name="p" type="password" placeholder="Jelszó (min. 8 karakter)" minlength="8" required><label><input type="checkbox" name="ok"> Elfogadom az <a href="/adatkezeles">adatkezelési tájékoztatót</a> (regisztrációhoz)</label><button value="in">Belépés</button><button value="up">Regisztráció</button><a href="#" id="fp">Elfelejtett jelszó</a><p id="m" role="status"></p></form>
+<form id="f" class="c"><h2 id="ft">Belépés</h2><div class="reg" hidden><input name="v" placeholder="Vezetéknév" maxlength="60" autocomplete="family-name"><input name="k" placeholder="Keresztnév" maxlength="60" autocomplete="given-name"></div><input name="e" type="email" placeholder="E-mail-cím" autocomplete="email" required><input name="p" type="password" placeholder="Jelszó (min. 8 karakter)" minlength="8" required><label class="reg" hidden><input type="checkbox" name="ok"> Elfogadom az <a href="/adatkezeles">adatkezelési tájékoztatót</a></label><button id="go">Belépés</button><button type="button" id="gg">Folytatás Google-fiókkal</button><p><a href="#" id="sw">Nincs még fiókja? Regisztráció</a></p><a href="#" id="fp">Elfelejtett jelszó</a><p id="m" role="status"></p></form>
+<div id="comp" class="c" hidden><h2>Regisztráció befejezése</h2><p id="ce"></p><input id="cv" placeholder="Vezetéknév" maxlength="60"><input id="ck" placeholder="Keresztnév" maxlength="60"><label><input type="checkbox" id="cok"> Elfogadom az <a href="/adatkezeles">adatkezelési tájékoztatót</a></label><button id="cs">Befejezés</button><button type="button" id="cx">Mégse</button><p id="cmm" role="status"></p></div>
 <div id="soon" class="c" hidden><h2>Hamarosan elérhető</h2><p>Jelenleg nem gyűjthető pont.</p></div>
 <div id="me" hidden><div class="c"><input id="code" placeholder="Promóciós kód"><button id="use">Beváltás</button><p id="cm" role="status"></p></div><div id="wallet"></div><div class="c"><h3>Extra pontok</h3><div id="tasks"></div></div>
 <div class="c"><h3>TAJ-kártya</h3><div id="tajf"><input id="taj" inputmode="numeric" maxlength="11" placeholder="TAJ-szám" autocomplete="off"><label><input type="checkbox" id="tajok"> Kifejezetten hozzájárulok, hogy a TAJ-számomat ez a készülék titkosítás nélkül tárolja. Nem kerül szerverre.</label><button id="tajs">Mentés</button></div><div id="tajv" hidden><b id="tajn"></b><svg id="bc" preserveAspectRatio="none" style="width:100%;height:50px;background:#fff"></svg><button id="tajd">Törlés erről a készülékről</button></div></div><div class="c"><b id="n"></b><div id="qr"></div><small>Mutassa fel a kódot a gyógyszertárban.</small></div><div class="c"><h2 id="pt"></h2><div id="log"></div></div><button id="out">Kijelentkezés</button></div></main>
@@ -9,7 +10,7 @@
 <script src="/content/site.js"></script>
 <script type="module">
 import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword as reg,signInWithEmailAndPassword as login,signOut,sendPasswordResetEmail as reset} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword as reg,signInWithEmailAndPassword as login,signOut,sendPasswordResetEmail as reset,GoogleAuthProvider,signInWithPopup,getAdditionalUserInfo} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,getDocs,collection,onSnapshot,query,orderBy,where,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const app=initializeApp({
@@ -41,14 +42,26 @@ async function tasks(u){const box=$('tasks');try{const[t,q]=await Promise.all([g
   box.append(c)})}catch{box.textContent='Most nem tölthető be.'}}
 $('use').onclick=()=>claim($('code').value);
 const say=t=>$('m').textContent=t;
-f.onsubmit=async ev=>{ev.preventDefault();const d=f.elements,up=ev.submitter?.value==='up';
+let up=false,gName=null;
+$('sw').onclick=e=>{e.preventDefault();up=!up;document.querySelectorAll('.reg').forEach(x=>x.hidden=!up);$('ft').textContent=$('go').textContent=up?'Regisztráció':'Belépés';$('sw').textContent=up?'Már van fiókja? Belépés':'Nincs még fiókja? Regisztráció';$('fp').hidden=up;say('')};
+f.onsubmit=async ev=>{ev.preventDefault();const d=f.elements,em=d.e.value.trim(),pw=d.p.value;
  if(up&&(!d.v.value.trim()||!d.k.value.trim()||!d.ok.checked))return say('Adja meg a nevét, és fogadja el a tájékoztatót.');
- try{if(up){pend={last:d.v.value.trim(),first:d.k.value.trim()};await reg(au,d.e.value,d.p.value)}else await login(au,d.e.value,d.p.value);say('')}catch(x){say(x.code==='auth/email-already-in-use'?'Ez az e-mail-cím már regisztrált.':'Nem sikerült, ellenőrizze az adatokat.')}};
+ pend=up?{last:d.v.value.trim(),first:d.k.value.trim()}:null;
+ try{await(up?reg:login)(au,em,pw);say('')}catch(x){
+  if(x.code==='auth/email-already-in-use'){try{await login(au,em,pw);say('')}catch{say('Ehhez az e-mail-címhez már tartozik fiók. Lépjen be Google-fiókkal, vagy kérjen új jelszót az „Elfelejtett jelszó” linkkel a Belépés nézetben.')}}
+  else say(up?'A regisztráció nem sikerült ('+x.code+').':'Hibás e-mail-cím vagy jelszó.')}};
+$('gg').onclick=async()=>{pend=null;try{const r=await signInWithPopup(au,new GoogleAuthProvider());gName=getAdditionalUserInfo(r)?.profile}catch(x){say('A Google-belépés nem sikerült ('+x.code+').')}};
+$('cx').onclick=()=>signOut(au);
+$('cs').onclick=async()=>{const u=au.currentUser,last=$('cv').value.trim(),first=$('ck').value.trim();if(!last||!first||!$('cok').checked)return $('cmm').textContent='Adja meg a nevét, és fogadja el a tájékoztatót.';
+ try{await setDoc(doc(db,'members',u.uid),{last,first,email:u.email,points:0,created:serverTimestamp()});location.reload()}catch(x){$('cmm').textContent='Nem sikerült menteni ('+x.code+').'}};
 $('fp').onclick=async e=>{e.preventDefault();try{await reset(au,f.elements.e.value);say('Ha van ilyen fiók, elküldtük a levelet.')}catch{say('Írja be az e-mail-címét.')}};
 $('out').onclick=()=>signOut(au);
-onAuthStateChanged(au,async u=>{off.forEach(x=>x());off=[];$('wallet').textContent='';cm('');if(hide){f.hidden=true;$('me').hidden=true;$('soon').hidden=false;return}f.hidden=!!u;$('me').hidden=!u;if(!u){$('log').textContent=$('n').textContent=$('pt').textContent=$('qr').innerHTML='';return}
+onAuthStateChanged(au,async u=>{off.forEach(x=>x());off=[];$('comp').hidden=true;$('wallet').textContent='';cm('');if(hide){f.hidden=true;$('me').hidden=true;$('soon').hidden=false;return}f.hidden=!!u;$('me').hidden=!u;if(!u){$('log').textContent=$('n').textContent=$('pt').textContent=$('qr').innerHTML='';return}
  const r=doc(db,'members',u.uid);
- if(!(await getDoc(r)).exists())await setDoc(r,{last:pend?.last||'',first:pend?.first||'',email:u.email,points:0,created:serverTimestamp()});
+ try{if(!(await getDoc(r)).exists()){
+  if(!pend||!u.email){$('me').hidden=true;$('comp').hidden=false;$('ce').textContent=u.email;$('cv').value=gName?.family_name||'';$('ck').value=gName?.given_name||'';return}
+  await setDoc(r,{last:pend.last,first:pend.first,email:u.email,points:0,created:serverTimestamp()})}}
+ catch(x){signOut(au);return say('A fiók adatai nem érhetők el ('+x.code+').')}
  const q=qrcode(0,'M');q.addData('GY:'+u.uid);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true});
  taj();tasks(u);
  const k=new URLSearchParams(location.search).get('k');if(k){history.replaceState(null,'',location.pathname);claim(k)}
