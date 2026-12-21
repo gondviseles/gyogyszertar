@@ -1838,7 +1838,7 @@ window.GY_CONTENT = {
   }
  ],
  "app": {
-  "husegRejtett": false,
+  "husegRejtett": true,
   "fiokok": [],
   "uzenetek": [],
   "hirdetes": {
@@ -1854,5 +1854,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797873362746
+ "rev": 1797873627569
 };
