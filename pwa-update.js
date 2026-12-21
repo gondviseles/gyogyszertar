@@ -10,7 +10,8 @@
   'use strict';
   if (!('serviceWorker' in navigator) || window.__gyUpd) return;
   window.__gyUpd = 1;
-  var W = window, D = document, MIN_GAP = 5 * 60 * 1000, lastCheck = 0, userAsked = false, shown = false, reg = null, barEl = null;
+  var W = window, D = document, MIN_GAP = 5 * 60 * 1000, lastCheck = 0, userAsked = false, shown = false, reg = null, barEl = null, lastV = '';
+  function ack() { try { if (lastV) W.localStorage.setItem('gy_upd_ack', lastV); } catch (e) {} }
 
   /* ---------- értesítő sáv (minimális HTML + CSS, JS-ből) ---------- */
   var css = '#gy-upd{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:98700;display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:10px 10px 10px 16px;border-radius:999px;background:rgba(28,34,30,.94);color:#fff;font:600 14px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:gyUpdIn .3s cubic-bezier(.2,.9,.3,1.1)}' +
@@ -24,7 +25,7 @@
     barEl.innerHTML = '<span>Új verzió érhető el</span><button type="button" class="ok">Frissítés</button><button type="button" class="x" aria-label="Később">&times;</button>';
     D.body.appendChild(barEl);
     barEl.querySelector('.ok').addEventListener('click', apply);
-    barEl.querySelector('.x').addEventListener('click', function () { if (barEl && barEl.parentNode) barEl.parentNode.removeChild(barEl); barEl = null; shown = false; });
+    barEl.querySelector('.x').addEventListener('click', function () { if (barEl && barEl.parentNode) barEl.parentNode.removeChild(barEl); barEl = null; shown = false; ack(); });
   }
 
   /* ---------- frissítés alkalmazása ---------- */
@@ -33,7 +34,7 @@
     W.location.reload();
   }
   function apply() {
-    userAsked = true;
+    userAsked = true; ack();
     var btn = barEl && barEl.querySelector('.ok'); if (btn) { btn.disabled = true; btn.textContent = 'Frissítés…'; }
     try { W.sessionStorage.removeItem('gy_upd_reloaded'); } catch (e) {}
     if (reg && reg.waiting) { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); setTimeout(reloadOnce, 4000); }   // tartalék, ha a controllerchange elmarad
@@ -63,6 +64,8 @@
     if (reg) reg.update().catch(function () {});
     W.fetch('/version.json?t=' + now, { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
       if (!v || !v.version) return;
+      try { if (W.localStorage.getItem('gy_upd_ack') === v.version) return; } catch (e) {}
+      lastV = v.version;
       askSwVersion(function (cur) {
         if (cur && cur !== v.version) {
           if (reg) reg.update().catch(function () {});
