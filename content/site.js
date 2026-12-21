@@ -1839,7 +1839,12 @@ window.GY_CONTENT = {
  ],
  "app": {
   "husegRejtett": true,
-  "fiokok": [],
+  "fiokok": [
+   {
+    "label": "Nyitvatartás",
+    "href": "https://gyogyszertarorgovany.hu/#nyitvatartas"
+   }
+  ],
   "uzenetek": [],
   "hirdetes": {
    "slot": "",
@@ -1854,5 +1859,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797854179892
+ "rev": 1797854478989
 };
