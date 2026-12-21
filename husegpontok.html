@@ -71,7 +71,8 @@ $('cs').onclick=async()=>{const u=au.currentUser,last=$('cv').value.trim(),first
  try{await setDoc(doc(db,'members',u.uid),{last,first,email:u.email,points:0,created:serverTimestamp()});location.reload()}catch(x){$('cmm').textContent='Nem sikerült menteni ('+x.code+').'}};
 $('fp').onclick=async e=>{e.preventDefault();try{await reset(au,f.elements.e.value);say('Ha van ilyen fiók, elküldtük a levelet.')}catch{say('Írja be az e-mail-címét.')}};
 $('out').onclick=()=>signOut(au);
-onAuthStateChanged(au,async u=>{off.forEach(x=>x());off=[];$('comp').hidden=true;$('wallet').textContent='';cm('');if(hide){f.hidden=true;$('me').hidden=true;$('soon').hidden=false;return}f.hidden=!!u;$('me').hidden=!u;if(!u){$('log').textContent=$('n').textContent=$('pt').textContent=$('qr').innerHTML='';return}
+onAuthStateChanged(au,async u=>{try{u?(localStorage.setItem('gy_member','1'),import('/huseg-notif.js')):localStorage.removeItem('gy_member')}catch(e){}
+ off.forEach(x=>x());off=[];$('comp').hidden=true;$('wallet').textContent='';cm('');if(hide){f.hidden=true;$('me').hidden=true;$('soon').hidden=false;return}f.hidden=!!u;$('me').hidden=!u;if(!u){$('log').textContent=$('n').textContent=$('pt').textContent=$('qr').innerHTML='';return}
  const r=doc(db,'members',u.uid);
  try{if(!(await getDoc(r)).exists()){
   if(!pend||!u.email){$('me').hidden=true;$('comp').hidden=false;$('ce').textContent=u.email;$('cv').value=gName?.family_name||'';$('ck').value=gName?.given_name||'';return}

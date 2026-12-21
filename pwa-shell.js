@@ -500,3 +500,7 @@ var c=D.createElement('style');c.textContent='html.gy-hide-float :is(#gy-open,#g
 function seen(e){if(e.closest('#gy-ai-root,#gyai,#gy-tabbar,.quick-phone'))return false;var r=e.getBoundingClientRect(),k=getComputedStyle(e);return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&k.visibility!=='hidden'&&+k.opacity>0}
 function chk(){var on=!!(D.fullscreenElement||D.webkitFullscreenElement||H.classList.contains('pseudo-fs-lock'))||Array.prototype.some.call(D.querySelectorAll('.pseudo-fullscreen,.news-modal,#news-modal,.modal-box,.rules-box,dialog[open],[aria-modal="true"]'),seen);H.classList.toggle('gy-hide-float',on)}
 setInterval(chk,300);D.addEventListener('click',function(){setTimeout(chk,30)},true)})();
+
+/* PWA fejléc: nincs logó, balra a felirat; bejelentkezett tagnak értesítő harang */
+(function(){var D=document,c=D.createElement('style');c.textContent='html.gy-app nav .logo-badge{display:none!important}html.gy-app nav .logo{margin-right:auto!important;margin-left:0!important}';D.head.appendChild(c);
+try{if(localStorage.getItem('gy_member')==='1'&&D.documentElement.classList.contains('gy-app'))import('/huseg-notif.js').catch(function(){})}catch(e){}})();
