@@ -1,7 +1,6 @@
 import {getApps} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,collection,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import('/huseg-push.js').catch(()=>{});
 const app=getApps()[0],au=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
 const el=(t,p,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;p.append(e);return e};
 const svg=(d,c)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;

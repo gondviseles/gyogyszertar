@@ -2,34 +2,37 @@ import {getApps,initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,setDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import cfg from './push-config.js';
-const base=getApps()[0],au=getAuth(base),db=getFirestore(base);
-/* a meglévő konfigurációhoz hozzáadjuk a küldőazonosítót (az appId második tagja) */
+const base=getApps().find(a=>a.name==='[DEFAULT]')||initializeApp({apiKey:'AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o',authDomain:'gondviseles-web-admin.firebaseapp.com',projectId:'gondviseles-web-admin',appId:'1:617670756001:web:414dcd99e31d6e1b5052e0'});
+const au=getAuth(base),db=getFirestore(base);
 const app=initializeApp({...base.options,messagingSenderId:base.options.appId.split(':')[1]},'push');
 const M=import('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js');
-let ready=null;M.then(async m=>ready={m,ok:await m.isSupported()});
-const KEY='gy_push',me=document.getElementById('me');
-const el=(t,p,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p.append(e);return e};
-const card=el('div',me);card.className='c';el('h3',card,'Telefonos értesítések');const info=el('p',card),btn=el('button',card);btn.type='button';
-const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function draw(msg){const uid=au.currentUser?.uid,on=uid&&localStorage.getItem(KEY)===uid&&window.Notification?.permission==='granted';
- let t='Kérhet értesítést a híreinkről és a hűségpontjairól.',show=true;
- if(ios&&!installed){t='iPhone-on és iPaden előbb tegye ki az oldalt a Főképernyőre: Safari → Megosztás → „Főképernyőhöz adás”, majd onnan nyissa meg.';show=false}
- else if(!('serviceWorker' in navigator&&'PushManager' in window&&window.Notification)){t='Ez a böngésző nem támogatja az értesítéseket.';show=false}
- else if(!cfg.vapidKey||!cfg.url){t='Az értesítés még nincs beállítva.';show=false}
- else if(Notification.permission==='denied'){t='Az értesítéseket letiltotta. A telefon vagy a böngésző beállításaiban engedélyezheti újra.';show=false}
- else if(on)t='Az értesítések ezen az eszközön be vannak kapcsolva.';
- info.textContent=msg||t;btn.hidden=!show;btn.textContent=on?'Értesítések kikapcsolása':'Értesítések bekapcsolása';btn.dataset.on=on?'1':''}
+let ready=null;const R=M.then(async m=>ready={m,ok:await m.isSupported()}).catch(()=>{});
+const KEY='gy_push',WANT='gy_push_want',ASKED='gy_push_asked';
+const supported=()=>'serviceWorker' in navigator&&'PushManager' in window&&!!window.Notification;
+const isOn=()=>localStorage.getItem(WANT)==='1'&&window.Notification?.permission==='granted';
 const server=async(action,token)=>{const r=await fetch(cfg.url,{method:'POST',body:JSON.stringify({action,token,idToken:await au.currentUser.getIdToken()})});if(!(await r.json()).ok)throw new Error('server')};
 const tokenRef=async(uid,t)=>doc(db,'members',uid,'tokens',[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join(''));
 const getTok=async()=>ready.m.getToken(ready.m.getMessaging(app),{vapidKey:cfg.vapidKey,serviceWorkerRegistration:await navigator.serviceWorker.ready});
-export async function subscribe(){const uid=au.currentUser.uid,token=await getTok();await setDoc(await tokenRef(uid,token),{token,at:serverTimestamp()});await server('sub',token);localStorage.setItem(KEY,uid)}
-export async function unsubscribe(){const uid=au.currentUser.uid,token=await getTok();await server('unsub',token).catch(()=>{});await deleteDoc(await tokenRef(uid,token));await ready.m.deleteToken(ready.m.getMessaging(app));localStorage.removeItem(KEY)}
-btn.onclick=async()=>{const off=btn.dataset.on;
- /* az engedélykérés közvetlenül a koppintásból indul (iOS ezt megköveteli) */
- if(!off&&await Notification.requestPermission()!=='granted')return draw();
- if(!ready?.ok)return draw('Ezen az eszközön az értesítés nem érhető el.');
- btn.disabled=true;try{await(off?unsubscribe():subscribe());draw()}catch{draw('Nem sikerült, próbálja újra később.')}btn.disabled=false};
-onAuthStateChanged(au,async u=>{draw();await M;
- if(!u){if(localStorage.getItem(KEY)&&ready?.ok){localStorage.removeItem(KEY);ready.m.deleteToken(ready.m.getMessaging(app)).catch(()=>{})}return}
- if(localStorage.getItem(KEY)===u.uid&&Notification.permission==='granted'&&ready?.ok)subscribe().catch(()=>{})});
+async function subscribe(){await R;const uid=au.currentUser.uid,token=await getTok();await setDoc(await tokenRef(uid,token),{token,at:serverTimestamp()});await server('sub',token);localStorage.setItem(KEY,uid)}
+async function unsubscribe(){await R;localStorage.removeItem(WANT);if(au.currentUser){const uid=au.currentUser.uid,token=await getTok();await server('unsub',token).catch(()=>{});await deleteDoc(await tokenRef(uid,token))}await ready.m.deleteToken(ready.m.getMessaging(app));localStorage.removeItem(KEY)}
+const style=document.createElement('style');style.textContent='.gyq{border:0;border-radius:24px;padding:22px;width:min(90vw,380px);text-align:center;background:#fff;color:#1d2420;box-shadow:0 20px 60px #0006;font:16px system-ui}.gyq::backdrop{background:#000a}.gyq h3{margin:0 0 8px}.gyq button{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:99px;font:700 16px system-ui;background:#1b6b2a;color:#fff}.gyq button.g{background:#eef1ef;color:#1d2420}';document.head.appendChild(style);
+/* first=true: kötelező döntés (nem zárható be), különben a Beállításokból nyitott ablak */
+export async function openPush(first){if(document.querySelector('dialog.gyq'))return;
+ const d=document.createElement('dialog');d.className='gyq';const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;d.append(e);return e};
+ el('h3','Telefonos értesítések');const p=el('p','');d.addEventListener('cancel',e=>{if(first)e.preventDefault()});
+ const done=()=>{localStorage.setItem(ASKED,'1');d.close();d.remove()};
+ const can=supported()&&cfg.vapidKey&&cfg.url&&Notification.permission!=='denied',on=isOn();
+ p.textContent=!supported()?'Ez az eszköz nem támogatja az értesítéseket.':Notification.permission==='denied'?'Az értesítéseket letiltotta. A telefon beállításaiban engedélyezheti újra.':!can?'Az értesítés még nincs beállítva.':on?(au.currentUser?'Az értesítések be vannak kapcsolva.':'Engedélyezve. A Hűségpontoknál történő bejelentkezés után érkeznek az értesítések.'):'Kér értesítést a híreinkről és a hűségpontjairól? A Beállításokban bármikor módosíthatja.';
+ if(can){const b=el('button',on?'Kikapcsolás':'Bekapcsolom');b.onclick=async()=>{
+   /* az engedélykérés közvetlenül a koppintásból indul (iOS ezt megköveteli) */
+   const perm=on?'granted':await Notification.requestPermission();b.disabled=true;
+   try{if(on)await unsubscribe();else if(perm==='granted'){localStorage.setItem(WANT,'1');await au.authStateReady();if(au.currentUser)await subscribe()}done()}
+   catch{p.textContent='Nem sikerült, próbálja újra később.';b.disabled=false;if(first)b.onclick=done,b.textContent='Tovább'}}}
+ el('button',first&&can?'Nem kérem':'Bezárás','g').onclick=done;document.body.append(d);d.showModal()}
+export async function firstAsk(){if(localStorage.getItem(ASKED)==='1'||!supported()||!cfg.vapidKey||!cfg.url)return;
+ if(localStorage.getItem(KEY)&&Notification.permission==='granted'){localStorage.setItem(WANT,'1');localStorage.setItem(ASKED,'1');return}
+ openPush(true)}
+onAuthStateChanged(au,async u=>{await R;if(!ready?.ok)return;
+ if(!u){if(localStorage.getItem(KEY)){localStorage.removeItem(KEY);ready.m.deleteToken(ready.m.getMessaging(app)).catch(()=>{})}return}
+ if(localStorage.getItem(KEY)===u.uid)localStorage.setItem(WANT,'1');
+ if(isOn())subscribe().catch(()=>{})});

@@ -15,7 +15,9 @@ const mk=()=>{if(bell||!D.body)return;bell=D.getElementById('gy-bell')||(window.
 const cnt=()=>{const n=items.filter(x=>!x.read&&!rd.has(x.id)).length;try{localStorage.setItem('gy_ncnt',String(n))}catch(e){}window.gyBellCount&&window.gyBellCount(n)};
 const ago=t=>{if(!t)return'';const m=Math.max(0,Math.round((Date.now()-t.toMillis())/6e4));return m<1?'most':m<60?m+' perce':m<1440?Math.round(m/60)+' órája':Math.round(m/1440)+' napja'};
 const saveRd=()=>{try{localStorage.setItem('gy_nread',JSON.stringify([...rd].slice(-200)))}catch(e){}};
-const shut=()=>{if(panel){panel.remove();panel=null}};
+let hold=0,want=new URLSearchParams(location.search).has('ertesitesek');
+window.gyOpenNotifs=()=>{hold=Date.now()+1200;mk();if(bell&&!panel)toggle()};
+const shut=()=>{if(Date.now()<hold)return;if(panel){panel.remove();panel=null}};
 const away=e=>{const t=e.target;if(panel&&!(t instanceof Node&&(panel.contains(t)||bell?.contains(t))))shut()};
 ['pointerdown','touchmove','wheel','scroll'].forEach(n=>D.addEventListener(n,away,{capture:true,passive:true}));
 D.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});['blur','hashchange','pagehide','resize'].forEach(n=>addEventListener(n,shut));
@@ -32,6 +34,7 @@ function toggle(){if(panel){shut();return}
  D.body.append(panel);
  un.forEach(x=>rd.add(x.id));saveRd();cnt();
  if(un.length){const b=writeBatch(db);un.forEach(x=>b.update(doc(db,'members',uid,'notifs',x.id),{read:true}));b.commit().catch(()=>{})}}
+const auto=setInterval(()=>{if(!want)return clearInterval(auto);mk();if(bell&&uid&&items.length){want=false;clearInterval(auto);history.replaceState(null,'',location.pathname);setTimeout(window.gyOpenNotifs,900)}},300);setTimeout(()=>clearInterval(auto),15000);
 onAuthStateChanged(au,u=>{if(off){off();off=null}items=[];try{rd=new Set(JSON.parse(localStorage.getItem('gy_nread')||'[]'))}catch(e){}uid=u&&u.uid;
  if(!u){try{localStorage.removeItem('gy_member')}catch(e){}try{localStorage.removeItem('gy_ncnt')}catch(e){}if(bell){bell.remove();bell=null}window.gyBellClick=null;if(panel){panel.remove();panel=null}return}
  const go=()=>{mk();off=onSnapshot(query(collection(db,'members',u.uid,'notifs'),orderBy('at','desc'),limit(30)),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));cnt()},()=>{})};

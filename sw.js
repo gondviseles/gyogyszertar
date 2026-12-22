@@ -3,7 +3,7 @@
 // ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
 // Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
 // ---------------------------------------------------------------------------------------------
-const VERSION = '1.0.14';
+const VERSION = '1.0.15';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
 const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
@@ -161,10 +161,9 @@ self.addEventListener('push', event => {
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  let url = new URL((event.notification.data || {}).url || '/husegpontok', self.location.origin);
-  if (url.origin !== self.location.origin) url = new URL('/husegpontok', self.location.origin);
+  // mindig a főoldal lenyitott értesítési paneljéhez visz
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    const c = list.find(w => w.url === url.href);
-    return c ? c.focus() : self.clients.openWindow(url.href);
+    if (list.length) return list[0].focus().then(c => c.postMessage({ type: 'GY_OPEN_NOTIFS' }));
+    return self.clients.openWindow('/?ertesitesek=1');
   }));
 });

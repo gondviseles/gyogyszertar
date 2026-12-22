@@ -103,4 +103,4 @@ onAuthStateChanged(au,async u=>{try{u?(localStorage.setItem('gy_member','1'),imp
    $('wallet').append(c)})}),
  onSnapshot(r,s=>{const x=s.data();$('n').textContent=x.last+' '+x.first;$('pt').textContent=x.points+' pont'}),
  onSnapshot(query(collection(r,'log'),orderBy('at','desc')),s=>{$('log').textContent=s.empty?'Még nincs pontmozgás.':'';s.forEach(h=>{const x=h.data(),el=document.createElement('details'),a=document.createElement('summary'),b=document.createElement('p');a.textContent=(x.at?.toDate().toLocaleDateString('hu-HU')||'')+' · '+(x.delta>0?'+':'')+x.delta+' pont';b.textContent=x.note;el.append(a,b);$('log').append(el)})})]});
-</script></body></html>
+</script><script src="pwa-extras.js?v=20261222" defer></script></body></html>

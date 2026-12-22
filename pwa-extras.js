@@ -101,6 +101,8 @@ function build(){
   '<p style="margin-top:14px;font-size:.88rem;color:#556">Első megnyitás: <b>'+fmt(LS('gyFirstRun'))+'</b><br>Mai dátum: <b>'+fmt(new Date())+'</b></p>'+
  '</div></div></div>';
  D.body.appendChild(wrap);
+ var pr=wrap.querySelector('[data-id="root"]');pr.insertAdjacentHTML('afterbegin',row(I.info,'Telefonos értesítések','Be- és kikapcsolás',{'data-act':'push'}));
+ pr.querySelector('[data-act="push"]').addEventListener('click',function(){import('/huseg-push.js').then(function(m){m.openPush()})});
  /* egy közös felület: a Súgó és a jogi pontok is a Beállítások főlapján */
  var r=wrap.querySelector('[data-id="root"]');
  ['help','legal'].forEach(function(id){var go=r.querySelector('[data-go="'+id+'"]'),p=wrap.querySelector('[data-id="'+id+'"]'),h=D.createElement('div');h.className='pw-sub';h.style.marginTop='14px';h.textContent=p.getAttribute('data-t');go.before(h);while(p.firstChild)go.before(p.firstChild);go.remove()});
@@ -136,6 +138,11 @@ function addMenuItem(){
  li.firstChild.addEventListener('click',function(e){e.preventDefault();openSettings()});
 }
 addMenuItem();
+/* Hűségpontok: nincs felső menü, ezért a cím mellé kerül a fogaskerék */
+var h1=D.querySelector('h1');
+if(h1&&/husegpontok/.test(location.pathname)){var gb=D.createElement('button');gb.type='button';gb.setAttribute('aria-label','Beállítások');gb.innerHTML=GEAR;gb.style.cssText='all:unset;display:inline-flex;vertical-align:middle;margin-left:10px;padding:8px;border-radius:50%;background:#2e7d3224;cursor:pointer';var sv=gb.querySelector('svg');if(sv){sv.style.width='22px';sv.style.height='22px'}gb.onclick=openSettings;h1.appendChild(gb)}
+import('/huseg-push.js').then(function(m){m.firstAsk()}).catch(function(){});
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||e.data.type!=='GY_OPEN_NOTIFS')return;if(isIndex&&window.gyOpenNotifs)window.gyOpenNotifs();else location.href='/?ertesitesek=1'});
 // a főmenü bármely másik elemére koppintva a beállítások lap bezárul
 D.querySelectorAll('.nav-links a').forEach(function(a){if(a.id!=='pwa-settings-btn')a.addEventListener('click',closeSettings)});
 D.querySelectorAll('.pwa-pill-item').forEach(function(a){a.addEventListener('click',closeSettings)});
