@@ -496,9 +496,9 @@ up();setInterval(up,3000)})();
 
 /* teljes képernyő vagy felugró ablak alatt a lebegő elemek eltűnnek */
 (function(){var D=document,H=D.documentElement;
-var c=D.createElement('style');c.textContent='html.gy-hide-float #gy-open{z-index:0!important}html.gy-hide-float :is(#gy-tabbar,.quick-phone,#gy-ai-root,#gyai){display:none!important}';D.head.appendChild(c);
+var c=D.createElement('style');c.textContent='html.gy-hide-float:not(.gy-sheet-only) #gy-open{z-index:0!important}html.gy-hide-float :is(#gy-tabbar,#gy-ai-root,#gyai){display:none!important}html.gy-hide-float:not(.gy-sheet-only) :is(.quick-phone,#gy-x){display:none!important}';D.head.appendChild(c);
 function seen(e){if(e.closest('#gy-ai-root,#gyai,#gy-tabbar,.quick-phone'))return false;var r=e.getBoundingClientRect(),k=getComputedStyle(e);return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&k.visibility!=='hidden'&&+k.opacity>0}
-function chk(){var on=!!(D.fullscreenElement||D.webkitFullscreenElement||H.classList.contains('pseudo-fs-lock'))||Array.prototype.some.call(D.querySelectorAll('.pseudo-fullscreen,.news-modal,#news-modal,.modal-box,.rules-box,dialog[open],[aria-modal="true"]'),seen);H.classList.toggle('gy-hide-float',on)}
+function chk(){var sh=D.getElementById('gy-sheet'),only=H.classList.contains('gy-hd')&&!!sh&&!(D.fullscreenElement||D.webkitFullscreenElement||H.classList.contains('pseudo-fs-lock'))&&!Array.prototype.some.call(D.querySelectorAll('.pseudo-fullscreen,.news-modal,#news-modal,.modal-box,.rules-box,dialog[open],[aria-modal="true"]:not(#gy-sheet)'),seen);H.classList.toggle('gy-sheet-only',only);var on=!!(D.fullscreenElement||D.webkitFullscreenElement||H.classList.contains('pseudo-fs-lock'))||Array.prototype.some.call(D.querySelectorAll('.pseudo-fullscreen,.news-modal,#news-modal,.modal-box,.rules-box,dialog[open],[aria-modal="true"]'),seen);H.classList.toggle('gy-hide-float',on)}
 setInterval(chk,300);D.addEventListener('click',function(){setTimeout(chk,30)},true)})();
 
 /* PWA fejléc: nincs logó, balra a felirat; bejelentkezett tagnak értesítő harang */
@@ -519,11 +519,26 @@ N+' .logo{font-size:1.08rem!important;font-weight:800!important;white-space:nowr
 '@media(max-width:768px){html.gy-hd .nav-links{top:calc(108px + '+T+')!important;height:calc(100dvh - 108px - '+T+')!important}}'+
 'html.gy-hd #gy-open[data-st]{display:flex!important;align-items:center;gap:6px;position:fixed;top:calc(62px + '+T+');bottom:auto;left:16px;height:32px;padding:0 14px;border:0;font-size:13px;box-shadow:none;background:#ffffff26!important;z-index:16001!important;-webkit-backdrop-filter:none;backdrop-filter:none}'+
 'html.gy-hd #gy-open::before{content:"";width:8px;height:8px;border-radius:50%;background:#6ee7a0}html.gy-hd #gy-open[data-st=soon]::before{background:#ffc857}html.gy-hd #gy-open[data-st=closed]::before{background:#ff8a80}'+
-'html.gy-hd #gy-open small{display:inline;margin:0;font-size:13px}html.gy-hd #gy-open small::before{content:"· "}html.gy-hd #gy-open::after{display:none}'+
+'html.gy-hd #gy-open small{display:inline;margin:0;font-size:13px}html.gy-hd #gy-open small::before{content:"· "}html.gy-hd #gy-open::after{all:initial;content:"";width:6px;height:6px;margin:-3px 2px 0 4px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}'+
 'html.gy-hd.gy-app body .quick-phone.quick-phone.quick-phone{margin:0!important;position:fixed!important;top:calc(60px + '+T+')!important;right:16px!important;bottom:auto!important;left:auto!important;width:36px!important;height:36px!important;min-width:0!important;padding:0!important;background:none!important;box-shadow:none!important;animation:none!important;transform:none!important;z-index:16001!important}html.gy-hd .quick-phone::before,html.gy-hd .quick-phone::after{display:none!important}html.gy-hd body .quick-phone .quick-phone__button{width:36px!important;height:36px!important;min-width:0!important;padding:0!important;margin:0!important;background:#ffffff26!important;box-shadow:none!important;animation:none!important}html.gy-hd body .quick-phone .quick-phone__button::before,html.gy-hd body .quick-phone .quick-phone__button::after{display:none!important}html.gy-hd body .quick-phone .quick-phone__panel{top:46px!important;bottom:auto!important}html.gy-hd body .quick-phone__button svg{width:17px!important;height:17px!important;margin:-8px 0 0 -8px!important}html.gy-hd:has(nav input[type=checkbox]:checked) .quick-phone{display:none!important}'+
-'html.gy-hd.gy-hide-float #gy-open{z-index:0!important}html.gy-hd:has(nav input[type=checkbox]:checked) #gy-open{display:none!important}'+
+'html.gy-hd.gy-hide-float:not(.gy-sheet-only) #gy-open{z-index:0!important}html.gy-hd:has(nav input[type=checkbox]:checked) #gy-open{display:none!important}'+
 'html.gy-home #akciok-szekcio>h2.section-title{display:block!important;margin:4px 6px 8px!important;padding:0!important;text-align:left!important;font-size:1.15rem!important;font-weight:800;color:#17211c}html.gy-home #akciok-szekcio>h2.section-title::after{display:none!important}'+
 'html.gy-home #view-index>.gy-ad-panel{border-radius:18px!important;overflow:hidden}';
 D.head.appendChild(c);
 var m=D.querySelector('meta[name="theme-color"]');if(m)m.content='#17523d';
 setTimeout(function(){dispatchEvent(new Event('resize'))},400)})();
+
+/* fejléc-finomítások: alsó sáv lejjebb, menü, beállítások, egybeolvadó nyitókép */
+(function(){var D=document,H=D.documentElement;
+if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded'))return;
+var T='env(safe-area-inset-top,0px)',B='env(safe-area-inset-bottom,0px)',c=D.createElement('style');
+c.textContent='html.gy-app #gy-tabbar{bottom:max(10px,calc('+B+' - 12px))}'+
+'@media(max-width:768px){html.gy-hd nav .nav-links{justify-content:flex-start!important;overflow-y:auto!important;box-sizing:border-box!important;padding:10px 0 calc(100px + '+B+')!important}'+
+'html.gy-hd nav .nav-links li{margin:2px 0!important;flex:none}html.gy-hd nav .nav-links li:not(.pwa-menu-li) a{padding:8px 0!important;font-size:1.05rem!important;line-height:1.3!important}'+
+'html.gy-hd nav .nav-links li.pwa-settings-li{margin:0 0 8px!important}html.gy-hd nav .nav-links li.pwa-settings-li a{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;padding:8px 20px!important;border-radius:999px;background:#ffffff1f}}'+
+'html.gy-hd .pw-wrap{top:calc(108px + '+T+')}html.gy-hd .pw-head{background:#f4f7f4;color:#17211c;border:0;padding:10px 16px}html.gy-hd .pw-back{background:#e3ece5;color:#17523d}html.gy-hd .pw-body{padding-bottom:calc(100px + '+B+')!important}'+
+'html.gy-merge nav:not(.recipe-filters):not(.pwa-pill-nav){border-radius:0!important;box-shadow:none!important}'+
+'html.gy-merge .gy-hero{background:linear-gradient(180deg,#17523d 0,#1f4d55 45%,#355a80 100%)!important;border-radius:0 0 28px 28px!important}';
+D.head.appendChild(c);
+function mark(){if(!H.classList.contains('gy-hd')||D.getElementById('view-index'))return;var h=D.querySelector('header.hero,body>header');if(h&&h.offsetHeight){h.classList.add('gy-hero');H.classList.add('gy-merge')}dispatchEvent(new Event('resize'))}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mark);else mark()})();

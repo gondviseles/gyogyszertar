@@ -134,7 +134,7 @@ function addMenuItem(){
  var ul=D.querySelector('.nav-links');if(!ul||D.getElementById('pwa-settings-btn'))return;
  var li=D.createElement('li');li.className='pwa-settings-li';
  li.innerHTML='<a href="javascript:void(0)" id="pwa-settings-btn">'+GEAR+'<span>Beállítások</span></a>';
- ul.appendChild(li);
+ ul.insertBefore(li,ul.firstChild);
  li.firstChild.addEventListener('click',function(e){e.preventDefault();openSettings()});
 }
 addMenuItem();
@@ -160,21 +160,23 @@ var tour=null;
 function steps(){
  var S=[{t:'Rövid útmutató',d:'Végig vezetjük, hogy mit hol talál az alkalmazásban. Koppintson a képernyőre vagy a "Tovább" gombra, és lépésről lépésre bemutatjuk.',menu:0},
  {sel:'.menu-toggle',t:'Főmenü',d:'Itt nyílik a menü – nézzük meg, mi található benne.',menu:0}];
- [['a[href="#akciok-szekcio"]','Akcióink','Az aktuális akciós termékek.'],
+ [['#pwa-settings-btn','Beállítások','Telefonos értesítések, jogi tudnivalók, süti-beállítások – és ez az útmutató újra.'],
+  ['a[href="#akciok-szekcio"]','Akcióink','Az aktuális akciós termékek.'],
   ['a[href="#szolgaltatasok"]','Szolgáltatások','Mit nyújt gyógyszertárunk, fizetési lehetőségek.'],
   ['#news-menu-btn','Híreink','Fontos hírek és közlemények.'],
   ['a[href="/jatekok"]','Ismeretterjesztő játékok','Egészségügyi kvíz, videójátékok, napi kihívás és színezők.'],
   ['.nav-links a[href*="web-gyogyszeresz"]','Web gyógyszerész','Panaszkereső, diétás és egészséges receptek, egészségügyi tudnivalók.'],
   ['.nav-links a[href="#nyitvatartas"]','Nyitvatartás','Mikor várjuk Önt.'],
   ['.nav-links a[href="#terkep-szekcio"]','Térkép','Hol talál meg minket.'],
-  ['.nav-links a[href="#kapcsolat"]','Kapcsolat','Telefon, e-mail és elérhetőségek.'],
-  ['#pwa-settings-btn','Beállítások','Jogi tudnivalók, süti-beállítások, az alkalmazásról – és ez az útmutató újra.']
+  ['.nav-links a[href="#kapcsolat"]','Kapcsolat','Telefon, e-mail és elérhetőségek.']
  ].forEach(function(a){S.push({sel:a[0].indexOf('.nav-links')===0?a[0]:'.nav-links '+a[0],range:1,t:a[1],d:a[2],menu:1})});
- S.push({sel:'#pwa-pill-nav',t:'Gyorsnavigáció',d:'Az alsó sávval egy koppintással a fő részekre ugorhat.',menu:0});
+ S.push({sel:'#gy-open',opt:1,t:'Nyitvatartás gyorsgomb',d:'Itt látja, hogy nyitva vagyunk-e. Koppintson rá a teljes nyitvatartásért.',menu:0});
+ S.push({sel:'#gy-bell',t:'Értesítések',d:D.getElementById('gy-bell')?'A harangra koppintva olvashatja az értesítéseit.':'Hűségprogram-tagként a fejlécben egy harang jelzi az új értesítéseket. A telefonos értesítés a Beállításokban kapcsolható.',menu:0});
+ [['home','Főoldal','Vissza a kezdőképernyőre, az akciókhoz.'],['web','Web gyógyszerész','Panaszkereső, receptek, dokumentumtár.'],['games','Játékok','Kvízek, videójátékok és gyerekjátékok.'],['loyal','Hűségpontok','Itt találja a hűségprogramot: pontjait és a szabályzatot.']].forEach(function(x){S.push({sel:'#gy-tabbar a[data-k="'+x[0]+'"]',opt:1,t:x[1],d:x[2],menu:0})});
  S.push({sel:'.quick-phone',t:'Hívás',d:'Ezzel a gombbal azonnal felhívhatja gyógyszertárunkat.',menu:0});
  S.push({sel:'.nav-refresh-btn',t:'Frissítés',d:'Ha valami nem tölt be, itt újratöltheti az oldalt.',menu:0});
  S.push({t:'Készen is vagyunk!',d:'Az útmutatót a Beállítások menüben bármikor újra megnézheti.',menu:0,last:1});
- return S;
+ return S.filter(function(s){return !s.opt||D.querySelector(s.sel)});
 }
 function endTour(done){
  if(!tour)return;
