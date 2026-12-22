@@ -1843,9 +1843,10 @@ window.GY_CONTENT = {
   "uzenetek": [],
   "hirdetes": {
    "slot": "",
-   "width": 80,
+   "width": 70,
    "align": "kozep"
-  }
+  },
+  "notifyUrl": ""
  },
  "stats": {
   "mode": "firestore",
@@ -1854,5 +1855,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1797900843279
+ "rev": 1797938528983
 };
