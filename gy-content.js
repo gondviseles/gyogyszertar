@@ -952,6 +952,7 @@
     var wait = Math.max(0, due - Date.now());
     setTimeout(tryShow, wait);
   }
+  W.gyNewsletter = function () { if (!nlOn()) return false; nlpShown = false; showNlPopup(nlpCfg() || {}); return true; };
   function showNlPopup(P) {
     if (nlpShown || D.getElementById('gy-nlp')) return; nlpShown = true;
     var H = C.hirlevel, stl = D.createElement('style'); stl.textContent = NLCSS + NLPCSS; D.head.appendChild(stl);
@@ -1218,3 +1219,31 @@ a+'.gy-dr,'+a+'#gy-cabinet{animation:gyIn .3s ease-out backwards}'+
 '@keyframes gyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1}}'+
 '@media (prefers-reduced-motion:reduce){'+a+'*{animation:none!important;transition:none!important}}';
 D.head.appendChild(s)})();
+
+/* ---------- 2026-12-22: az appban a saját oldalak ablakban nyílnak; a hírlevél-hivatkozás a felugrót nyitja ---------- */
+(function(){var W=window,D=document,TITLES={szolgaltatasok:'Szolgáltatások',nyitvatartas:'Nyitvatartás','terkep-szekcio':'Térkép',kapcsolat:'Kapcsolat'};
+if(W.top!==W)return;
+function isNl(u){return u.hash==='#hirlevel'||/\/hirlevel\/?$/.test(u.pathname)||u.searchParams.has('hirlevel')}
+function host(h){return h.replace(/^www\./,'')}
+function openWin(u,title){var d=D.createElement('dialog'),head=D.createElement('div'),b=D.createElement('b'),x=D.createElement('button'),f=D.createElement('iframe'),id=u.hash.slice(1);
+ d.style.cssText='width:100%;max-width:560px;height:88dvh;max-height:88dvh;margin:auto auto 0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:#fff;color:#1d2420';
+ head.style.cssText='display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 8px 0 18px;background:#1b6b2a;color:#fff';
+ x.type='button';x.textContent='×';x.setAttribute('aria-label','Bezárás');x.style.cssText='width:40px;height:40px;border:0;border-radius:50%;background:#fff3;color:#fff;font-size:24px';
+ b.textContent=title;f.title=title;f.style.cssText='display:block;width:100%;height:calc(100% - 52px);border:0';
+ f.onload=function(){try{var doc=f.contentDocument;if(doc.title&&!TITLES[id])b.textContent=doc.title.split(/ [|–-] /)[0];
+  if(TITLES[id])setTimeout(function(){var s=doc.getElementById(id);if(!s)return;s.style.setProperty('display','block','important');s.querySelectorAll('.rv').forEach(function(n){n.classList.remove('rv')});doc.body.replaceChildren(s);doc.body.style.padding='0'},700)}catch(e){}};
+ x.onclick=function(){d.close()};d.onclose=function(){d.remove()};
+ head.append(b,x);d.append(head,f);D.body.appendChild(d);f.src=u.href;d.showModal()}
+W.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||a.hasAttribute('download')||a.closest('.back-btn,.pwa-pill-nav'))return;
+ var raw=a.getAttribute('href'),u;try{u=new URL(raw,W.location.href)}catch(x){return}
+ if(!/^https?:$/.test(u.protocol))return;
+ var same=host(u.host)===host(W.location.host);
+ if(same&&isNl(u)&&W.gyNewsletter&&W.gyNewsletter()){e.preventDefault();var open=a.closest('dialog');if(open)open.close();return}
+ if(!D.documentElement.classList.contains('gy-app')||raw.charAt(0)==='#')return;
+ if(!same||/\.pdf$/i.test(u.pathname)){a.target='_blank';a.rel='noopener';return}
+ var tab=/^\/(index(\.html)?|web-gyogyszeresz(\.html)?|jatekok(\.html)?|husegpontok(\.html)?)?$/.test(u.pathname);
+ if(tab&&!u.hash&&!u.search)return;
+ e.preventDefault();openWin(u,TITLES[u.hash.slice(1)]||a.textContent.trim().slice(0,40)||'Gondviselés')});
+W.addEventListener('load',function(){if(W.location.hash==='#hirlevel')setTimeout(function(){W.gyNewsletter&&W.gyNewsletter()},1200)});
+})();
