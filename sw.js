@@ -3,7 +3,7 @@
 // ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
 // Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
 // ---------------------------------------------------------------------------------------------
-const VERSION = '1.0.12';
+const VERSION = '1.0.14';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
 const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
@@ -146,5 +146,25 @@ self.addEventListener('fetch', function (event) {
   event.respondWith(caches.match(req).then(function (cached) {
     const network = fetch(req).then(function (r) { putCopy(req, r); return r; }).catch(function () { return cached; });
     return cached || network;
+  }));
+});
+
+/* ---------- Web Push (FCM) ---------- */
+self.addEventListener('push', event => {
+  let p = {};
+  try { p = event.data.json(); } catch (e) {}
+  const d = p.data || p.notification || {};
+  event.waitUntil(self.registration.showNotification(d.title || 'Gondviselés Gyógyszertár', {
+    body: d.body || 'Új értesítése érkezett.', icon: '/icon-192.png', badge: '/icon-192.png',
+    data: { url: d.url || '/husegpontok' }
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  let url = new URL((event.notification.data || {}).url || '/husegpontok', self.location.origin);
+  if (url.origin !== self.location.origin) url = new URL('/husegpontok', self.location.origin);
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const c = list.find(w => w.url === url.href);
+    return c ? c.focus() : self.clients.openWindow(url.href);
   }));
 });

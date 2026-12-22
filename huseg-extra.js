@@ -1,6 +1,7 @@
 import {getApps} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,collection,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import('/huseg-push.js').catch(()=>{});
 const app=getApps()[0],au=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
 const el=(t,p,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;p.append(e);return e};
 const svg=(d,c)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -19,6 +20,7 @@ const gt=el('p',gate);gt.style.cssText='white-space:pre-wrap;text-align:left;max
 const yes=el('button',gate,'Elolvastam és elfogadom'),msg=el('p',gate);
 el('button',gate,'Kilépés').onclick=()=>$('out').click();
 const set=el('div',main,'','c gy-set');el('h3',set,'Beállítások');const rb=el('button',set,'Szabályzat elolvasása');rb.type='button';rb.dataset.aff='';
+let susp=false;const sus=el('div',main,'','c');sus.hidden=true;el('h2',sus,'A fiókja fel van függesztve');el('p',sus,'A hűségpontok felülete most nem érhető el. Kérjük, érdeklődjön a gyógyszertárban.');el('button',sus,'Kilépés').onclick=()=>$('out').click();
 const box=document.createElement('div');box.className='c';el('h3',box,'Hűségajánlatok');const grid=el('div',box,'','hg');
 $('me').firstElementChild.after(box);
 const draw=()=>{grid.textContent='';if(!offers.length){const e=el('div',grid,'','he');e.innerHTML=svg(GIFT,'');el('div',e,'Jelenleg nincsenek beváltható hűségajánlatok');return}
@@ -29,7 +31,7 @@ const draw=()=>{grid.textContent='';if(!offers.length){const e=el('div',grid,'',
 const lock=()=>{ok=false;document.body.classList.remove('okc');gate.hidden=true};
 const accept=()=>setDoc(doc(db,'members',uid,'consent',String(terms.version)),{v:String(terms.version),at:serverTimestamp()});
 const unlock=()=>{ok=true;gate.hidden=true;document.body.classList.add('okc');done()};
-async function check(){if(!uid||$('soon').hidden===false)return;const my=++n;lock();gt.textContent=terms.text;msg.textContent='';
+async function check(){if(!uid||susp||$('soon').hidden===false)return;const my=++n;lock();gt.textContent=terms.text;msg.textContent='';
  try{const c=await getDoc(doc(db,'members',uid,'consent',String(terms.version)));if(my!==n)return;
   if(c.exists())return unlock();
   if(sessionStorage.getItem('gy_aff')===String(terms.version)){await accept();sessionStorage.removeItem('gy_aff');return unlock()}}catch(e){}
@@ -39,6 +41,6 @@ window.husegMark=()=>sessionStorage.setItem('gy_aff',String(terms.version));
 const fallback=async()=>{try{base=base||await(await fetch('/huseg-alap.txt')).text()}catch{}return base};
 let ask=new URLSearchParams(location.search).has('aff');
 onSnapshot(doc(db,'legal','szabalyzat'),async s=>{terms=s.exists()?s.data():{version:1,text:await fallback()};check();if(ask){ask=false;read()}},async()=>{terms={version:1,text:await fallback()};check()});
-onAuthStateChanged(au,u=>{off.forEach(f=>f());off=[];uid=null;lock();if(!u)return;
- off=[onSnapshot(doc(db,'members',u.uid),s=>{if(!s.exists())return;points=s.data().points;draw();if(!uid){uid=u.uid;check()}}),
+onAuthStateChanged(au,u=>{off.forEach(f=>f());off=[];uid=null;lock();susp=false;sus.hidden=true;if(!u)return;
+ off=[onSnapshot(doc(db,'members',u.uid),s=>{if(!s.exists())return;points=s.data().points;draw();const was=susp;susp=!!s.data().suspended;sus.hidden=!susp;if(susp){uid=u.uid;n++;lock()}else if(!uid||was){uid=u.uid;check()}}),
   onSnapshot(collection(db,'rewards'),s=>{offers=s.docs.map(d=>d.data()).sort((a,b)=>a.points-b.points);draw()},()=>draw())]});
