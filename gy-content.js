@@ -1239,11 +1239,24 @@ W.addEventListener('click',function(e){
  var raw=a.getAttribute('href'),u;try{u=new URL(raw,W.location.href)}catch(x){return}
  if(!/^https?:$/.test(u.protocol))return;
  var same=host(u.host)===host(W.location.host);
- if(same&&isNl(u)&&W.gyNewsletter&&W.gyNewsletter()){e.preventDefault();var open=a.closest('dialog');if(open)open.close();return}
+ if(isNl(u)&&(same||/gyogyszertarorgovany/.test(u.host))){var sec=D.getElementById('hirlevel');if(sec&&sec.offsetParent&&!D.documentElement.classList.contains('gy-app'))return;if(W.gyNewsletter&&W.gyNewsletter()){e.preventDefault();var open=a.closest('dialog');if(open)open.close();return}}
+ if(/^\/(web-gyogyszeresz|jatekok)/.test(W.location.pathname)||a.closest('#web-grid,#game-grid'))return;
  if(!D.documentElement.classList.contains('gy-app')||raw.charAt(0)==='#')return;
  if(!same||/\.pdf$/i.test(u.pathname)){a.target='_blank';a.rel='noopener';return}
  var tab=/^\/(index(\.html)?|web-gyogyszeresz(\.html)?|jatekok(\.html)?|husegpontok(\.html)?)?$/.test(u.pathname);
  if(tab&&!u.hash&&!u.search)return;
  e.preventDefault();openWin(u,TITLES[u.hash.slice(1)]||a.textContent.trim().slice(0,40)||'Gondviselés')});
-W.addEventListener('load',function(){if(W.location.hash==='#hirlevel')setTimeout(function(){W.gyNewsletter&&W.gyNewsletter()},1200)});
+function fromHash(){if(!isNl(new URL(W.location.href)))return;setTimeout(function(){var s=D.getElementById('hirlevel');if(s&&s.closest('#gy-sheet'))return;if(s&&s.offsetParent&&!D.documentElement.classList.contains('gy-app'))s.scrollIntoView({behavior:'smooth'});else W.gyNewsletter&&W.gyNewsletter()},1200)}
+if(D.readyState==='complete')fromHash();else W.addEventListener('load',fromHash);W.addEventListener('hashchange',fromHash);
 })();
+
+/* kompakt kártyák mobilon: ikon balra, szöveg mellette */
+(function(){var s=document.createElement('style'),g='html body :is(#web-grid,#game-grid)',c=g+'>a.card';
+s.textContent='@media (max-width:768px){'+g+'{display:flex!important;flex-direction:column!important;gap:8px!important}'+
+c+'{display:grid!important;grid-template-columns:46px minmax(0,1fr) 20px!important;column-gap:12px!important;row-gap:2px!important;align-items:center!important;align-content:center!important;text-align:left!important;padding:10px 12px!important;margin:0!important;min-height:0!important;height:auto!important;border-radius:18px!important}'+
+c+'>.icon{grid-column:1!important;grid-row:1/span 2!important;width:46px!important;height:46px!important;margin:0!important;font-size:22px!important;border-radius:14px!important;display:grid!important;place-items:center!important}'+
+c+'>h2{grid-column:2!important;margin:0!important;font-size:15px!important;line-height:1.25!important;text-align:left!important}'+
+c+'>p{grid-column:2!important;margin:0!important;font-size:12px!important;line-height:1.3!important;text-align:left!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+c+'>:is(.card-link,.arrow){grid-column:3!important;grid-row:1/span 2!important;font-size:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important}'+
+c+'>:is(.card-link,.arrow) svg{width:16px!important;height:16px!important;font-size:16px}}';
+document.head.appendChild(s)})();
