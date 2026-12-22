@@ -482,14 +482,14 @@
 (function(){var D=document,W=window;
 var c=D.createElement('style');c.textContent='#gy-open{display:none;position:fixed;left:14px;bottom:calc(85px + env(safe-area-inset-bottom,0px));z-index:14000;height:54px;padding:0 34px 0 20px;border:3px solid #ffffff59;border-radius:999px;color:#fff;font:800 15px/1.1 system-ui,-apple-system,sans-serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 20px var(--gy-oc,#2e7d3299);background:var(--gy-ob,#5f9f66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#gy-open small{display:block;margin-top:2px;font-size:11px;font-weight:700;opacity:.92}html.gy-home #gy-open[data-st]{display:block}#gy-open::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-left:3px solid currentColor;border-top:3px solid currentColor;border-radius:2px;transform:translateY(-30%) rotate(45deg);animation:gyUp 1.6s ease-in-out infinite}@keyframes gyUp{50%{transform:translateY(-65%) rotate(45deg)}}#gy-open[data-st=open]{--gy-ob:#5fa066;--gy-oc:#2e7d3299}#gy-open[data-st=soon]{--gy-ob:#f2b705;--gy-oc:#f2b70599;color:#2a2000}#gy-open[data-st=closed]{--gy-ob:#d84a4a;--gy-oc:#c6282899}';D.head.appendChild(c);
 var b=D.createElement('button');b.id='gy-open';b.type='button';b.setAttribute('aria-label','Nyitvatartás megnyitása');
-b.onclick=function(){if(W.gyOpenSection)W.gyOpenSection('nyitvatartas');else W.location.hash='nyitvatartas'};
+b.onclick=function(){if(W.gyOpenSection)W.gyOpenSection('nyitvatartas');else if(D.getElementById('nyitvatartas'))W.location.hash='nyitvatartas';else W.location.href='/#nyitvatartas'};
 function add(){D.body.appendChild(b)}if(D.body)add();else D.addEventListener('DOMContentLoaded',add);
 function p2(n){return(n<10?'0':'')+n}
 function nowMins(){try{var q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;q.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}catch(e){var d=new Date();return d.getHours()*60+d.getMinutes()}}
 function endTxt(){var G=W.GY;if(!G||!G.isOpen)return'';var m=nowMins(),k=0;while(k<1440&&m<1440&&G.isOpen({mins:m})){m++;k++}return m<1440?'Eddig: '+p2(Math.floor(m/60))+':'+p2(m%60):''}
 function nextTxt(){var G=W.GY,n=G&&G.nextOpen&&G.nextOpen();return n?'Nyitás: '+(n.today?'':n.name+' ')+n.time:''}
-function up(){var d=D.getElementById('status-dot');if(!d)return;
-var s=d.dataset.st||(/dot-open/.test(d.className)?'open':/dot-soon/.test(d.className)?'soon':/dot-(closed|exc)/.test(d.className)?'closed':'');if(!s)return;
+function up(){var d=D.getElementById('status-dot'),G=W.GY;if(!d&&!(G&&G.isOpen))return;
+var s=!d?(G.isOpen()?'open':'closed'):d.dataset.st||(/dot-open/.test(d.className)?'open':/dot-soon/.test(d.className)?'soon':/dot-(closed|exc)/.test(d.className)?'closed':'');if(!s)return;
 var l1={open:'Nyitva',soon:'Hamarosan zár',closed:'Zárva'}[s],l2=s==='closed'?nextTxt():endTxt();
 b.dataset.st=s;b.innerHTML=l1+(l2?'<small></small>':'');if(l2)b.lastChild.textContent=l2}
 up();setInterval(up,3000)})();
@@ -507,3 +507,23 @@ var bc=D.createElement('style');bc.textContent='#gy-bell{position:relative;width
 window.gyMkBell=function(){var b=D.getElementById('gy-bell');if(b)return b;var nav=D.querySelector('nav');if(!nav)return null;b=D.createElement('button');b.id='gy-bell';b.type='button';b.setAttribute('aria-label','Értesítések');b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 11.6V8a6 6 0 0 0-6-6zm0 20a3 3 0 0 0 2.8-2H9.2A3 3 0 0 0 12 22z"/></svg><i hidden></i>';b.onclick=function(){if(window.gyBellClick)window.gyBellClick()};nav.insertBefore(b,nav.firstElementChild);window.gyBellCount(+localStorage.getItem('gy_ncnt')||0);return b};
 window.gyBellCount=function(n){var b=D.getElementById('gy-bell');if(!b)return;var i=b.querySelector('i');i.hidden=!n;i.textContent=n>9?'9+':n};
 try{if(localStorage.getItem('gy_member')==='1'&&D.documentElement.classList.contains('gy-app')){var go=function(){window.gyMkBell()};if(D.querySelector('nav'))go();else D.addEventListener('DOMContentLoaded',go);import('/huseg-notif.js').catch(function(){})}}catch(e){}})();
+
+/* egységes app-fejléc minden oldalon (a Hűségpontok kivételével): zöld, lekerekített, benne a nyitvatartás-jelző */
+(function(){var D=document,H=D.documentElement;
+if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded')||/husegpontok/i.test(location.pathname))return;
+H.classList.add('gy-hd');
+var N='html.gy-hd nav:not(.recipe-filters):not(.pwa-pill-nav)',T='env(safe-area-inset-top,0px)',c=D.createElement('style');
+c.textContent=N+'{box-sizing:border-box!important;height:calc(108px + '+T+')!important;padding:'+T+' 16px 48px!important;background:#17523d!important;border:0!important;border-radius:0 0 24px 24px!important;box-shadow:0 6px 18px rgba(10,50,35,.18)!important}'+
+N+' .logo{font-size:1.08rem!important;font-weight:800!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;color:#fff!important}'+
+'html.gy-hd body{margin-top:48px!important}html.gy-hd:not(.gy-home) body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}'+
+'@media(max-width:768px){html.gy-hd .nav-links{top:calc(108px + '+T+')!important;height:calc(100dvh - 108px - '+T+')!important}}'+
+'html.gy-hd #gy-open[data-st]{display:flex!important;align-items:center;gap:6px;position:fixed;top:calc(62px + '+T+');bottom:auto;left:16px;height:32px;padding:0 14px;border:0;font-size:13px;box-shadow:none;background:#ffffff26!important;z-index:16001!important;-webkit-backdrop-filter:none;backdrop-filter:none}'+
+'html.gy-hd #gy-open::before{content:"";width:8px;height:8px;border-radius:50%;background:#6ee7a0}html.gy-hd #gy-open[data-st=soon]::before{background:#ffc857}html.gy-hd #gy-open[data-st=closed]::before{background:#ff8a80}'+
+'html.gy-hd #gy-open small{display:inline;margin:0;font-size:13px}html.gy-hd #gy-open small::before{content:"· "}html.gy-hd #gy-open::after{display:none}'+
+'html.gy-hd.gy-app body .quick-phone.quick-phone.quick-phone{margin:0!important;position:fixed!important;top:calc(60px + '+T+')!important;right:16px!important;bottom:auto!important;left:auto!important;width:36px!important;height:36px!important;min-width:0!important;padding:0!important;background:none!important;box-shadow:none!important;animation:none!important;transform:none!important;z-index:16001!important}html.gy-hd .quick-phone::before,html.gy-hd .quick-phone::after{display:none!important}html.gy-hd body .quick-phone .quick-phone__button{width:36px!important;height:36px!important;min-width:0!important;padding:0!important;margin:0!important;background:#ffffff26!important;box-shadow:none!important;animation:none!important}html.gy-hd body .quick-phone .quick-phone__button::before,html.gy-hd body .quick-phone .quick-phone__button::after{display:none!important}html.gy-hd body .quick-phone .quick-phone__panel{top:46px!important;bottom:auto!important}html.gy-hd body .quick-phone__button svg{width:17px!important;height:17px!important;margin:-8px 0 0 -8px!important}html.gy-hd:has(nav input[type=checkbox]:checked) .quick-phone{display:none!important}'+
+'html.gy-hd.gy-hide-float #gy-open{z-index:0!important}html.gy-hd:has(nav input[type=checkbox]:checked) #gy-open{display:none!important}'+
+'html.gy-home #akciok-szekcio>h2.section-title{display:block!important;margin:4px 6px 8px!important;padding:0!important;text-align:left!important;font-size:1.15rem!important;font-weight:800;color:#17211c}html.gy-home #akciok-szekcio>h2.section-title::after{display:none!important}'+
+'html.gy-home #view-index>.gy-ad-panel{border-radius:18px!important;overflow:hidden}';
+D.head.appendChild(c);
+var m=D.querySelector('meta[name="theme-color"]');if(m)m.content='#17523d';
+setTimeout(function(){dispatchEvent(new Event('resize'))},400)})();
