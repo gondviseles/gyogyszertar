@@ -13,7 +13,8 @@ const st=D.createElement('style');st.textContent='#gy-bell{position:relative;wid
 const s3=D.createElement('style');s3.textContent='#gy-np img.ic{background:none;object-fit:cover}#gy-np .n{touch-action:pan-y;transition:opacity .2s}#gy-np .tr{flex:none;align-self:flex-end;width:34px;height:34px;padding:7px;border:0;border-radius:50%;background:#fdecea;color:#e53935;cursor:pointer}#gy-np .tr svg{display:block;width:20px;height:20px}';D.head.appendChild(s3);
 let rd=new Set(),bell=null,items=[],uid=null,off=null,panel=null;
 const mk=()=>{if(bell||!D.body)return;bell=D.getElementById('gy-bell')||(window.gyMkBell&&window.gyMkBell());if(bell){window.gyBellClick=toggle;cnt()}};
-const cnt=()=>{const n=items.filter(x=>!x.read&&!rd.has(x.id)).length;try{localStorage.setItem('gy_ncnt',String(n))}catch(e){}window.gyBellCount&&window.gyBellCount(n)};
+const all=()=>[...(window.gySysNotes?.()||[]),...items];
+const cnt=()=>{const n=all().filter(x=>!x.read&&!rd.has(x.id)).length;try{localStorage.setItem('gy_ncnt',String(n))}catch(e){}window.gyBellCount&&window.gyBellCount(n)};
 const ago=t=>{if(!t)return'';const m=Math.max(0,Math.round((Date.now()-t.toMillis())/6e4));return m<1?'most':m<60?m+' perce':m<1440?Math.round(m/60)+' órája':Math.round(m/1440)+' napja'};
 const saveRd=()=>{try{localStorage.setItem('gy_nread',JSON.stringify([...rd].slice(-200)))}catch(e){}};
 let hold=0,want=new URLSearchParams(location.search).has('ertesitesek');
@@ -24,25 +25,25 @@ const away=e=>{const t=e.target;if(panel&&!(t instanceof Node&&(panel.contains(t
 D.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});['blur','hashchange','pagehide','resize'].forEach(n=>addEventListener(n,shut));
 function toggle(){if(panel){shut();return}
  panel=D.createElement('div');panel.id='gy-np';const h=D.createElement('h3');h.textContent='Értesítések';panel.append(h);
- if(!items.length){const p=D.createElement('p');p.textContent='Nincs értesítés.';panel.append(p)}
- const un=items.filter(x=>!x.read&&!rd.has(x.id));
- items.forEach(x=>{const isU=un.includes(x),n=D.createElement('div');n.className='n'+(isU?' u':'');
+ if(!all().length){const p=D.createElement('p');p.textContent='Nincs értesítés.';panel.append(p)}
+ const un=all().filter(x=>!x.read&&!rd.has(x.id));
+ all().forEach(x=>{const isU=un.includes(x),n=D.createElement('div');n.className='n'+(isU?' u':'');
   const ic=D.createElement('img');ic.className='ic';ic.src='/icon-192.png';ic.alt='';const bd=D.createElement('div');bd.className='bd';
-  const tp=D.createElement('div');tp.className='tp';const tt=D.createElement('b');tt.textContent='Gondviselés Gyógyszertár';const tm=D.createElement('small');tm.textContent=ago(x.at);tp.append(tt,tm);
+  const tp=D.createElement('div');tp.className='tp';const tt=D.createElement('b');tt.textContent=x.title||'Gondviselés Gyógyszertár';const tm=D.createElement('small');tm.textContent=ago(x.at);tp.append(tt,tm);
   const tx=D.createElement('div');tx.className='tx';tx.textContent=x.text;bd.append(tp,tx);
   if(/^(\/|#|https:\/\/)/.test(x.link||'')){const a=D.createElement('a');a.href=x.link;if(/^https:/.test(x.link)){a.target='_blank';a.rel='noopener'}a.textContent='Megnyitás';bd.append(a)}
   n.append(ic,bd);panel.append(n);
   const del=async()=>{n.style.opacity='.4';try{await deleteDoc(doc(db,'members',uid,'notifs',x.id));items=items.filter(y=>y.id!==x.id);n.remove();cnt();if(panel&&!panel.querySelector('.n')){const p=D.createElement('p');p.textContent='Nincs értesítés.';panel.append(p)}}catch(e){n.style.opacity='';n.style.transform=''}};
-  const tr=D.createElement('button');tr.type='button';tr.className='tr';tr.setAttribute('aria-label','Értesítés törlése');tr.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';tr.onclick=del;n.append(tr);
+  const tr=D.createElement('button');tr.type='button';tr.className='tr';tr.setAttribute('aria-label','Értesítés törlése');tr.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';tr.onclick=del;if(!x.sys)n.append(tr);
   let x0=null,y0=0,dx=0;n.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0},{passive:true});
   n.addEventListener('touchmove',e=>{if(x0===null)return;const mx=e.touches[0].clientX-x0;if(Math.abs(mx)>Math.abs(e.touches[0].clientY-y0)){dx=Math.min(0,mx);n.style.transform='translateX('+dx+'px)'}},{passive:true});
-  n.addEventListener('touchend',()=>{x0=null;if(dx<-100)del();else n.style.transform=''})});
+  n.addEventListener('touchend',()=>{x0=null;if(dx<-100&&!x.sys)del();else n.style.transform=''})});
  D.body.append(panel);
  un.forEach(x=>rd.add(x.id));saveRd();cnt();
- if(un.length){const b=writeBatch(db);un.forEach(x=>b.update(doc(db,'members',uid,'notifs',x.id),{read:true}));b.commit().catch(()=>{})}}
+ if(un.some(x=>!x.sys)){const b=writeBatch(db);un.filter(x=>!x.sys).forEach(x=>b.update(doc(db,'members',uid,'notifs',x.id),{read:true}));b.commit().catch(()=>{})}}
 const auto=setInterval(()=>{if(!want)return clearInterval(auto);mk();if(bell&&uid&&items.length){want=false;clearInterval(auto);history.replaceState(null,'',location.pathname);setTimeout(window.gyOpenNotifs,900)}},300);setTimeout(()=>clearInterval(auto),15000);
 onAuthStateChanged(au,u=>{if(off){off();off=null}items=[];try{rd=new Set(JSON.parse(localStorage.getItem('gy_nread')||'[]'))}catch(e){}uid=u&&u.uid;
- if(!u){try{localStorage.removeItem('gy_member')}catch(e){}try{localStorage.removeItem('gy_ncnt')}catch(e){}if(bell){bell.remove();bell=null}window.gyBellClick=null;if(panel){panel.remove();panel=null}return}
+ if(!u){try{localStorage.removeItem('gy_member')}catch(e){}try{localStorage.removeItem('gy_ncnt')}catch(e){}bell=null;window.gyBellClick=null;if(panel){panel.remove();panel=null}window.gyGuestBell?.();return}
  const go=()=>{mk();off=onSnapshot(query(collection(db,'members',u.uid,'notifs'),orderBy('at','desc'),limit(30)),s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));cnt()},()=>{})};
  D.readyState==='loading'?D.addEventListener('DOMContentLoaded',go):go()});
 }
