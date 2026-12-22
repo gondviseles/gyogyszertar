@@ -1205,3 +1205,16 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
     D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.0"><\/script>');
   } catch (e) {}
 })();
+
+/* ---------- 2026-12-22: menü rétege, keskeny hirdetés-fejléc, app-látvány ---------- */
+(function(){var D=document,s=D.createElement('style'),a='html.gy-app ';
+s.textContent='nav{z-index:16000!important}'+
+'.gy-ad-head,.gy-adcard .gy-ac-head{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:clamp(8px,2.6vw,11px)!important;letter-spacing:.04em!important;line-height:1.2!important;padding-top:3px!important;padding-bottom:3px!important}.gy-adcard .gy-ac-head{margin-bottom:3px!important}'+
+a+'.card:not(.c){--ac:#2e7d32;border-radius:22px!important;background-image:linear-gradient(135deg,color-mix(in srgb,var(--ac) 13%,transparent),transparent 65%)!important;border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important;box-shadow:0 8px 22px color-mix(in srgb,var(--ac) 18%,transparent)!important;animation:gyIn .32s ease-out backwards;transition:transform .14s}'+
+a+'.card:nth-of-type(5n+2){--ac:#00838f;animation-delay:.04s}'+a+'.card:nth-of-type(5n+3){--ac:#5e45b0;animation-delay:.08s}'+a+'.card:nth-of-type(5n+4){--ac:#c25e00;animation-delay:.12s}'+a+'.card:nth-of-type(5n){--ac:#1565c0;animation-delay:.16s}'+
+a+'.card:not(.c) .icon{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--ac);color:#fff!important;box-shadow:0 6px 14px color-mix(in srgb,var(--ac) 40%,transparent)}'+a+'.card:not(.c) .icon svg{color:#fff!important}'+
+a+'.card:active,'+a+'button:active,'+a+'.gy-dr:active,'+a+'.pw-row:active{transform:scale(.96)}'+
+a+'.gy-dr,'+a+'#gy-cabinet{animation:gyIn .3s ease-out backwards}'+
+'@keyframes gyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1}}'+
+'@media (prefers-reduced-motion:reduce){'+a+'*{animation:none!important;transition:none!important}}';
+D.head.appendChild(s)})();

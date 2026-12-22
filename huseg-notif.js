@@ -15,7 +15,11 @@ const mk=()=>{if(bell||!D.body)return;bell=D.getElementById('gy-bell')||(window.
 const cnt=()=>{const n=items.filter(x=>!x.read&&!rd.has(x.id)).length;try{localStorage.setItem('gy_ncnt',String(n))}catch(e){}window.gyBellCount&&window.gyBellCount(n)};
 const ago=t=>{if(!t)return'';const m=Math.max(0,Math.round((Date.now()-t.toMillis())/6e4));return m<1?'most':m<60?m+' perce':m<1440?Math.round(m/60)+' órája':Math.round(m/1440)+' napja'};
 const saveRd=()=>{try{localStorage.setItem('gy_nread',JSON.stringify([...rd].slice(-200)))}catch(e){}};
-function toggle(){if(panel){panel.remove();panel=null;return}
+const shut=()=>{if(panel){panel.remove();panel=null}};
+const away=e=>{const t=e.target;if(panel&&!(t instanceof Node&&(panel.contains(t)||bell?.contains(t))))shut()};
+['pointerdown','touchmove','wheel','scroll'].forEach(n=>D.addEventListener(n,away,{capture:true,passive:true}));
+D.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});['blur','hashchange','pagehide','resize'].forEach(n=>addEventListener(n,shut));
+function toggle(){if(panel){shut();return}
  panel=D.createElement('div');panel.id='gy-np';const h=D.createElement('h3');h.textContent='Értesítések';panel.append(h);
  if(!items.length){const p=D.createElement('p');p.textContent='Nincs értesítés.';panel.append(p)}
  const un=items.filter(x=>!x.read&&!rd.has(x.id));
