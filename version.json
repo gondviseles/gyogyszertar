@@ -1,5 +1,5 @@
 {
-  "version": "1.0.16",
+  "version": "1.0.17",
   "released": "2026-12-22",
-  "notes": "Törölhető értesítések, javított ablakok."
+  "notes": "Gyorsabb ablakbezárás."
 }

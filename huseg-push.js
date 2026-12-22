@@ -16,19 +16,21 @@ const tokenRef=async(uid,t)=>doc(db,'members',uid,'tokens',[...new Uint8Array(aw
 const getTok=async()=>ready.m.getToken(ready.m.getMessaging(app),{vapidKey:cfg.vapidKey,serviceWorkerRegistration:await navigator.serviceWorker.ready});
 async function subscribe(){await R;const uid=au.currentUser.uid,token=await getTok();await setDoc(await tokenRef(uid,token),{token,at:serverTimestamp()});await server('sub',token);localStorage.setItem(KEY,uid)}
 async function unsubscribe(){await R;localStorage.removeItem(WANT);if(au.currentUser){const uid=au.currentUser.uid,token=await getTok();await server('unsub',token).catch(()=>{});await deleteDoc(await tokenRef(uid,token))}await ready.m.deleteToken(ready.m.getMessaging(app));localStorage.removeItem(KEY)}
-const style=document.createElement('style');style.textContent='.gyq{position:fixed;inset:0;margin:auto;height:max-content;max-height:85dvh;overflow:auto;box-sizing:border-box;border:0;border-radius:24px;padding:22px;width:min(90vw,380px);text-align:center;background:#fff;color:#1d2420;box-shadow:0 20px 60px #0006;font:16px system-ui}.gyq::backdrop{background:#000a}.gyq h3{margin:0 0 8px}.gyq button{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:99px;font:700 16px system-ui;background:#1b6b2a;color:#fff}.gyq button.g{background:#eef1ef;color:#1d2420}';document.head.appendChild(style);
+const style=document.createElement('style');style.textContent='.gyq{position:fixed;inset:0;margin:auto;height:max-content;max-height:85dvh;overflow:auto;box-sizing:border-box;border:0;border-radius:24px;padding:22px;width:min(90vw,380px);text-align:center;background:#fff;color:#1d2420;box-shadow:0 20px 60px #0006;font:16px system-ui}.gyq{transition:opacity .4s,transform .4s}.gyq.out{opacity:0;transform:translateY(16px)}.gyq::backdrop{background:#000a}.gyq h3{margin:0 0 8px}.gyq button{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:99px;font:700 16px system-ui;background:#1b6b2a;color:#fff}.gyq button.g{background:#eef1ef;color:#1d2420}';document.head.appendChild(style);
 /* first=true: kötelező döntés (nem zárható be), különben a Beállításokból nyitott ablak */
 export async function openPush(first){if(document.querySelector('dialog.gyq'))return;
  const d=document.createElement('dialog');d.className='gyq';const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;d.append(e);return e};
  el('h3','Telefonos értesítések');const p=el('p','');d.addEventListener('cancel',e=>{if(first)e.preventDefault()});
- const done=()=>{localStorage.setItem(ASKED,'1');if(first)localStorage.removeItem(REASK);d.close();d.remove()};
+ const done=()=>{localStorage.setItem(ASKED,'1');if(first)localStorage.removeItem(REASK);d.classList.add('out');d.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(()=>{d.close();d.remove()},400)};
  const can=supported()&&cfg.vapidKey&&cfg.url&&Notification.permission!=='denied',on=isOn();
  p.textContent=!supported()?'Ez az eszköz nem támogatja az értesítéseket.':Notification.permission==='denied'?'Az értesítéseket letiltotta. A telefon beállításaiban engedélyezheti újra.':!can?'Az értesítés még nincs beállítva.':on?(au.currentUser?'Az értesítések be vannak kapcsolva.':'Engedélyezve. A Hűségpontoknál történő bejelentkezés után érkeznek az értesítések.'):'Kér értesítést a híreinkről és a hűségpontjairól? A Beállításokban bármikor módosíthatja.';
  if(can){const b=el('button',on?'Kikapcsolás':'Bekapcsolom');b.onclick=async()=>{
    /* az engedélykérés közvetlenül a koppintásból indul (iOS ezt megköveteli) */
-   const perm=on?'granted':await Notification.requestPermission();b.disabled=true;
-   try{if(on){await unsubscribe();localStorage.setItem(REASK,String(Date.now()));later()}else if(perm==='granted'){localStorage.setItem(WANT,'1');await au.authStateReady();if(au.currentUser)await subscribe()}done()}
-   catch{p.textContent='Nem sikerült, próbálja újra később.';b.disabled=false;if(first)b.onclick=done,b.textContent='Tovább'}}}
+   const perm=on?'granted':await Notification.requestPermission();done();
+   /* a szerveres rész a háttérben fut, az ablak nem várja meg */
+   try{if(on){localStorage.removeItem(WANT);localStorage.setItem(REASK,String(Date.now()));later();await unsubscribe()}
+    else if(perm==='granted'){localStorage.setItem(WANT,'1');await au.authStateReady();if(au.currentUser)await subscribe()}}
+   catch{const t=document.createElement('div');t.textContent='Az értesítés beállítása nem sikerült, próbálja újra a Beállításokban.';t.style.cssText='position:fixed;left:16px;right:16px;bottom:110px;z-index:99999;padding:14px;border-radius:16px;background:#222;color:#fff;text-align:center';document.body.append(t);setTimeout(()=>t.remove(),5000)}}}
  el('button',first?(can?'Kikapcsolva hagyom':'Rendben'):'Bezárás','g').onclick=done;document.body.append(d);d.showModal()}
 export async function firstAsk(){if(!supported()||!cfg.vapidKey||!cfg.url)return;
  /* a telefon beállításaiban visszavont engedély is kikapcsolásnak számít */
