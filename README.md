@@ -7,7 +7,7 @@ Ez azért lehet, mert valószínüleg 🛠️**karbantartás zajlik**, vagy vala
 
 ## 🌐 Élő weboldal
 Az oldal megtekintésével újra próbálkozhat az alábbi linken:
-[https://11117.github.io/gondviseles/](https://gyogyszertarorgovany.hu)
+[https://gondviseles.github.io/gyogyszertar/](https://gyogyszertarorgovany.hu)
 
 ## 📍 Elérhetőség
 - **Cím**: 6077 Orgovány, Kossuth Lajos u. 65.
