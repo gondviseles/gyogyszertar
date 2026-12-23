@@ -18,8 +18,9 @@ el('h2',gate,'Frissült a szabályzat');el('p',gate,'A hűségpontok használat�
 const gt=el('p',gate);gt.style.cssText='white-space:pre-wrap;text-align:left;max-height:40vh;overflow:auto';
 const yes=el('button',gate,'Elolvastam és elfogadom'),msg=el('p',gate);
 el('button',gate,'Kilépés').onclick=()=>$('out').click();
+el('button',gate,'Fiók törlése – kilépés a Programból').dataset.del='';
 const set=el('div',main,'','c gy-set');el('h3',set,'Beállítások');const rb=el('button',set,'Szabályzat elolvasása');rb.type='button';rb.dataset.aff='';
-let susp=false;const sus=el('div',main,'','c');sus.hidden=true;el('h2',sus,'A fiókja fel van függesztve');el('p',sus,'A hűségpontok felülete most nem érhető el. Kérjük, érdeklődjön a gyógyszertárban.');el('button',sus,'Kilépés').onclick=()=>$('out').click();
+let susp=false;const sus=el('div',main,'','c');sus.hidden=true;el('h2',sus,'A fiókja fel van függesztve');el('button',sus,'Fiók törlése – kilépés a Programból').dataset.del='';el('p',sus,'A hűségpontok felülete most nem érhető el. Kérjük, érdeklődjön a gyógyszertárban.');el('button',sus,'Kilépés').onclick=()=>$('out').click();
 const box=document.createElement('div');box.className='c';el('h3',box,'Hűségajánlatok');const grid=el('div',box,'','hg');
 $('me').firstElementChild.after(box);
 const draw=()=>{grid.textContent='';if(!offers.length){const e=el('div',grid,'','he');e.innerHTML=svg(GIFT,'');el('div',e,'Jelenleg nincsenek beváltható hűségajánlatok');return}
@@ -43,3 +44,23 @@ onSnapshot(doc(db,'legal','szabalyzat'),async s=>{terms=s.exists()?s.data():{ver
 onAuthStateChanged(au,u=>{off.forEach(f=>f());off=[];uid=null;lock();susp=false;sus.hidden=true;if(!u)return;
  off=[onSnapshot(doc(db,'members',u.uid),s=>{if(!s.exists())return;points=s.data().points;draw();const was=susp;susp=!!s.data().suspended;sus.hidden=!susp;if(susp){uid=u.uid;n++;lock()}else if(!uid||was){uid=u.uid;check()}}),
   onSnapshot(collection(db,'rewards'),s=>{offers=s.docs.map(d=>d.data()).sort((a,b)=>a.points-b.points);draw()},()=>draw())]});
+
+/* Pontlejárat: a legrégebbi pontok fogynak először */
+const {getDocs,runTransaction,query,where,writeBatch,updateDoc,deleteDoc}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+window.husegLejar=async uid=>{const ref=doc(db,'members',uid),cut=Date.now()-730*864e5;let old=0,neg=0;
+ (await getDocs(collection(ref,'log'))).forEach(d=>{const v=d.data();if(v.delta<0)neg-=v.delta;else if((v.at?.toMillis()??Date.now())<cut)old+=v.delta});
+ const e=old-neg;if(e<=0)return;const l=doc(ref,'log','lej-'+new Date().toISOString().slice(0,10));
+ await runTransaction(db,async t=>{const p=(await t.get(ref)).data().points;if((await t.get(l)).exists())return;const n=Math.min(e,p);if(n<1)return;t.update(ref,{points:p-n});t.set(l,{delta:-n,note:'Lejárt pontok (730 nap)',at:serverTimestamp()})})};
+/* Fiók törlése */
+const {deleteUser}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]'),u=au.currentUser;if(!b||!u)return;e.preventDefault();
+ if(Date.now()-Date.parse(u.metadata.lastSignInTime)>24e4)return alert('A biztonság kedvéért lépjen ki, lépjen be újra, majd koppintson ismét a törlésre.');
+ if(!confirm('Végleg törli a fiókját? A pontok és kuponok elvesznek.'))return;b.disabled=true;
+ try{const ref=doc(db,'members',u.uid);
+  if((await getDoc(ref)).exists()){await updateDoc(ref,{deleting:true,suspended:true});
+   const all=[];for(const c of['claims','log','consent','notifs','tokens'])(await getDocs(collection(ref,c))).forEach(d=>all.push(d.ref));
+   (await getDocs(query(collection(db,'requests'),where('uid','==',u.uid)))).forEach(d=>all.push(d.ref));
+   for(let i=0;i<all.length;i+=400){const w=writeBatch(db);all.slice(i,i+400).forEach(r=>w.delete(r));await w.commit()}
+   await deleteDoc(ref)}
+  await deleteUser(u);['gy_taj_','gy_tajk_'].forEach(k=>localStorage.removeItem(k+u.uid));localStorage.removeItem('gy_member');alert('A fiókját töröltük.');location.reload()}
+ catch(x){b.disabled=false;alert('A törlés nem sikerült ('+(x.code||x)+'). Próbálja újra.')}});

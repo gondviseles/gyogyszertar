@@ -1,11 +1,97 @@
-A Gondviselés Gyógyszertár hűségprogramjának szabályzata (ÁFF)
+A Gondviselés Gyógyszertár Hűségprogramjának Általános Részvételi Feltételei
+(a továbbiakban: ÁRF)
 
-1. A program. Üzemeltetője a Gondviselés Gyógyszertár. A részvétel ingyenes és önkéntes.
-2. Résztvevő. 16. életévét betöltött természetes személy lehet, egy fiókkal. Az adatoknak valósnak kell lenniük.
-3. Pontgyűjtés. Pont a gyógyszertárban a hűségkártya (QR-kód) felmutatásával, promóciós kóddal vagy jóváhagyott feladattal szerezhető. Gyógyszer vásárlásáért és kiváltásáért pont nem jár.
-4. Beváltás. A pont a felületen megjelenő ajánlatokra váltható, a készlet erejéig, személyesen, a kártya felmutatásával. Gyógyszerre nem váltható.
-5. A pont értéke. A pont készpénzre nem váltható, nem ruházható át.
-6. Visszaélés. Visszaélés vagy téves jóváírás esetén a pont törölhető, a tagság megszüntethető.
-7. Megszűnés. A tag bármikor kérheti fiókja törlését; ezzel pontjai elvesznek. A program megszüntetéséről előre tájékoztatást adunk.
-8. Módosítás. A szabályzat módosításának jogát fenntartjuk. Módosítás után a hűségpontok felülete csak az új feltételek elfogadása után használható.
-9. Adatkezelés. A személyes adatok kezelését az adatkezelési tájékoztató írja le.
+Hatályos: [HATÁLYBALÉPÉS DÁTUMA]-tól
+
+1. A program és a szervező (üzemeltető) adatai
+
+A Gondviselés Gyógyszertár Hűségprogramot (a továbbiakban: Program) az Ady Reinhard Siegfriedné dr. egyéni vállalkozó által működtetett Gondviselés Gyógyszertár (a továbbiakban: Szervező) üzemelteti.
+
+⚬ Név: Ady Reinhard Siegfriedné dr., egyéni vállalkozó
+⚬ A gyógyszertár neve: Gondviselés Gyógyszertár
+⚬ Székhely és telephely (a beváltás helyszíne): 6077 Orgovány, Kossuth Lajos utca 65.
+⚬ Postai cím: 6077 Orgovány, Kossuth Lajos utca 65.
+⚬ E-mail: ugyfelszolgalat@gyogyszertarorgovany.hu
+⚬ Telefonszám: +36 76 591 020
+⚬ Adószám: 44140023-2-23
+⚬ Egyéni vállalkozói nyilvántartási szám: 6098455
+⚬ Nyilvántartásba vevő szerv: Nemzeti Adó- és Vámhivatal (a továbbiakban: NAV)
+⚬ Szakmai felügyeleti hatóság: Országos Gyógyszerészeti Intézet (OGYI; 1135 Budapest, Szabolcs utca 33.)
+
+A Programban való részvétel ingyenes és önkéntes. A jelen ÁRF a Programban részt vevő felhasználók (a továbbiakban: Résztvevő) és a Szervező közötti jogviszonyt szabályozza.
+
+2. A Résztvevő és a regisztráció feltételei
+
+2.1. A Programban minden olyan, 18. életévét betöltött, cselekvőképes természetes személy részt vehet, aki elfogadja a jelen ÁRF-et és az Adatkezelési és süti tájékoztatót.
+2.2. Minden Résztvevő kizárólag egy (1) felhasználói fiókkal és az ahhoz tartozó egyetlen digitális hűségkártyával rendelkezhet. A többszörös regisztráció tilos, és a Programból való kizárással jár.
+2.3. A regisztráció során megadott adatoknak a valóságnak megfelelőeknek kell lenniük. A Szervező nem vállal felelősséget a Résztvevő által hibásan vagy hiányosan megadott adatokból eredő károkért vagy pontvesztésért.
+2.4. A felhasználói fiók és a hűségkártya (QR-kód) megőrzése és biztonságos kezelése a Résztvevő felelőssége. A jogosulatlan hozzáférés gyanúját a Résztvevő köteles haladéktalanul jelezni a Szervezőnek.
+2.5. A hűségkártya elvesztését, a fiókhoz való jogosulatlan hozzáférést vagy annak gyanúját a Résztvevő a gyógyszertárban vagy a 11.1. pont szerinti elérhetőségen jelentheti. A Szervező a fiókot a bejelentés után legfeljebb 3 napon belül letiltja, és kérésre, a személyazonosság ellenőrzése után a Pontokat új fiókra átvezeti.
+
+3. Pontgyűjtés és a gyógyszerforgalmazási korlátozások
+
+3.1. A Résztvevő hűségpontot (a továbbiakban: Pont) kizárólag a következő módokon szerezhet: a gyógyszertárban történő személyes vásárlás során a digitális hűségkártya (QR-kód) fizetés előtti felmutatásával és beolvasásával; a Szervező által közzétett promóciós kóddal; jóváhagyott ismeretterjesztő vagy közösségi feladattal; valamint az ingyenes, vásárláshoz nem kötött nyereményjátékban, annak külön szabályzata szerint. A vásárlás után utólagos pontjóváírásra nincs lehetőség, kivéve, ha a jóváírás technikai hiba miatt maradt el, és a Résztvevő ezt a vásárláskor, a nyugta bemutatásával jelzi; ekkor a Szervező jegyzőkönyvet vesz fel, és a hiba kivizsgálása után a Pontot jóváírja.
+3.2. A jogosult vásárlások után minden teljes 200 Ft (kétszáz forint) után 1 (egy) Pont jár (a nyugta vagy számla végső, kerekített, jogosult összegéből számítva, lefelé kerekítve).
+3.3. Pont vásárlás után kizárólag az alábbi, társadalombiztosítási támogatásban nem részesülő termékek esetén jár (a továbbiakban: jogosult termékek):
+  ⚬ kozmetikumok és dermokozmetikumok,
+  ⚬ gyógyszernek nem minősülő gyógyhatású készítmények,
+  ⚬ étrend-kiegészítők,
+  ⚬ gyógyászati segédeszközök.
+3.4. Kizárt termékek és tranzakciós szabály:
+  ⚬ A biztonságos és gazdaságos gyógyszer- és gyógyászatisegédeszköz-ellátás, valamint a gyógyszerforgalmazás általános szabályairól szóló 2006. évi XCVIII. törvény (a továbbiakban: Gyftv.) rendelkezéseivel összhangban semmilyen Pont, kedvezmény vagy ösztönző nem jár sem vényköteles, sem vény nélkül kapható gyógyszer, tápszer, valamint társadalombiztosítási támogatással rendelhető termék kiváltása vagy vásárlása után.
+  ⚬ Ha egy nyugtán vagy számlán bármilyen kizárt termék szerepel, az adott vásárlás egésze nem jogosít pontgyűjtésre. A jogosult termékeket ehhez külön kell megvásárolni.
+3.5. A Program nem ösztönzi és nem támogatja a gyógyszerek felesleges vagy túlzott fogyasztását.
+
+4. A Pontok beváltása és a kuponok
+
+4.1. A Pontok a Program digitális felületén megjelenő ajánlatokra válthatók be, a készlet erejéig. Az ajánlat különösen a következő lehet:
+  ⚬ a Szervező saját emblémájával ellátott, gyógyszertárban nem forgalmazható ajándéktárgy (pl. póló, kulcstartó);
+  ⚬ a 3.3. pont szerinti jogosult termék vásárlásakor érvényesíthető, a vételárnál mindig kisebb mértékű árkedvezményre jogosító kupon.
+4.2. A beváltás kizárólag személyesen, a Gondviselés Gyógyszertárban (6077 Orgovány, Kossuth Lajos utca 65.), a szakszemélyzet útján, a digitális hűségkártya és a kiválasztott kupon együttes beolvasása után lehetséges.
+4.3. Az ajándéktárgy vásárlás nélkül átvehető. A kedvezménykupon csak a kuponon megjelölt jogosult termék személyes megvásárlásakor érvényesíthető.
+4.4. A Pontok és kuponok gyógyszerre, tápszerre és társadalombiztosítási támogatással rendelhető termékre semmilyen formában nem használhatók fel.
+4.5. A kupon a visszavonásig vagy a lejárati idejéig használható fel. A lejárt kupon és az arra felhasznált Pont nem igényelhető vissza. Ha a Szervező a kupont a lejárat előtt vonja vissza, a felhasznált Pontot jóváírja.
+
+5. A Pontok jogi jellege és értéke
+
+5.1. A Pont nem minősül fizetőeszköznek, elektronikus pénznek, utalványnak vagy pénzügyi követelésnek.
+5.2. A Pont készpénzre nem váltható, vissza nem téríthető, harmadik személyre nem ruházható át, és több felhasználói fiók között nem vonható össze.
+5.3. A Pont a megszerzése napjától számított 730 napig (2 évig) érvényes, utána törlődik. A beváltás és a levonás mindig a legrégebben szerzett Pontokat használja fel először. A lejárati idő rövidítéséről, illetve az ajánlatok lényeges szűkítéséről a Szervező legalább 30 nappal korábban tájékoztatást tesz közzé.
+
+6. Visszaélés, téves jóváírás és kizárás
+
+6.1. Ha a Szervező visszaélést, csalást, a jelen ÁRF megsértését (így különösen többes regisztrációt, jogosulatlan pontszerzést) vagy technikai hibából, illetve emberi tévedésből eredő téves pontjóváírást észlel, jogosult:
+  ⚬ a jogosulatlanul vagy tévesen jóváírt Pontokat indokolással törölni,
+  ⚬ a függőben lévő kuponbeváltást megtagadni,
+  ⚬ súlyos vagy ismétlődő jogsértés esetén a Résztvevő fiókját és tagságát azonnali hatállyal felfüggeszteni vagy megszüntetni.
+6.2. A Résztvevő a fenti intézkedés ellen a 11. pont szerint panasszal élhet; jogorvoslati és igényérvényesítési jogait a jelen ÁRF nem korlátozza.
+
+7. A felelősség korlátozása
+
+7.1. A Szervező minden észszerű erőfeszítést megtesz a Program folyamatos és hibamentes működéséért, a hibák elhárítását az észlelésük után a lehető leghamarabb megkezdi. Nem felel az érdekkörén kívül eső okból (az internetkapcsolat hibája, vis maior, a Résztvevő eszközének hibája) eredő kiesésért.
+7.2. A felelősség korlátozása nem terjed ki azokra az esetekre, amelyekben a felelősség jogszabály alapján nem zárható ki (különösen a szándékosan okozott, valamint az életet, testi épséget vagy egészséget megkárosító károkra).
+
+8. A tagság és a Program megszűnése
+
+8.1. A Résztvevő bármikor, indokolás nélkül törölheti fiókját és kiléphet a Programból: az alkalmazás Hűségpontok oldalán, a „Fiók törlése – kilépés a Programból” gombbal (a módosított ÁRF elfogadására szolgáló felületen is), vagy a Szervező elérhetőségein kért törléssel. A törléssel a Pontok és a fel nem használt kuponok véglegesen elvesznek. A visszaélés megelőzéséhez és a sorsolás igazolásához szükséges, a fiók azonosítójához kötött bejegyzések az Adatkezelési és süti tájékoztató szerint megmaradnak.
+8.2. A Szervező jogosult a Programot felfüggeszteni vagy megszüntetni. A megszüntetésről legalább 30 nappal korábban tájékoztatást tesz közzé a weboldalon és a gyógyszertárban; a Résztvevők a megadott zárónapig válthatják be meglévő Pontjaikat.
+
+9. Az ÁRF módosítása
+
+9.1. A Szervező az ÁRF-et jogszabályváltozás, hatósági elvárás, biztonsági ok vagy a Program működésének változása miatt módosíthatja. A módosítást a hatálybalépés előtt legalább 15 nappal közzéteszi; a jogszabály által megkövetelt módosítás azonnal hatályba léphet. A felület a módosított ÁRF elfogadása után használható tovább; aki nem fogadja el, kérheti fiókja törlését.
+
+10. Adatkezelés
+
+10.1. A Program működésével, a felhasználói fiókkal, a hűségkártyával és az értesítésekkel összefüggő személyes adatok kezelésének részleteit a mindenkor hatályos Adatkezelési és süti tájékoztató tartalmazza, amely a gyogyszertarorgovany.hu weboldalon érhető el.
+
+11. Panaszkezelés és jogorvoslat
+
+11.1. Panasz a Szervezőnél: írásban az ugyfelszolgalat@gyogyszertarorgovany.hu e-mail-címen vagy postai úton (6077 Orgovány, Kossuth Lajos utca 65.), szóban a gyógyszertárban vagy telefonon (+36 76 591 020). A Szervező az írásbeli panaszt legfeljebb 30 napon belül érdemben megválaszolja. A panasz elutasításakor írásban tájékoztatja a Résztvevőt, mely hatósághoz vagy békéltető testülethez fordulhat, a békéltető testületi eljárásban pedig együttműködik.
+11.2. Fogyasztóvédelmi hatóság: Bács-Kiskun Vármegyei Kormányhivatal Közlekedési, Műszaki Engedélyezési és Fogyasztóvédelmi Főosztály, Fogyasztóvédelmi Osztály (6000 Kecskemét, Szent István krt. 19/A., tel.: (76) 795-710, e-mail: fogyasztovedelem@bacs.gov.hu).
+11.3. Illetékes békéltető testület: Csongrád-Csanád Vármegyei Békéltető Testület (6721 Szeged, Párizsi krt. 8–12., www.bekeltetes-csongrad.hu), amelynek illetékessége Bács-Kiskun vármegyére is kiterjed. A fogyasztó a lakóhelye vagy tartózkodási helye szerinti békéltető testülethez is fordulhat (www.bekeltetes.hu).
+11.4. Szakmai felügyelet: Országos Gyógyszerészeti Intézet (OGYI, 1135 Budapest, Szabolcs utca 33.).
+11.5. Adatvédelmi panasz: Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH); a részleteket az Adatkezelési és süti tájékoztató tartalmazza.
+
+12. Irányadó jog
+
+12.1. A jelen ÁRF-ben nem szabályozott kérdésekben a magyar jog, így különösen a Polgári Törvénykönyvről szóló 2013. évi V. törvény, a Gyftv., valamint a gyógyszertárak működéséről és a gyógyszerek reklámozásáról szóló hatályos jogszabályok az irányadók.
