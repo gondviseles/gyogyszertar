@@ -1,5 +1,5 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.22",
   "released": "2026-12-23",
-  "notes": "Nyitvatartás minden oldalról, értesítések fiók nélkül is, egységes beállítások."
+  "notes": "Javítások: rendkívüli nyitvatartás az AI-ban, ablakbezárás, hűségpontok."
 }

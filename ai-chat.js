@@ -155,8 +155,15 @@
 
   /* ---------- helyi válaszadó ---------- */
   function openNow() { try { return !!G().isOpen(); } catch (e) { return false; } }
-  function hoursAll() { try { var days = ['Vasárnap', 'Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat'], o = [1, 2, 3, 4, 5, 6, 0]; return o.map(function (d) { return days[d] + ': ' + G().hoursText(d); }).join('\n'); } catch (e) { return ''; } }
-  function nextOpenTxt() { try { var x = G().nextOpen(); if (!x) return ''; return x.today ? 'ma ' + x.time : (x.name || '') + ' ' + x.time; } catch (e) { return ''; } }
+  function excAll() {
+    var L = (W.GY_CONTENT && W.GY_CONTENT.rendkivuli) || [], d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var o = L.filter(function (e) { return e && e.from && (e.to || e.from) >= t; }).map(function (e) {
+      return e.from + (e.to && e.to !== e.from ? ' – ' + e.to : '') + ': ' + (e.mode === 'zarva' ? 'egész nap zárva' : e.mode === 'egesz' ? 'egész nap nyitva' : (e.slots || []).join(' és ')) + (e.note ? ' (' + e.note + ')' : '');
+    });
+    return o.length ? '\nRendkívüli nyitvatartás (ezeken a napokon felülírja a heti rendet):\n' + o.join('\n') : '';
+  }
+  function hoursAll() { try { var days = ['Vasárnap', 'Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat'], o = [1, 2, 3, 4, 5, 6, 0]; return o.map(function (d) { return days[d] + ': ' + G().hoursText(d); }).join('\n') + excAll(); } catch (e) { return ''; } }
+  function nextOpenTxt() { try { var x = G().nextOpen(); if (!x) return ''; return x.today ? 'ma ' + x.time : (x.name || '') + (x.date ? ' (' + x.date + ')' : '') + ' ' + x.time; } catch (e) { return ''; } }
   function local(q, f, c) {
     var t = n(q), now = new Date(), ct = G().contact || C.contact || {}, r = null, used = null, link = null;
     if (/koszon|koszi|thx|viszlat/.test(t)) r = 'Szívesen! 😊';

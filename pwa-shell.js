@@ -394,7 +394,7 @@
       } catch (e) {}
       if (ld.parentNode) ld.parentNode.removeChild(ld);
     });
-    body.appendChild(fr); body.appendChild(ld); showSheet(s, null, null); fr.src = '/';
+    fr.src = '/'; body.appendChild(fr); body.appendChild(ld); showSheet(s, null, null);
   }
   W.gyOpenSection = openSection;
   var closing = false;
@@ -416,8 +416,9 @@
   }
   function closeSheet(now) {
     if (!sheet) return;
-    if (sheetHist) { sheetHist = false; if (now) { doClose(false); try { W.history.back(); } catch (e) {} } else { try { W.history.back(); } catch (e) { doClose(true); } } }
-    else doClose(!now);
+    /* előbb az ablak záródik, utána az előzmény: a beágyazott oldal saját bejegyzése így nem kíván második koppintást */
+    var back = sheetHist; sheetHist = false; doClose(!now);
+    if (back) { try { W.history.back(); } catch (e) {} }
   }
   W.addEventListener('popstate', function () { if (sheet) { sheetHist = false; doClose(true); } });
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (sheet) closeSheet(); else if (soonOn) setSoon(false); } });
@@ -593,3 +594,6 @@ D.addEventListener('pointerdown',function(e){var p=D.getElementById('gy-np');if(
 W.gyGuestBell=function(){if(!W.gyMkBell||!W.gyMkBell())return;W.gyBellClick=toggle;count()};
 function start(){var m;try{m=localStorage.getItem('gy_member')==='1'}catch(e){}if(!m)W.gyGuestBell()}
 if(D.readyState==='complete')start();else W.addEventListener('load',start)})();
+
+/* a menü Beállítások gombja tágasabb */
+(function(){var c=document.createElement('style');c.textContent='@media(max-width:768px){html.gy-hd nav .nav-links li.pwa-settings-li a#pwa-settings-btn{padding:13px 34px!important;gap:10px}}';document.head.appendChild(c)})();
