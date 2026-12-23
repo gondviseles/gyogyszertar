@@ -177,7 +177,7 @@
     { k: 'games', href: '/jatekok', l: 'Játékok', i: IC.games },
     { k: 'loyal', href: '/husegpontok', l: 'Hűségpontok', i: IC.loyal }
   ];
-  var GROUP = { husegpontok: 'loyal', '': 'home', index: 'home', 'web-gyogyszeresz': 'web', receptek: 'web', 'tunetek-kereso': 'web', dokumentumtar: 'web', 'blog-tortenelem': 'web', 'tortenelmunk-galeria': 'web', jatekok: 'games', 'gyogyszer-labirintus': 'games', qrjatek: 'games', szinezok: 'games' };
+  var GROUP = { husegpontok: 'loyal', porgetes: 'loyal', '': 'home', index: 'home', 'web-gyogyszeresz': 'web', receptek: 'web', 'tunetek-kereso': 'web', dokumentumtar: 'web', 'blog-tortenelem': 'web', 'tortenelmunk-galeria': 'web', jatekok: 'games', 'gyogyszer-labirintus': 'games', qrjatek: 'games', szinezok: 'games' };
   var bar = el('div', '', ''); bar.id = 'gy-tabbar'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Fő navigáció');   // nem <nav>: az oldal saját nav-stílusai ne érintsék
   var lens = el('span', 'gy-lens'); lens.setAttribute('aria-hidden', 'true'); bar.appendChild(lens);
   TABS.forEach(function (t) {
