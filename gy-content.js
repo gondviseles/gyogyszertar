@@ -1274,3 +1274,10 @@ document.head.appendChild(s)})();
   c.textContent = 'html.gy-app #view-jatekok .card .icon{background:var(--ac,#2E7D32)!important;color:#fff!important}';
   document.head.appendChild(c);
 })();
+
+/* receptoldalak: a morzsamenü <nav> elemben van, nem kaphatja meg a fejléc stílusát */
+(function () {
+  var c = document.createElement('style');
+  c.textContent = 'html body nav.rcrumbs{position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;align-items:center;padding:10px 16px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:auto!important}html body nav.rcrumbs::before,html body nav.rcrumbs::after{display:none!important}';
+  document.head.appendChild(c);
+})();
