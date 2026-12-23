@@ -1,3 +1,4 @@
+import {tetelek,lejartPont} from '/huseg-lejarat.js';
 import {getApps} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,collection,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -47,10 +48,9 @@ onAuthStateChanged(au,u=>{off.forEach(f=>f());off=[];uid=null;lock();susp=false;
 
 /* Pontlejárat: a legrégebbi pontok fogynak először */
 const {getDocs,runTransaction,query,where,writeBatch,updateDoc,deleteDoc}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
-window.husegLejar=async uid=>{const ref=doc(db,'members',uid),cut=Date.now()-730*864e5;let old=0,neg=0;
- (await getDocs(collection(ref,'log'))).forEach(d=>{const v=d.data();if(v.delta<0)neg-=v.delta;else if((v.at?.toMillis()??Date.now())<cut)old+=v.delta});
- const e=old-neg;if(e<=0)return;const l=doc(ref,'log','lej-'+new Date().toISOString().slice(0,10));
- await runTransaction(db,async t=>{const p=(await t.get(ref)).data().points;if((await t.get(l)).exists())return;const n=Math.min(e,p);if(n<1)return;t.update(ref,{points:p-n});t.set(l,{delta:-n,note:'Lejárt pontok (730 nap)',at:serverTimestamp()})})};
+window.husegLejar=async uid=>{const ref=doc(db,'members',uid),h=(await getDoc(doc(db,'legal','pont'))).data()?.lejarat;
+ const e=lejartPont(tetelek((await getDocs(collection(ref,'log'))).docs.map(d=>({id:d.id,...d.data()})),h));if(e<=0)return;const l=doc(ref,'log','lej-'+new Date().toISOString().slice(0,10));
+ await runTransaction(db,async t=>{const p=(await t.get(ref)).data().points;if((await t.get(l)).exists())return;const n=Math.min(e,p);if(n<1)return;t.update(ref,{points:p-n});t.set(l,{delta:-n,note:'Lejárt pontok',at:serverTimestamp()})})};
 /* Fiók törlése */
 const {deleteUser}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]'),u=au.currentUser;if(!b||!u)return;e.preventDefault();

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.33",
+  "version": "1.0.35",
   "released": "2026-12-23",
-  "notes": "Pontosabb nyitvatartás, megújult Napi meglepetés."
+  "notes": "Pontok lejárati ideje a pont történetben."
 }

@@ -35,16 +35,24 @@ html{background:#eef3ee}body{margin:0;font:16px/1.45 system-ui,-apple-system,san
 #d{border:0;border-radius:22px;width:min(90vw,380px);max-height:75vh;padding:20px;text-align:left}#d::backdrop{background:#000a}#dt{white-space:pre-wrap}
 #d button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:99px;background:#1b6b2a;color:#fff;font:700 16px system-ui}
 @media(prefers-reduced-motion:reduce){#s{transition:none}}
+html,body{height:100%;overflow:hidden}
+#pg{position:fixed;inset:0;display:flex;flex-direction:column;padding:0}
+#pg header{flex:none;max-width:none;margin:0;background:#17523d;border-radius:0 0 28px 28px;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px}
+#pg h1{font-size:clamp(19px,5.4vw,24px);white-space:nowrap}#pg h1 button{flex:none;color:#fff;background:#ffffff26!important}
+.sc{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 10px calc(120px + env(safe-area-inset-bottom,0px))}
+#again{display:block;margin:0 auto 12px;padding:10px 22px;border:0;border-radius:99px;background:#1b6b2a;color:#fff;font:700 15px system-ui}#again[hidden]{display:none}
+#pd>div{padding:0}#pd h2{margin:4px 0 10px;text-align:left;font-size:22px}#pd button{float:right;width:34px;height:34px;margin:0;padding:0}
 </style></head>
-<body><main id="pg"><div class="top"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Hűségpontok</h1><button id="pp" type="button" hidden><span id="pt"></span> ›</button></header>
-<div class="top"><h2 id="t">Napi meglepetés</h2><p class="sub">Ingyenes, vásárlás nélkül</p>
+<body><main id="pg"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Hűségpontok</h1><button id="pp" type="button" hidden><span id="pt"></span> ›</button></header>
+<div class="sc"><div class="top"><h2 id="t">Napi meglepetés</h2><p class="sub">Ingyenes, vásárlás nélkül</p>
 <div id="w"><svg id="s" viewBox="-100 -100 200 200" role="img" aria-label="Sorsolókerék"></svg><div id="hub"></div></div></div>
-<div class="body"><p id="m" aria-live="polite">Betöltés…</p><button id="go" disabled>Pörgetek</button>
+<div class="body"><p id="m" aria-live="polite">Betöltés…</p><button id="again" type="button" hidden>Újrapróbálom</button><button id="go" disabled>Pörgetek</button>
 <div class="opts"><label><input type="checkbox" id="ok"><span>Elfogadom a <a class="in" href="#" id="r">játékszabályzatot</a></span></label><label><input type="checkbox" id="nt" disabled><span>Szóljon, ha újra pörgethet<br><small id="ntm" aria-live="polite"></small></span></label></div>
-<h2>Ezeket nyerheti</h2><ul id="l"></ul></div>
-<dialog id="pd"><h2>Pont történet</h2><div id="log"></div><form method="dialog"><button>Bezárás</button></form></dialog><dialog id="d"><div id="dt"></div><form method="dialog"><button>Bezárás</button></form></dialog></main>
+<h2>Ezeket nyerheti</h2><ul id="l"></ul></div></div>
+<dialog id="pd" onclick="if(event.target===this)this.close()"><div><button type="button" onclick="pd.close()" aria-label="Bezárás">✕</button><h2>Pont történet</h2><div id="log"></div></div></dialog><dialog id="d"><div id="dt"></div><form method="dialog"><button>Bezárás</button></form></dialog></main>
 <script src="/pwa-shell.js" defer></script><script src="/pwa-extras.js?v=20261224" defer></script><script src="/content/site.js"></script>
 <script type="module">
+import {mutat} from '/huseg-lejarat.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,getDocs,collection,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -58,7 +66,7 @@ const api=async p=>{const r=await fetch(c.url.replace(/\/$/,'')+p,{method:'POST'
 const GIFT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.500S10 2 12 7c2-5 5-4 5-2.500S15 7 12 7"/></svg>';
 /* Hűségpontok fejléce: egyenleg és pont történet */
 async function points(){try{const r=doc(db,'members',au.currentUser.uid),m=(await getDoc(r)).data();if(!m)return;$('pt').textContent=(m.points||0)+' pont';$('pp').hidden=false}catch{}}
-$('pp').onclick=async()=>{$('log').textContent='Betöltés…';$('pd').showModal();try{const s=await getDocs(query(collection(db,'members',au.currentUser.uid,'log'),orderBy('at','desc'),limit(50)));$('log').textContent=s.empty?'Még nincs pontmozgás.':'';s.forEach(h=>{const x=h.data(),el=document.createElement('details'),a=document.createElement('summary'),b=document.createElement('p');a.textContent=(x.at?.toDate().toLocaleDateString('hu-HU')||'')+' · '+(x.delta>0?'+':'')+x.delta+' pont';b.textContent=x.note;el.append(a,b);$('log').append(el)})}catch{$('log').textContent='Most nem tölthető be.'}};
+$('pp').onclick=async()=>{$('log').textContent='Betöltés…';$('pd').showModal();try{const s=await getDocs(query(collection(db,'members',au.currentUser.uid,'log'),orderBy('at','desc')));let h;try{h=(await getDoc(doc(db,'legal','pont'))).data()?.lejarat}catch{}mutat($('log'),s.docs,h)}catch{$('log').textContent='Most nem tölthető be.'}};
 const cx=document.createElement('canvas').getContext('2d');cx.font='700 100px system-ui,-apple-system,sans-serif';
 function fit(name,n){const half=Math.sin(Math.min(Math.PI/n,1.4));
  for(let f=11;;f-=.5){const w=s=>cx.measureText(s).width*f/100,max=66,L=[''];
@@ -80,9 +88,15 @@ $('ok').onchange=tick;$('r').onclick=e=>{e.preventDefault();$('dt').textContent=
 $('go').onclick=async()=>{busy=true;tick();say('Sorsolás…');try{const x=await api('/spin'),again=x.type==='respin',step=360/c.prizes.length;turn+=1800+((360-(x.slice+.5)*step-turn%360)+720)%360;$('s').style.transform=`rotate(${turn}deg)`;
   setTimeout(()=>{points();if(again){busy=false;next=0;say('Újrapörgetés! Pörgethet még egyszer.');return tick()}say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
  catch(e){busy=false;next=e.next||0;say(e.error||'Nincs kapcsolat, próbálja újra.');if(next)tick();else $('go').disabled=false}};
-onAuthStateChanged(au,async u=>{if(c)return;if(!u)return say('A játékhoz lépjen be a Hűségpontok oldalon.');
- points();
- try{c=(await getDoc(doc(db,'draw','config'))).data();if(!c||c.mode==='off'||(c.mode==='timed'&&(Date.now()<c.from||Date.now()>c.to)))return say('A játék most nem elérhető.');$('t').textContent=c.title;draw();
+try{const old=JSON.parse(localStorage.getItem('gy_draw'));if(old?.prizes&&old.mode!=='off'){c=old;$('t').textContent=c.title;draw()}}catch{}
+const within=(p,ms=9000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('idő')),ms))]);
+async function load(u,n=1){$('again').hidden=true;
+ try{const d=(await within(getDoc(doc(db,'draw','config')))).data();
+  if(!d||d.mode==='off'||(d.mode==='timed'&&(Date.now()<d.from||Date.now()>d.to))){busy=true;$('go').disabled=true;return say('A játék most nem elérhető.')}
+  c=d;try{localStorage.setItem('gy_draw',JSON.stringify(d))}catch{}$('t').textContent=c.title;draw();
   if(!u.emailVerified){await sendEmailVerification(u);return say('Erősítse meg az e-mail-címét (elküldtük a levelet), majd nyissa meg újra.')}
-  const st=await api('/status');next=st.next;await push;if(PU){$('nt').checked=!!st.notify;$('nt').disabled=false}busy=false;say('');tick()}catch(e){say(e.error||'Most nem tölthető be.')}});
+  const st=await within(api('/status'));next=st.next;busy=false;say('');tick();
+  push.then(()=>{if(PU){$('nt').checked=!!st.notify;$('nt').disabled=false}})}
+ catch(e){if(n<3)return setTimeout(()=>load(u,n+1),1200*n);say(e.error||'Lassú vagy megszakadt a kapcsolat.');$('again').hidden=false;$('again').onclick=()=>{say('Betöltés…');load(u)}}}
+let started;onAuthStateChanged(au,u=>{if(!u)return say('A játékhoz lépjen be a Hűségpontok oldalon.');if(started)return;started=true;points();load(u)});
 </script></body></html>
