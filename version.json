@@ -1,5 +1,5 @@
 {
-  "version": "1.0.22",
+  "version": "1.0.23",
   "released": "2026-12-23",
-  "notes": "Javítások: rendkívüli nyitvatartás az AI-ban, ablakbezárás, hűségpontok."
+  "notes": "Hírlevélpont automatikus jóváírása."
 }

@@ -14,7 +14,7 @@ main input:not([type=checkbox]),main button{box-sizing:border-box;width:100%;pad
 <script src="/content/site.js"></script><script src="/gy-content.js" defer></script>
 <script type="module">
 import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword as reg,signInWithEmailAndPassword as login,signOut,sendPasswordResetEmail as reset,GoogleAuthProvider,signInWithPopup,getAdditionalUserInfo} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword as reg,signInWithEmailAndPassword as login,signOut,sendPasswordResetEmail as reset,sendEmailVerification,GoogleAuthProvider,signInWithPopup,getAdditionalUserInfo} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,getDocs,collection,onSnapshot,query,orderBy,where,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const app=initializeApp({
@@ -59,7 +59,15 @@ $('tajd').onclick=()=>{localStorage.removeItem('gy_taj_'+au.currentUser.uid);taj
 async function tasks(u){const box=$('tasks');try{const[t,q]=await Promise.all([getDocs(collection(db,'tasks')),getDocs(query(collection(db,'requests'),where('uid','==',u.uid)))]);const st={};q.forEach(d=>st[d.data().task]=d.data().status);box.textContent=t.empty?'Jelenleg nincs feladat.':'';
  t.docs.sort((a,b)=>a.data().order-b.data().order).forEach(d=>{const x=d.data(),c=document.createElement('details'),add=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt||'';c.append(e);return e};add('summary',x.title+' · +'+x.points+' pont');
   if(/^(\/|#|https:\/\/)/.test(x.link||'')){const a=add('a',x.linkText||x.link);a.href=x.link;if(/^https:/.test(x.link)){a.target='_blank';a.rel='noopener'}}
-  if(st[d.id])add('p',st[d.id]==='done'?'Jóváírva':st[d.id]==='rejected'?'Elutasítva':'Jóváhagyásra vár');
+  if(d.id==='hirlevel'){const m=add('p',''),b=add('button','Ellenőrzés és jóváírás');b.type='button';const ref=doc(db,'members',u.uid),lg=doc(ref,'log','hirlevel');
+   getDoc(lg).then(s=>{if(s.exists()){m.textContent='Jóváírva';b.remove()}}).catch(()=>{});
+   b.onclick=async()=>{b.disabled=true;m.textContent='Ellenőrzés…';try{await u.reload();
+     if(!u.emailVerified){await sendEmailVerification(u);m.textContent='Előbb erősítse meg az e-mail-címét: elküldtük a levelet. Utána koppintson ide újra.';b.disabled=false;return}
+     await u.getIdToken(true);
+     await runTransaction(db,async t=>{const me=(await t.get(ref)).data(),n=(await t.get(d.ref)).data().points;t.update(ref,{points:me.points+n});t.set(lg,{delta:n,note:'Hírlevél-feliratkozás',at:serverTimestamp()})});
+     m.textContent='Jóváírva';b.remove()}
+    catch(e){b.disabled=false;m.textContent=e.code==='permission-denied'?'Nem találtuk a hírlevéllistán ezt a címet: '+u.email+'. Iratkozzon fel ezzel a címmel, majd próbálja újra.':'Most nem sikerült, próbálja újra később.'}}}
+  else if(st[d.id])add('p',st[d.id]==='done'?'Jóváírva':st[d.id]==='rejected'?'Elutasítva':'Jóváhagyásra vár');
   else{const i=add('input');i.placeholder=x.ask||'Megjegyzés';i.maxLength=100;add('button','Elküldöm jóváhagyásra').onclick=async()=>{if(x.ask&&!i.value.trim())return alert('Töltse ki a mezőt.');try{await setDoc(doc(db,'requests',u.uid+'_'+d.id),{uid:u.uid,task:d.id,value:i.value.trim(),status:'pending',at:serverTimestamp()});import('/push-config.js').then(async m=>m.default.url&&fetch(m.default.url,{method:'POST',body:JSON.stringify({action:'request',task:d.id,idToken:await u.getIdToken()})})).catch(()=>{});tasks(u)}catch{alert('Nem sikerült.')}}}
   box.append(c)})}catch{box.textContent='Most nem tölthető be.'}}
 $('use').onclick=()=>claim($('code').value);
