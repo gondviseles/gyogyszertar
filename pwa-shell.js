@@ -555,22 +555,6 @@ D.head.appendChild(c);
 var m=D.querySelector('meta[name="theme-color"]');if(m)m.content='#17523d';
 setTimeout(function(){dispatchEvent(new Event('resize'))},400)})();
 
-/* aloldalak: a fejléc alatt csak a tartalom görög (mint a Napi meglepetésnél), ezért az iPhone nem homályosítja el a fejlécet */
-(function(){var D=document,W=window,H=D.documentElement;
-if(!H.classList.contains('gy-hd')||/^\/(index(\.html)?)?$/.test(location.pathname))return;
-H.classList.add('gy-fix');
-var S='html.gy-hd.gy-fix:not(.pseudo-fs-lock)',c=D.createElement('style');
-c.textContent='@media screen{'+S+'{height:100%!important;overflow:hidden!important}'+
-S+' body{position:fixed!important;top:calc(108px + env(safe-area-inset-top,0px))!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding-top:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}'+
-S+' body[style*="overflow: hidden"]{overflow:hidden!important}}';
-D.head.appendChild(c);
-/* a meglévő görgetős kódok (ugrás a lap tetejére, görgetésjelző) a tartalomdobozra vonatkozzanak */
-function on(){return D.body&&!H.classList.contains('pseudo-fs-lock')}
-['scrollY','pageYOffset'].forEach(function(k){try{Object.defineProperty(W,k,{configurable:true,get:function(){return on()?D.body.scrollTop:H.scrollTop}})}catch(e){}});
-['scrollTo','scroll','scrollBy'].forEach(function(k){var old=W[k];W[k]=function(a,b){var t=on()?D.body:null;if(!t)return old.apply(W,arguments);t[k](typeof a==='object'?a:{left:a,top:b})}});
-function hook(){D.body.addEventListener('scroll',function(){W.dispatchEvent(new Event('scroll'))},{passive:true})}
-if(D.body)hook();else D.addEventListener('DOMContentLoaded',hook)})();
-
 /* fejléc-finomítások: alsó sáv lejjebb, menü, beállítások, egybeolvadó nyitókép */
 (function(){var D=document,H=D.documentElement;
 if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded'))return;
@@ -637,3 +621,36 @@ var sel='html.gy-hd:not(.gy-merge)',n=' nav:has(input[type=checkbox]:checked)::b
 c.textContent='@media(max-width:768px){'+sel+n+'{content:""!important;position:absolute!important;display:block!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:24px!important;pointer-events:none;background:'+g('#1a1a1a')+'!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'+
 sel+'.ios-pwa-glass'+n+'{background:'+g('rgba(15,15,17,.93)')+'!important}}';
 document.head.appendChild(c)})();
+
+/* Ugyanaz a felépítés, mint a Napi meglepetés oldalon (porgetes.html): teljes képernyős, álló doboz (#gy-pg), benne a fejléc,
+   alatta a külön görgő tartalom (.gy-sc). Maga az oldal nem görög, ezért az iPhone nem tesz homályos/fehér sávot a fejléc fölé.
+   A főoldalnak nincs mit görgetnie, ott csak a fejléc kerül a dobozba. */
+(function(){var D=document,W=window,H=D.documentElement;
+if(!H.classList.contains('gy-hd'))return;
+function build(){
+var B=D.body,nav=B.querySelector(':scope>nav:not(.recipe-filters):not(.pwa-pill-nav):not(.rcrumbs)');if(!nav||D.getElementById('gy-pg'))return;
+var home=!!D.getElementById('view-index'),z=getComputedStyle(nav).zIndex,pg=D.createElement('div'),c=D.createElement('style');pg.id='gy-pg';
+var P='html.gy-hd #gy-pg',F='html.gy-hd.pseudo-fs-lock #gy-pg';
+c.textContent='@media screen{'+P+'{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;pointer-events:none;z-index:'+(home?z:'auto')+'}'+
+P+'>*{pointer-events:auto}'+
+P+'>nav{position:relative!important;top:auto!important;left:auto!important;right:auto!important;flex:none;width:100%!important;transform:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:none!important}'+
+(home?'':'html.gy-hd.gy-fix{height:100%;overflow:hidden}html.gy-hd.gy-fix body{height:100%;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden}'+
+P+'>.gy-sc{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}'+
+'html.gy-hd.gy-fix body[style*="overflow: hidden"] .gy-sc{overflow:hidden}'+
+F+'{position:static;display:block;pointer-events:auto}'+F+'>.gy-sc{overflow:visible;padding:0}html.gy-hd.gy-fix.pseudo-fs-lock body{height:100%}')+'}';
+D.head.appendChild(c);
+if(home){B.insertBefore(pg,nav);pg.appendChild(nav);return}
+/* a lebegő (fixed/absolute) elemek a görgő dobozon kívülre kerülnek, különben az iPhone levágja őket */
+Array.prototype.slice.call(B.querySelectorAll('*')).forEach(function(e){if(e.parentNode!==B&&!nav.contains(e)&&getComputedStyle(e).position==='fixed')B.appendChild(e)});
+var sc=D.createElement('div');sc.className='gy-sc';
+var flow=Array.prototype.filter.call(B.children,function(e){return e!==nav&&!/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE|DIALOG)$/.test(e.tagName)&&!/fixed|absolute/.test(getComputedStyle(e).position)});
+B.insertBefore(pg,B.firstChild);pg.appendChild(nav);pg.appendChild(sc);flow.forEach(function(e){sc.appendChild(e)});
+H.classList.add('gy-fix');
+/* a meglévő görgetős kódok (ugrás a lap tetejére, görgetésjelző) a tartalomdobozra vonatkozzanak */
+function on(){return !H.classList.contains('pseudo-fs-lock')}
+['scrollY','pageYOffset'].forEach(function(k){try{Object.defineProperty(W,k,{configurable:true,get:function(){return on()?sc.scrollTop:H.scrollTop}})}catch(e){}});
+['scrollTo','scroll','scrollBy'].forEach(function(k){var old=W[k];W[k]=function(a,b){if(!on())return old.apply(W,arguments);sc[k](typeof a==='object'?a:{left:a,top:b})}});
+sc.addEventListener('scroll',function(){W.dispatchEvent(new Event('scroll'))},{passive:true});
+if(location.hash){var t=D.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+dispatchEvent(new Event('resize'))}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',build);else build()})();
