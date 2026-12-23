@@ -1,9 +1,37 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Napi meglepetés – Gondviselés Gyógyszertár</title>
-<style>body{margin:0;background:#0f2a1c;color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:calc(18px + env(safe-area-inset-top)) 16px 130px}main{max-width:430px;margin:auto}h1{font-size:34px;margin:8px 0}a{color:#bfe8c8}
-#w{position:relative;width:min(86vw,340px);margin:22px auto}#w:before{content:"";position:absolute;left:50%;top:-8px;margin-left:-13px;border:13px solid transparent;border-top:24px solid #ffd54a;z-index:1}svg{width:100%;border-radius:50%;border:8px solid #f4efdf;box-sizing:border-box;transition:transform 4.5s cubic-bezier(.12,.7,.1,1)}
-button{font:700 17px system-ui;width:100%;padding:15px;border:0;border-radius:99px;background:#ffd54a;color:#23200c}button:disabled{opacity:.5}ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}li{background:#ffffff14;border-radius:16px;padding:14px 8px}dialog{border:0;border-radius:22px;max-width:340px;white-space:pre-wrap;text-align:left}@media(prefers-reduced-motion:reduce){svg{transition:none}}</style></head>
-<body><main><a href="/husegpontok" onclick="top.location.replace(this.href);return false">‹ Hűségkártya</a><h1 id="t">Napi meglepetés</h1><p>Ingyenes, vásárlás nélkül.</p><div id="w"><svg id="s" viewBox="-100 -100 200 200" role="img" aria-label="Sorsolókerék"></svg></div>
-<p id="m" aria-live="polite">Betöltés…</p><label><input type="checkbox" id="ok"> Elfogadom a <a href="#" id="r">játékszabályzatot</a></label><p><button id="go" disabled>Pörgetek</button></p><p><label><input type="checkbox" id="nt" disabled> Szóljon, ha újra pörgethet</label><br><small id="ntm" aria-live="polite"></small></p><h2>Ezeket nyerheti</h2><ul id="l"></ul><dialog id="d" onclick="this.close()"></dialog></main>
+<meta name="theme-color" content="#0f2a1b"><style>
+html{background:#0f2a1b}body{margin:0;font:16px/1.45 system-ui,-apple-system,sans-serif;background:#f2f5ef;color:#14281c;text-align:center}
+#pg{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#pg .top{background:radial-gradient(120% 80% at 50% 55%,#2b7a52,#0f2a1b 70%);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 30px;border-radius:0 0 32px 32px}
+#pg header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;max-width:430px;margin:auto}
+#back{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px #0005;color:#0f2a1b}
+#back svg{width:22px;height:22px}
+#pg h1{font-size:21px;margin:0}#pg .sub{margin:6px 0 0;color:#cfe6d5;font-size:14px}
+#w{position:relative;width:min(88vw,360px);aspect-ratio:1;margin:30px auto 0;border-radius:50%;padding:13px;box-sizing:border-box;background:conic-gradient(#f8e3a0,#b98a25,#f8e3a0,#b98a25,#f8e3a0);box-shadow:0 18px 40px #0008}
+#w:before{content:"";position:absolute;left:50%;top:-12px;margin-left:-16px;width:32px;height:40px;background:#d9382f;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2;filter:drop-shadow(0 2px 2px #0007)}
+#s{display:block;width:100%;height:100%;border-radius:50%;background:#e9f3e6;transition:transform 4.5s cubic-bezier(.12,.7,.1,1)}
+#hub{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:4px solid #e3b341;box-sizing:border-box;box-shadow:0 3px 10px #0006}
+#hub:before,#hub:after{content:"";position:absolute;left:50%;top:50%;width:52%;height:18%;background:#1b6b2a;border-radius:2px;transform:translate(-50%,-50%)}#hub:after{transform:translate(-50%,-50%) rotate(90deg)}
+#pg .body{max-width:430px;margin:auto;padding:16px}
+#m{min-height:1.45em;font-weight:700;margin:0 0 12px}
+#go{font:700 18px system-ui,sans-serif;width:100%;padding:17px;border:0;border-radius:99px;background:#e3b341;color:#23200c;box-shadow:0 5px 0 #a87d1c}
+#go:disabled{background:#d9ded6;color:#6d776f;box-shadow:none}
+#pg .opts{margin-top:20px;background:#fff;border-radius:20px;text-align:left;padding:2px 16px}
+#pg .opts label{display:flex;gap:12px;align-items:center;padding:14px 0}#pg .opts label+label{border-top:1px solid #e6ebe4}
+#pg input{width:22px;height:22px;flex:none;accent-color:#1b6b2a;margin:0}#pg a.in{color:#1b6b2a;font-weight:700}
+#pg h2{font-size:18px;margin:26px 0 10px;text-align:left}
+#l{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#l li{background:#fff;border-radius:16px;padding:14px 10px;font-weight:600;overflow-wrap:anywhere}#l img{display:block;width:100%;border-radius:10px;margin-bottom:8px}
+#d{border:0;border-radius:22px;width:min(90vw,380px);max-height:75vh;padding:20px;text-align:left}#d::backdrop{background:#000a}#dt{white-space:pre-wrap}
+#d button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:99px;background:#1b6b2a;color:#fff;font:700 16px system-ui}
+@media(prefers-reduced-motion:reduce){#s{transition:none}}
+</style></head>
+<body><main id="pg"><div class="top"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 id="t">Napi meglepetés</h1></header><p class="sub">Ingyenes, vásárlás nélkül</p>
+<div id="w"><svg id="s" viewBox="-100 -100 200 200" role="img" aria-label="Sorsolókerék"></svg><div id="hub"></div></div></div>
+<div class="body"><p id="m" aria-live="polite">Betöltés…</p><button id="go" disabled>Pörgetek</button>
+<div class="opts"><label><input type="checkbox" id="ok"><span>Elfogadom a <a class="in" href="#" id="r">játékszabályzatot</a></span></label><label><input type="checkbox" id="nt" disabled><span>Szóljon, ha újra pörgethet<br><small id="ntm" aria-live="polite"></small></span></label></div>
+<h2>Ezeket nyerheti</h2><ul id="l"></ul></div>
+<dialog id="d"><div id="dt"></div><form method="dialog"><button>Bezárás</button></form></dialog></main>
 <script src="/pwa-shell.js" defer></script><script src="/content/site.js"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
@@ -15,12 +43,24 @@ if(top!==self)top.location.replace(location.href);
 let PU;const push=import('/huseg-push.js').then(m=>PU=m).catch(()=>{});
 $('nt').onchange=async()=>{const on=$('nt').checked;$('nt').disabled=true;try{$('ntm').textContent=await PU.setDraw(on,c.url)}catch{$('nt').checked=!on;$('ntm').textContent='Nem sikerült, próbálja újra.'}$('nt').disabled=false};
 const api=async p=>{const r=await fetch(c.url.replace(/\/$/,'')+p,{method:'POST',headers:{Authorization:'Bearer '+await au.currentUser.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({accept:c.rulesVersion})}),j=await r.json();if(!r.ok)throw j;return j};
-function draw(){const n=c.prizes.length,pt=a=>[Math.sin(a)*100,-Math.cos(a)*100].join(' ');c.prizes.forEach((p,i)=>{const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n,ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'path'),t=document.createElementNS(ns,'text');
- s.setAttribute('d',n>1?`M0 0L${pt(a)}A100 100 0 ${b-a>Math.PI?1:0} 1 ${pt(b)}Z`:'M-100 0a100 100 0 1 0 200 0a100 100 0 1 0-200 0');s.setAttribute('fill',p.type==='item'?'#ffd54a':i%2?'#2b7a52':'#e9f3e6');
- t.textContent=p.name.slice(0,14);t.setAttribute('transform',`rotate(${(i+.5)*360/n-90}) translate(92)`);t.setAttribute('text-anchor','end');t.setAttribute('font-size','8');t.setAttribute('font-weight','700');t.setAttribute('fill',p.type!=='item'&&i%2?'#fff':'#14281c');$('s').append(s,t);
- const li=document.createElement('li');if(/^data:image\/jpeg;base64,/.test(p.img||'')){const im=document.createElement('img');im.src=p.img;im.alt='';im.style.cssText='display:block;width:100%;border-radius:10px;margin-bottom:6px';li.append(im)}li.append(p.name);$('l').append(li)})}
+/* a felirat sorokra törik és addig kisebbedik, amíg a cikkelyébe befér */
+const cx=document.createElement('canvas').getContext('2d');cx.font='700 100px system-ui,-apple-system,sans-serif';
+function fit(name,n){const half=Math.sin(Math.min(Math.PI/n,1.4));
+ for(let f=11;;f-=.5){const w=s=>cx.measureText(s).width*f/100,max=66,L=[''];
+  for(let word of name.split(/\s+/)){while(w(word)>max){let k=word.length-1;while(k>1&&w(word.slice(0,k)+'-')>max)k--;L.push(word.slice(0,k)+'-');word=word.slice(k)}
+   const t=(L.at(-1)+' '+word).trim();if(w(t)<=max)L[L.length-1]=t;else L.push(word)}
+  const lines=L.filter(Boolean),wide=Math.max(...lines.map(w));
+  if(lines.length*f*1.1<=2*(93-wide)*half-2)return{f,lines};
+  if(f<=4.5){const k=Math.max(1,Math.floor((2*(93-wide)*half-2)/(f*1.1)));return{f,lines:lines.length>k?[...lines.slice(0,k-1),lines[k-1].replace(/.{1,2}$/,'…')]:lines}}}}
+function draw(){const n=c.prizes.length,ns='http://www.w3.org/2000/svg',pt=a=>[Math.sin(a)*100,-Math.cos(a)*100].join(' '),mk=(tag,at)=>{const e=document.createElementNS(ns,tag);for(const k in at)e.setAttribute(k,at[k]);return e};
+ $('s').textContent='';$('l').textContent='';
+ c.prizes.forEach((p,i)=>{const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n,odd=i%2&&!(i===n-1&&n%2),dark=p.type!=='item'&&odd;
+  $('s').append(mk('path',{d:n>1?`M0 0L${pt(a)}A100 100 0 ${b-a>Math.PI?1:0} 1 ${pt(b)}Z`:'M-100 0a100 100 0 1 0 200 0a100 100 0 1 0-200 0',fill:p.type==='item'?'#f6cf5a':odd?'#1f6b46':'#e9f3e6',stroke:'#fff','stroke-width':.8}));
+  const {f,lines}=fit(p.name,n),t=mk('text',{transform:`rotate(${(i+.5)*360/n-90}) translate(93)`,'text-anchor':'end','dominant-baseline':'central','font-size':f,'font-weight':700,'font-family':'system-ui,-apple-system,sans-serif',fill:dark?'#fff':'#14281c'});
+  lines.forEach((line,k)=>{const sp=mk('tspan',{x:0,y:(k-(lines.length-1)/2)*f*1.1});sp.textContent=line;t.append(sp)});$('s').append(t);
+  const li=document.createElement('li');if(/^data:image\/jpeg;base64,/.test(p.img||'')){const im=document.createElement('img');im.src=p.img;im.alt='';li.append(im)}li.append(p.name);$('l').append(li)})}
 function tick(){clearTimeout(timer);const left=next-Date.now();$('go').disabled=busy||left>0||!$('ok').checked;if(left>0){const s=Math.ceil(left/1000);say(`Következő pörgetés: ${s/3600|0} óra ${s/60%60|0} perc ${s%60} mp`);timer=setTimeout(tick,1000)}}
-$('ok').onchange=tick;$('r').onclick=e=>{e.preventDefault();$('d').textContent=c?.rules||'';$('d').showModal()};
+$('ok').onchange=tick;$('r').onclick=e=>{e.preventDefault();$('dt').textContent=c?.rules||'';$('d').showModal()};
 $('go').onclick=async()=>{busy=true;tick();say('Sorsolás…');try{const x=await api('/spin'),again=x.type==='respin',step=360/c.prizes.length;turn+=1800+((360-(x.slice+.5)*step-turn%360)+720)%360;$('s').style.transform=`rotate(${turn}deg)`;
   setTimeout(()=>{if(again){busy=false;next=0;say('Újrapörgetés! Pörgethet még egyszer.');return tick()}say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
  catch(e){busy=false;next=e.next||0;say(e.error||'Nincs kapcsolat, próbálja újra.');if(next)tick();else $('go').disabled=false}};

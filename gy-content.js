@@ -1235,7 +1235,7 @@ function openWin(u,title){var d=D.createElement('dialog'),head=D.createElement('
  x.onclick=function(){d.close()};d.onclose=function(){d.remove()};
  head.append(b,x);d.append(head,f);D.body.appendChild(d);f.src=u.href;d.showModal()}
 W.addEventListener('click',function(e){
- var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||a.hasAttribute('download')||a.closest('.back-btn,.pwa-pill-nav'))return;
+ var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||a.hasAttribute('download')||a.target==='_top'||a.closest('.back-btn,.pwa-pill-nav'))return;
  var raw=a.getAttribute('href'),u;try{u=new URL(raw,W.location.href)}catch(x){return}
  if(!/^https?:$/.test(u.protocol))return;
  var same=host(u.host)===host(W.location.host);
@@ -1243,7 +1243,7 @@ W.addEventListener('click',function(e){
  if(/^\/(web-gyogyszeresz|jatekok)/.test(W.location.pathname)||a.closest('#web-grid,#game-grid'))return;
  if(!D.documentElement.classList.contains('gy-app')||raw.charAt(0)==='#')return;
  if(!same||/\.pdf$/i.test(u.pathname)){a.target='_blank';a.rel='noopener';return}
- var tab=/^\/(index(\.html)?|web-gyogyszeresz(\.html)?|jatekok(\.html)?|husegpontok(\.html)?)?$/.test(u.pathname);
+ var tab=/^\/(index(\.html)?|web-gyogyszeresz(\.html)?|jatekok(\.html)?|husegpontok(\.html)?|porgetes(\.html)?)?$/.test(u.pathname);
  if(tab&&!u.hash&&!u.search)return;
  e.preventDefault();openWin(u,TITLES[u.hash.slice(1)]||a.textContent.trim().slice(0,40)||'Gondviselés')});
 function fromHash(){if(!isNl(new URL(W.location.href)))return;setTimeout(function(){var s=D.getElementById('hirlevel');if(s&&s.closest('#gy-sheet'))return;if(s&&s.offsetParent&&!D.documentElement.classList.contains('gy-app'))s.scrollIntoView({behavior:'smooth'});else W.gyNewsletter&&W.gyNewsletter()},1200)}

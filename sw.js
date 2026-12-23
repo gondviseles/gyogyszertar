@@ -3,7 +3,7 @@
 // ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
 // Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
 // ---------------------------------------------------------------------------------------------
-const VERSION = '1.0.31';
+const VERSION = '1.0.32';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
 const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
@@ -15,7 +15,7 @@ const OFFLINE_ASSET_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fo
 const APP_SHELL = [
   './', 'index.html', 'web-gyogyszeresz.html', 'receptek.html', 'tunetek-kereso.html', 'gyogyszer-labirintus.html',
   'dokumentumtar.html', 'szinezok.html', 'jatekok.html', 'blog-tortenelem.html', 'tortenelmunk-galeria.html',
-  'impresszum.html', 'adatkezeles.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
+  'impresszum.html', 'adatkezeles.html', 'porgetes.html', 'husegpontok.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
   'stats.js', 'gy-content.js', 'receptek-core.js', 'news-panel.js', 'pwa-shell.js', 'pwa-update.js', 'huseg-notif.js',
   'qrjatek.html', 'qrjatek.js', 'qrjatek.css', 'qr-gen.min.js', 'qr/index.js', 'content/site.js'
 ];

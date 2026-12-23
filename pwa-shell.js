@@ -500,7 +500,7 @@
       }
     } catch (e) {}
   }
-  function loadUpdater() { if (D.getElementById('gy-upd-js')) return; var sc = D.createElement('script'); sc.id = 'gy-upd-js'; sc.src = baseUrl + 'pwa-update.js?v=1.0.0'; sc.async = true; D.head.appendChild(sc); }
+  function loadUpdater() { if (D.getElementById('gy-upd-js')) return; var sc = D.createElement('script'); sc.id = 'gy-upd-js'; sc.src = baseUrl + 'pwa-update.js?v=1.0.32'; sc.async = true; D.head.appendChild(sc); }
   onReady(function () { start(); (W.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { warm(); loadUpdater(); }); });
 })();
 
