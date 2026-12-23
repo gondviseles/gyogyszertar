@@ -140,7 +140,7 @@ function addMenuItem(){
 addMenuItem();
 /* Hűségpontok: nincs felső menü, ezért a cím mellé kerül a fogaskerék */
 var h1=D.querySelector('h1');
-if(h1&&/husegpontok/.test(location.pathname)){var gb=D.createElement('button');gb.type='button';gb.setAttribute('aria-label','Beállítások');gb.innerHTML=GEAR;gb.style.cssText='all:unset;display:inline-flex;vertical-align:middle;margin-left:10px;padding:8px;border-radius:50%;background:#2e7d3224;cursor:pointer';var sv=gb.querySelector('svg');if(sv){sv.style.width='22px';sv.style.height='22px'}gb.onclick=openSettings;h1.appendChild(gb)}
+if(h1&&/husegpontok|porgetes/.test(location.pathname)){var gb=D.createElement('button');gb.type='button';gb.setAttribute('aria-label','Beállítások');gb.innerHTML=GEAR;gb.style.cssText='all:unset;display:inline-flex;vertical-align:middle;margin-left:10px;padding:8px;border-radius:50%;background:#2e7d3224;cursor:pointer';var sv=gb.querySelector('svg');if(sv){sv.style.width='22px';sv.style.height='22px'}gb.onclick=openSettings;h1.appendChild(gb)}
 import('/huseg-push.js').then(function(m){m.firstAsk()}).catch(function(){});
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||e.data.type!=='GY_OPEN_NOTIFS')return;if(isIndex&&window.gyOpenNotifs)window.gyOpenNotifs();else location.href='/?ertesitesek=1'});
 // a főmenü bármely másik elemére koppintva a beállítások lap bezárul

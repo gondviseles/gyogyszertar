@@ -514,11 +514,12 @@ function p2(n){return(n<10?'0':'')+n}
 function nowMins(){try{var q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;q.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}catch(e){var d=new Date();return d.getHours()*60+d.getMinutes()}}
 function endTxt(){var G=W.GY;if(!G||!G.isOpen)return'';var m=nowMins(),k=0;while(k<1440&&m<1440&&G.isOpen({mins:m})){m++;k++}return m<1440?'Eddig: '+p2(Math.floor(m/60))+':'+p2(m%60):''}
 function nextTxt(){var G=W.GY,n=G&&G.nextOpen&&G.nextOpen();return n?'Nyitás: '+(n.today?'':n.name+' ')+n.time:''}
-function up(){var d=D.getElementById('status-dot'),G=W.GY;if(!d&&!(G&&G.isOpen))return;
-var s=!d?(G.isOpen()?'open':'closed'):d.dataset.st||(/dot-open/.test(d.className)?'open':/dot-soon/.test(d.className)?'soon':/dot-(closed|exc)/.test(d.className)?'closed':'');if(!s)return;
-var l1={open:'Nyitva',soon:'Hamarosan zár',closed:'Zárva'}[s],l2=s==='closed'?nextTxt():endTxt();
+function up(){var G=W.GY;if(!(G&&G.isOpen))return;
+var m=nowMins(),s='closed',l2='';
+if(G.isOpen({mins:m})){var e=m;while(e<1440&&G.isOpen({mins:e}))e++;s=e<1440&&e-m<=30?'soon':'open';if(e<1440)l2=(s==='soon'?'Ekkor: ':'Eddig: ')+p2(Math.floor(e/60))+':'+p2(e%60)}else l2=nextTxt();
+var l1={open:'Nyitva',soon:'Hamarosan zár',closed:'Zárva'}[s];
 b.dataset.st=s;b.innerHTML=l1+(l2?'<small></small>':'');if(l2)b.lastChild.textContent=l2}
-up();setInterval(up,3000)})();
+up();setInterval(up,1000);D.addEventListener('visibilitychange',up)})();
 
 /* teljes képernyő vagy felugró ablak alatt a lebegő elemek eltűnnek */
 (function(){var D=document,H=D.documentElement;
@@ -536,7 +537,7 @@ try{if(localStorage.getItem('gy_member')==='1'&&D.documentElement.classList.cont
 
 /* egységes app-fejléc minden oldalon (a Hűségpontok kivételével): zöld, lekerekített, benne a nyitvatartás-jelző */
 (function(){var D=document,H=D.documentElement;
-if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded')||/husegpontok/i.test(location.pathname))return;
+if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded')||/husegpontok|porgetes/i.test(location.pathname))return;
 H.classList.add('gy-hd');
 var N='html.gy-hd nav:not(.recipe-filters):not(.pwa-pill-nav):not(.rcrumbs)',T='env(safe-area-inset-top,0px)',c=D.createElement('style');
 c.textContent=N+'{box-sizing:border-box!important;height:calc(108px + '+T+')!important;padding:'+T+' 16px 48px!important;background:#17523d!important;border:0!important;border-radius:0 0 24px 24px!important;box-shadow:0 6px 18px rgba(10,50,35,.18)!important}'+

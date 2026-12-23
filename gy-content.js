@@ -1175,7 +1175,10 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
   W.addEventListener('load', function () { try { replaceTexts(D.body); } catch (e) {} });
-  setInterval(function () { try { updatePhone(); updateStatus(); } catch (e) {} }, 30000);
+  var lastTick = '';
+  function tickHours(force) { var k = new Date().toTimeString().slice(0, 5); if (force !== true && k === lastTick) return; lastTick = k; try { updateStatus(); } catch (e) {} try { updatePhone(); } catch (e) {} }
+  setInterval(tickHours, 1000);
+  ['visibilitychange', 'focus', 'pageshow'].forEach(function (ev) { (ev === 'visibilitychange' ? D : W).addEventListener(ev, function () { tickHours(true); }); });
   /* A tartalomból (admin) vagy a kódból érkező belső „valami.html” hivatkozások tiszta címre cserélése (a KEEP_HTML oldalak kivételével). */
   function cleanHref(h) {
     var m = /^(?:\.\/|\/)?([A-Za-z0-9_-]+)\.html([?#].*)?$/.exec(h || '');

@@ -1,12 +1,22 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Napi meglepetés – Gondviselés Gyógyszertár</title>
-<meta name="theme-color" content="#0f2a1b"><style>
-html{background:#0f2a1b}body{margin:0;font:16px/1.45 system-ui,-apple-system,sans-serif;background:#f2f5ef;color:#14281c;text-align:center}
+<meta name="theme-color" content="#eef3ee"><style>
+html{background:#eef3ee}body{margin:0;font:16px/1.45 system-ui,-apple-system,sans-serif;background:#f2f5ef;color:#14281c;text-align:center}
 #pg{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-#pg .top{background:radial-gradient(120% 80% at 50% 55%,#2b7a52,#0f2a1b 70%);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 30px;border-radius:0 0 32px 32px}
-#pg header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;max-width:430px;margin:auto}
-#back{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px #0005;color:#0f2a1b}
-#back svg{width:22px;height:22px}
-#pg h1{font-size:21px;margin:0}#pg .sub{margin:6px 0 0;color:#cfe6d5;font-size:14px}
+#pg .top{background:radial-gradient(120% 80% at 50% 55%,#2b7a52,#0f2a1b 70%);color:#fff;padding:16px 16px 30px;border-radius:32px}
+#pg header{display:flex;align-items:center;gap:8px;max-width:430px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 12px 12px;text-align:left}
+#back{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px #0f3d1a22;color:#1b6b2a}
+#back svg{width:20px;height:20px}
+#pg h1{font-size:clamp(20px,6vw,28px);margin:0;flex:1;min-width:0;display:flex;align-items:center}
+#pp{flex:none;border:1px solid #0002;border-radius:99px;background:#fff;color:#1d2420;font:800 15px system-ui;padding:10px 14px;box-shadow:0 4px 14px #0002}
+#pg .top{max-width:430px;margin:0 auto}#t{font-size:22px;margin:0;text-align:center!important;color:#fff}
+#pg .top h2{margin:0;text-align:center}
+#pd{border:0;border-radius:28px;width:min(390px,92vw);max-height:70vh;padding:18px;text-align:left}#pd::backdrop{background:#0006}
+#pd details{border-top:1px solid #e6ebe6;padding:12px 0}#pd summary{font-weight:600}
+#pd button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:99px;background:#1b6b2a;color:#fff;font:700 16px system-ui}
+.pw-wrap{top:0!important;text-align:left;line-height:normal}.pw-wrap *{box-sizing:border-box}.pw-head{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+#l .art{display:grid;place-items:center;height:96px;margin-bottom:8px;color:#9aa29d}#l .art svg{width:52px;height:52px}
+#l .badge{width:82px;height:82px;border-radius:50%;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1b6b2a;border:4px solid #e3b341;box-sizing:border-box;color:#fff;font:800 24px/1 system-ui}#l .badge small{font-size:12px;margin-top:2px}
+#pg .sub{margin:6px 0 0;color:#cfe6d5;font-size:14px}
 #w{position:relative;width:min(88vw,360px);aspect-ratio:1;margin:30px auto 0;border-radius:50%;padding:13px;box-sizing:border-box;background:conic-gradient(#f8e3a0,#b98a25,#f8e3a0,#b98a25,#f8e3a0);box-shadow:0 18px 40px #0008}
 #w:before{content:"";position:absolute;left:50%;top:-12px;margin-left:-16px;width:32px;height:40px;background:#d9382f;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2;filter:drop-shadow(0 2px 2px #0007)}
 #s{display:block;width:100%;height:100%;border-radius:50%;background:#e9f3e6;transition:transform 4.5s cubic-bezier(.12,.7,.1,1)}
@@ -21,22 +31,23 @@ html{background:#0f2a1b}body{margin:0;font:16px/1.45 system-ui,-apple-system,san
 #pg input{width:22px;height:22px;flex:none;accent-color:#1b6b2a;margin:0}#pg a.in{color:#1b6b2a;font-weight:700}
 #pg h2{font-size:18px;margin:26px 0 10px;text-align:left}
 #l{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#l li{background:#fff;border-radius:16px;padding:14px 10px;font-weight:600;overflow-wrap:anywhere}#l img{display:block;width:100%;border-radius:10px;margin-bottom:8px}
+#l li{background:#fff;border-radius:16px;padding:14px 10px;font-weight:600;overflow-wrap:anywhere}#l img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;margin-bottom:8px}
 #d{border:0;border-radius:22px;width:min(90vw,380px);max-height:75vh;padding:20px;text-align:left}#d::backdrop{background:#000a}#dt{white-space:pre-wrap}
 #d button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:99px;background:#1b6b2a;color:#fff;font:700 16px system-ui}
 @media(prefers-reduced-motion:reduce){#s{transition:none}}
 </style></head>
-<body><main id="pg"><div class="top"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 id="t">Napi meglepetés</h1></header><p class="sub">Ingyenes, vásárlás nélkül</p>
+<body><main id="pg"><div class="top"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Hűségpontok</h1><button id="pp" type="button" hidden><span id="pt"></span> ›</button></header>
+<div class="top"><h2 id="t">Napi meglepetés</h2><p class="sub">Ingyenes, vásárlás nélkül</p>
 <div id="w"><svg id="s" viewBox="-100 -100 200 200" role="img" aria-label="Sorsolókerék"></svg><div id="hub"></div></div></div>
 <div class="body"><p id="m" aria-live="polite">Betöltés…</p><button id="go" disabled>Pörgetek</button>
 <div class="opts"><label><input type="checkbox" id="ok"><span>Elfogadom a <a class="in" href="#" id="r">játékszabályzatot</a></span></label><label><input type="checkbox" id="nt" disabled><span>Szóljon, ha újra pörgethet<br><small id="ntm" aria-live="polite"></small></span></label></div>
 <h2>Ezeket nyerheti</h2><ul id="l"></ul></div>
-<dialog id="d"><div id="dt"></div><form method="dialog"><button>Bezárás</button></form></dialog></main>
-<script src="/pwa-shell.js" defer></script><script src="/content/site.js"></script>
+<dialog id="pd"><h2>Pont történet</h2><div id="log"></div><form method="dialog"><button>Bezárás</button></form></dialog><dialog id="d"><div id="dt"></div><form method="dialog"><button>Bezárás</button></form></dialog></main>
+<script src="/pwa-shell.js" defer></script><script src="/pwa-extras.js?v=20261224" defer></script><script src="/content/site.js"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getFirestore,doc,getDoc,getDocs,collection,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o",authDomain:"gondviseles-web-admin.firebaseapp.com",projectId:"gondviseles-web-admin",appId:"1:617670756001:web:414dcd99e31d6e1b5052e0"}),au=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
 let c,next=0,busy=true,turn=0,timer;const say=t=>$('m').textContent=t;
 if(top!==self)top.location.replace(location.href);
@@ -44,6 +55,10 @@ let PU;const push=import('/huseg-push.js').then(m=>PU=m).catch(()=>{});
 $('nt').onchange=async()=>{const on=$('nt').checked;$('nt').disabled=true;try{$('ntm').textContent=await PU.setDraw(on,c.url)}catch{$('nt').checked=!on;$('ntm').textContent='Nem sikerült, próbálja újra.'}$('nt').disabled=false};
 const api=async p=>{const r=await fetch(c.url.replace(/\/$/,'')+p,{method:'POST',headers:{Authorization:'Bearer '+await au.currentUser.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({accept:c.rulesVersion})}),j=await r.json();if(!r.ok)throw j;return j};
 /* a felirat sorokra törik és addig kisebbedik, amíg a cikkelyébe befér */
+const GIFT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.500S10 2 12 7c2-5 5-4 5-2.500S15 7 12 7"/></svg>';
+/* Hűségpontok fejléce: egyenleg és pont történet */
+async function points(){try{const r=doc(db,'members',au.currentUser.uid),m=(await getDoc(r)).data();if(!m)return;$('pt').textContent=(m.points||0)+' pont';$('pp').hidden=false}catch{}}
+$('pp').onclick=async()=>{$('log').textContent='Betöltés…';$('pd').showModal();try{const s=await getDocs(query(collection(db,'members',au.currentUser.uid,'log'),orderBy('at','desc'),limit(50)));$('log').textContent=s.empty?'Még nincs pontmozgás.':'';s.forEach(h=>{const x=h.data(),el=document.createElement('details'),a=document.createElement('summary'),b=document.createElement('p');a.textContent=(x.at?.toDate().toLocaleDateString('hu-HU')||'')+' · '+(x.delta>0?'+':'')+x.delta+' pont';b.textContent=x.note;el.append(a,b);$('log').append(el)})}catch{$('log').textContent='Most nem tölthető be.'}};
 const cx=document.createElement('canvas').getContext('2d');cx.font='700 100px system-ui,-apple-system,sans-serif';
 function fit(name,n){const half=Math.sin(Math.min(Math.PI/n,1.4));
  for(let f=11;;f-=.5){const w=s=>cx.measureText(s).width*f/100,max=66,L=[''];
@@ -58,13 +73,15 @@ function draw(){const n=c.prizes.length,ns='http://www.w3.org/2000/svg',pt=a=>[M
   $('s').append(mk('path',{d:n>1?`M0 0L${pt(a)}A100 100 0 ${b-a>Math.PI?1:0} 1 ${pt(b)}Z`:'M-100 0a100 100 0 1 0 200 0a100 100 0 1 0-200 0',fill:p.type==='item'?'#f6cf5a':odd?'#1f6b46':'#e9f3e6',stroke:'#fff','stroke-width':.8}));
   const {f,lines}=fit(p.name,n),t=mk('text',{transform:`rotate(${(i+.5)*360/n-90}) translate(93)`,'text-anchor':'end','dominant-baseline':'central','font-size':f,'font-weight':700,'font-family':'system-ui,-apple-system,sans-serif',fill:dark?'#fff':'#14281c'});
   lines.forEach((line,k)=>{const sp=mk('tspan',{x:0,y:(k-(lines.length-1)/2)*f*1.1});sp.textContent=line;t.append(sp)});$('s').append(t);
-  const li=document.createElement('li');if(/^data:image\/jpeg;base64,/.test(p.img||'')){const im=document.createElement('img');im.src=p.img;im.alt='';li.append(im)}li.append(p.name);$('l').append(li)})}
+  const li=document.createElement('li');if(/^data:image\/jpeg;base64,/.test(p.img||'')){const im=document.createElement('img');im.src=p.img;im.alt='';li.append(im)}else{const art=document.createElement('div');art.className='art';
+   if(p.type==='points'){const bd=document.createElement('div'),u=document.createElement('small');bd.className='badge';bd.textContent=+p.value||0;u.textContent='pont';bd.append(u);art.append(bd)}else art.innerHTML=GIFT;li.append(art)}li.append(p.name);$('l').append(li)})}
 function tick(){clearTimeout(timer);const left=next-Date.now();$('go').disabled=busy||left>0||!$('ok').checked;if(left>0){const s=Math.ceil(left/1000);say(`Következő pörgetés: ${s/3600|0} óra ${s/60%60|0} perc ${s%60} mp`);timer=setTimeout(tick,1000)}}
 $('ok').onchange=tick;$('r').onclick=e=>{e.preventDefault();$('dt').textContent=c?.rules||'';$('d').showModal()};
 $('go').onclick=async()=>{busy=true;tick();say('Sorsolás…');try{const x=await api('/spin'),again=x.type==='respin',step=360/c.prizes.length;turn+=1800+((360-(x.slice+.5)*step-turn%360)+720)%360;$('s').style.transform=`rotate(${turn}deg)`;
-  setTimeout(()=>{if(again){busy=false;next=0;say('Újrapörgetés! Pörgethet még egyszer.');return tick()}say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
+  setTimeout(()=>{points();if(again){busy=false;next=0;say('Újrapörgetés! Pörgethet még egyszer.');return tick()}say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
  catch(e){busy=false;next=e.next||0;say(e.error||'Nincs kapcsolat, próbálja újra.');if(next)tick();else $('go').disabled=false}};
 onAuthStateChanged(au,async u=>{if(c)return;if(!u)return say('A játékhoz lépjen be a Hűségpontok oldalon.');
+ points();
  try{c=(await getDoc(doc(db,'draw','config'))).data();if(!c||c.mode==='off'||(c.mode==='timed'&&(Date.now()<c.from||Date.now()>c.to)))return say('A játék most nem elérhető.');$('t').textContent=c.title;draw();
   if(!u.emailVerified){await sendEmailVerification(u);return say('Erősítse meg az e-mail-címét (elküldtük a levelet), majd nyissa meg újra.')}
   const st=await api('/status');next=st.next;await push;if(PU){$('nt').checked=!!st.notify;$('nt').disabled=false}busy=false;say('');tick()}catch(e){say(e.error||'Most nem tölthető be.')}});
