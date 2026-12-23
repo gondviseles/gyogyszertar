@@ -1206,7 +1206,7 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
     if (!S && !F) return;
     if (D.readyState !== 'loading' || D.body || D.getElementById('gy-shell-js')) return;       // csak amíg az oldal <head>-je épül
     var cs = D.currentScript, base = cs && cs.src ? cs.src.replace(/gy-content\.js.*$/, '') : '/';
-    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.0"><\/script>');
+    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.36"><\/script>');
   } catch (e) {}
 })();
 

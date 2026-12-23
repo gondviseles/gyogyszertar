@@ -39,7 +39,7 @@
       ticking = false;
       var y = W.pageYOffset || D.documentElement.scrollTop || 0;
       if (nav) {
-        var max = Math.max(1, D.documentElement.scrollHeight - W.innerHeight);
+        var max = Math.max(1, D.documentElement.scrollHeight - W.innerHeight, D.body.scrollHeight - D.body.clientHeight);
         nav.style.setProperty('--sp', Math.min(1, y / max).toFixed(4));
         if (y > 8) nav.classList.add('dg-scrolled'); else nav.classList.remove('dg-scrolled');
       }

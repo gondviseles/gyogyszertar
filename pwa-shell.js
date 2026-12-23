@@ -555,6 +555,22 @@ D.head.appendChild(c);
 var m=D.querySelector('meta[name="theme-color"]');if(m)m.content='#17523d';
 setTimeout(function(){dispatchEvent(new Event('resize'))},400)})();
 
+/* aloldalak: a fejléc alatt csak a tartalom görög (mint a Napi meglepetésnél), ezért az iPhone nem homályosítja el a fejlécet */
+(function(){var D=document,W=window,H=D.documentElement;
+if(!H.classList.contains('gy-hd')||/^\/(index(\.html)?)?$/.test(location.pathname))return;
+H.classList.add('gy-fix');
+var S='html.gy-hd.gy-fix:not(.pseudo-fs-lock)',c=D.createElement('style');
+c.textContent='@media screen{'+S+'{height:100%!important;overflow:hidden!important}'+
+S+' body{position:fixed!important;top:calc(108px + env(safe-area-inset-top,0px))!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding-top:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}'+
+S+' body[style*="overflow: hidden"]{overflow:hidden!important}}';
+D.head.appendChild(c);
+/* a meglévő görgetős kódok (ugrás a lap tetejére, görgetésjelző) a tartalomdobozra vonatkozzanak */
+function on(){return D.body&&!H.classList.contains('pseudo-fs-lock')}
+['scrollY','pageYOffset'].forEach(function(k){try{Object.defineProperty(W,k,{configurable:true,get:function(){return on()?D.body.scrollTop:H.scrollTop}})}catch(e){}});
+['scrollTo','scroll','scrollBy'].forEach(function(k){var old=W[k];W[k]=function(a,b){var t=on()?D.body:null;if(!t)return old.apply(W,arguments);t[k](typeof a==='object'?a:{left:a,top:b})}});
+function hook(){D.body.addEventListener('scroll',function(){W.dispatchEvent(new Event('scroll'))},{passive:true})}
+if(D.body)hook();else D.addEventListener('DOMContentLoaded',hook)})();
+
 /* fejléc-finomítások: alsó sáv lejjebb, menü, beállítások, egybeolvadó nyitókép */
 (function(){var D=document,H=D.documentElement;
 if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded'))return;

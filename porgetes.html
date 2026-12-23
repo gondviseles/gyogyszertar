@@ -57,7 +57,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,onAuthStateChanged,sendEmailVerification} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,getDocs,collection,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o",authDomain:"gondviseles-web-admin.firebaseapp.com",projectId:"gondviseles-web-admin",appId:"1:617670756001:web:414dcd99e31d6e1b5052e0"}),au=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
-let c,next=0,busy=true,turn=0,timer;const say=t=>$('m').textContent=t;
+let c,next=0,extra=0,busy=true,turn=0,timer;const say=t=>$('m').textContent=t;
 if(top!==self)top.location.replace(location.href);
 let PU;const push=import('/huseg-push.js').then(m=>PU=m).catch(()=>{});
 $('nt').onchange=async()=>{const on=$('nt').checked;$('nt').disabled=true;try{$('ntm').textContent=await PU.setDraw(on,c.url)}catch{$('nt').checked=!on;$('ntm').textContent='Nem sikerült, próbálja újra.'}$('nt').disabled=false};
@@ -83,10 +83,10 @@ function draw(){const n=c.prizes.length,ns='http://www.w3.org/2000/svg',pt=a=>[M
   lines.forEach((line,k)=>{const sp=mk('tspan',{x:0,y:(k-(lines.length-1)/2)*f*1.1});sp.textContent=line;t.append(sp)});$('s').append(t);
   const li=document.createElement('li');if(/^data:image\/jpeg;base64,/.test(p.img||'')){const im=document.createElement('img');im.src=p.img;im.alt='';li.append(im)}else{const art=document.createElement('div');art.className='art';
    if(p.type==='points'){const bd=document.createElement('div'),u=document.createElement('small');bd.className='badge';bd.textContent=+p.value||0;u.textContent='pont';bd.append(u);art.append(bd)}else art.innerHTML=GIFT;li.append(art)}li.append(p.name);$('l').append(li)})}
-function tick(){clearTimeout(timer);const left=next-Date.now();$('go').disabled=busy||left>0||!$('ok').checked;if(left>0){const s=Math.ceil(left/1000);say(`Következő pörgetés: ${s/3600|0} óra ${s/60%60|0} perc ${s%60} mp`);timer=setTimeout(tick,1000)}}
+function tick(){clearTimeout(timer);const left=next-Date.now();$('go').disabled=busy||(left>0&&!extra)||!$('ok').checked;if(extra>0&&left>0){say(`Extra pörgetése van: ${extra} db`);timer=setTimeout(tick,Math.min(left,3e7))}else if(left>0){const s=Math.ceil(left/1000);say(`Következő pörgetés: ${s/3600|0} óra ${s/60%60|0} perc ${s%60} mp`);timer=setTimeout(tick,1000)}}
 $('ok').onchange=tick;$('r').onclick=e=>{e.preventDefault();$('dt').textContent=c?.rules||'';$('d').showModal()};
 $('go').onclick=async()=>{busy=true;tick();say('Sorsolás…');try{const x=await api('/spin'),again=x.type==='respin',step=360/c.prizes.length;turn+=1800+((360-(x.slice+.5)*step-turn%360)+720)%360;$('s').style.transform=`rotate(${turn}deg)`;
-  setTimeout(()=>{points();if(again){busy=false;next=0;say('Újrapörgetés! Pörgethet még egyszer.');return tick()}say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
+  setTimeout(()=>{points();extra=x.extra||0;if(again){busy=false;next=x.next;say('Újrapörgetés! Pörgethet még egyszer.');return tick()}say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
  catch(e){busy=false;next=e.next||0;say(e.error||'Nincs kapcsolat, próbálja újra.');if(next)tick();else $('go').disabled=false}};
 try{const old=JSON.parse(localStorage.getItem('gy_draw'));if(old?.prizes&&old.mode!=='off'){c=old;$('t').textContent=c.title;draw()}}catch{}
 const within=(p,ms=9000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('idő')),ms))]);
@@ -95,7 +95,7 @@ async function load(u,n=1){$('again').hidden=true;
   if(!d||d.mode==='off'||(d.mode==='timed'&&(Date.now()<d.from||Date.now()>d.to))){busy=true;$('go').disabled=true;return say('A játék most nem elérhető.')}
   c=d;try{localStorage.setItem('gy_draw',JSON.stringify(d))}catch{}$('t').textContent=c.title;draw();
   if(!u.emailVerified){await sendEmailVerification(u);return say('Erősítse meg az e-mail-címét (elküldtük a levelet), majd nyissa meg újra.')}
-  const st=await within(api('/status'));next=st.next;busy=false;say('');tick();
+  const st=await within(api('/status'));next=st.next;extra=st.extra||0;busy=false;say('');tick();
   push.then(()=>{if(PU){$('nt').checked=!!st.notify;$('nt').disabled=false}})}
  catch(e){if(n<3)return setTimeout(()=>load(u,n+1),1200*n);say(e.error||'Lassú vagy megszakadt a kapcsolat.');$('again').hidden=false;$('again').onclick=()=>{say('Betöltés…');load(u)}}}
 let started;onAuthStateChanged(au,u=>{if(!u)return say('A játékhoz lépjen be a Hűségpontok oldalon.');if(started)return;started=true;points();load(u)});
