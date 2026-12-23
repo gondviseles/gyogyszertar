@@ -1267,3 +1267,10 @@ document.head.appendChild(s)})();
   c.textContent = 'html body nav#recipe-filters{position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;max-width:560px;margin:18px auto 0!important;padding:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;z-index:auto!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px}html body nav#recipe-filters::after{display:none!important}';
   document.head.appendChild(c);
 })();
+
+/* alkalmazás: a játékok ikonjai a receptekéhez hasonló, teli színes hátteret kapnak (kártyánként a kártya színe) */
+(function () {
+  var c = document.createElement('style');
+  c.textContent = 'html.gy-app #view-jatekok .card .icon{background:var(--ac,#2E7D32)!important;color:#fff!important}';
+  document.head.appendChild(c);
+})();
