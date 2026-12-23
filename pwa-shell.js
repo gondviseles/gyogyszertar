@@ -22,6 +22,14 @@
   try { embedded = W.top !== W.self && !qs('gyapp') && W.parent.document.documentElement.classList.contains('gy-app'); } catch (e) {}
   H.classList.add('gy-app');
   if (embedded) H.classList.add('gy-embedded');
+  /* betöltés közben: a fejléc helye és az alsó sáv már a végleges, a félkész tartalom nem látszik */
+  if (!embedded) {
+    H.classList.add('gy-boot');
+    var hh = /husegpontok|porgetes/i.test(W.location.pathname) ? 72 : 108, boot = D.createElement('style');
+    boot.textContent = 'html.gy-boot{background:linear-gradient(#17523d calc(' + hh + 'px + env(safe-area-inset-top,0px)),#f4f7f4 0) fixed!important;min-height:100%}html.gy-boot body{visibility:hidden}html.gy-boot #gy-tabbar{visibility:visible}';
+    D.head.appendChild(boot);
+    W.setTimeout(function () { H.classList.remove('gy-boot'); }, 900);   // biztonsági határidő
+  }
 
   var reduce = false; try { reduce = W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var iOS = /iPhone|iPad|iPod/.test(W.navigator.userAgent) || (W.navigator.platform === 'MacIntel' && W.navigator.maxTouchPoints > 1);
@@ -39,18 +47,14 @@
     '#gy-tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:68px;z-index:98500;display:flex;align-items:stretch;box-sizing:border-box;padding:5px;border-radius:999px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px -8px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(0,0,0,.06);touch-action:manipulation}',
     '#gy-tabbar .gy-lens{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:rgba(60,70,64,.13);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(0,0,0,.05);opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.22,.9,.3,1.12),width .38s cubic-bezier(.22,.9,.3,1.12),opacity .2s}',
     '#gy-tabbar .gy-lens.on{opacity:1}',
-    '#gy-tabbar{view-transition-name:gy-tabbar;touch-action:none;-webkit-user-select:none;user-select:none}',
+    '#gy-tabbar{touch-action:none;-webkit-user-select:none;user-select:none}',
     '#gy-tabbar .gy-lens{transform-origin:50% 50%;will-change:transform}',
     '#gy-tabbar .gy-lens.grab{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px) saturate(200%);backdrop-filter:blur(8px) saturate(200%);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 26px -6px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,1),inset 0 -2px 4px rgba(0,0,0,.08);transition:transform .16s cubic-bezier(.2,.8,.3,1),width .2s,opacity .2s}',
     '#gy-tabbar a.gy-tab.pv{color:#1b6b2a}',
     /* lapváltás: a sáv egy helyben marad, a tartalom gyorsan átúszik */
-    '@view-transition{navigation:auto}',
-    '::view-transition-group(gy-tabbar){animation-duration:0s}',
-    '::view-transition-old(gy-tabbar){display:none}',
-    '::view-transition-new(gy-tabbar){animation:none}',
-    '::view-transition-old(root){display:none}',
-    '::view-transition-new(root){animation:none}',
-    '@keyframes gyVtOut{to{opacity:0}}@keyframes gyVtIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}',
+    /* lapváltás: nincs átúszás és belépő animáció, a kész oldal egyszerre jelenik meg */
+    'html.gy-app .card,html.gy-app .gy-dr,html.gy-app #gy-cabinet{animation:none!important}',
+    'html.gy-app .rv{opacity:1!important;transform:none!important;transition:none!important}',
     /* receptek: a kategória-gombok <nav> elemben vannak, arra az oldal fejléc-stílusa nem vonatkozhat */
     'html nav.recipe-filters{position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;max-width:560px;margin:18px auto 0!important;padding:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;z-index:auto!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px}',
     'html nav.recipe-filters::after{display:none!important}',
@@ -232,7 +236,8 @@
     }
     moveLens(k);                                              // a jelölés átcsúszik a kiválasztott fülre,
     clearTimeout(navTimer);
-    navTimer = setTimeout(function () { W.location.href = a.href; }, reduce ? 0 : 190);   // és csak utána vált az oldal
+    try { W.navigator.serviceWorker.controller.postMessage({ type: 'GY_FAST', path: new URL(a.href).pathname }); } catch (e) {}   // fülváltás: azonnal a gyorsítótárból
+    navTimer = setTimeout(function () { W.location.href = a.href; }, reduce ? 0 : 120);   // és csak utána vált az oldal
   }
   bar.addEventListener('pointerdown', function (e) {
     if (e.button > 0) return;
@@ -654,3 +659,7 @@ sc.addEventListener('scroll',function(){W.dispatchEvent(new Event('scroll'))},{p
 if(location.hash){var t=D.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
 dispatchEvent(new Event('resize'))}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',build);else build()})();
+
+/* a betöltő takarás levétele: a fenti átrendezések UTÁN (ezért áll a fájl végén) */
+(function(){var D=document,H=D.documentElement;function ok(){requestAnimationFrame(function(){H.classList.remove('gy-boot')})}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',ok);else ok()})();

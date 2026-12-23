@@ -3,7 +3,7 @@
 // ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
 // Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
 // ---------------------------------------------------------------------------------------------
-const VERSION = '1.0.38';
+const VERSION = '1.0.39';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
 const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
@@ -54,6 +54,7 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('message', function (event) {
   const d = event.data || {};
   if (d.type === 'SKIP_WAITING') { self.skipWaiting(); return; }
+  if (d.type === 'GY_FAST' && d.path) { fastNav[d.path] = Date.now(); }
   if (d.type === 'GET_VERSION' && event.ports && event.ports[0]) { event.ports[0].postMessage({ version: VERSION }); }
 });
 
@@ -73,6 +74,15 @@ function offlineFallback(reqUrl) {
     const f = reqUrl.pathname.replace(/^.*\//, '');
     const alt = /^\/receptek\//.test(reqUrl.pathname) ? 'receptek.html' : (f === '' ? 'index.html' : (/\.[A-Za-z0-9]+$/.test(f) ? '' : f + '.html'));
     return (alt ? caches.match(alt) : Promise.resolve(null)).then(function (c2) { return c2 || caches.match('index.html'); });
+  });
+}
+
+/* Az app alsó sávjáról indított lapváltás: a tárolt oldal azonnal megy, a friss változat a háttérben töltődik le. */
+const fastNav = {};
+function storedPage(path) {
+  return caches.open(CACHE_NAME).then(function (c) {
+    const names = path === '/' ? ['/', 'index.html'] : [path, path.replace(/^\//, '') + '.html'];
+    return c.match(names[0]).then(function (hit) { return hit || c.match(names[1]); });
   });
 }
 
@@ -117,6 +127,11 @@ self.addEventListener('fetch', function (event) {
         putCopy(req, r);
         return r;
       })();
+      if (Date.now() - (fastNav[url.pathname] || 0) < 5000) {
+        delete fastNav[url.pathname];
+        const stored = await storedPage(url.pathname);
+        if (stored && !stored.redirected) { net.catch(function () {}); return stored; }
+      }
       const timeout = new Promise(function (res) { setTimeout(function () { res(null); }, NAV_TIMEOUT_MS); });
       try {
         const first = await Promise.race([net.then(function (r) { return { r: r }; }), timeout.then(function () { return { r: null }; })]);

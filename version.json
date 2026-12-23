@@ -1,5 +1,5 @@
 {
-  "version": "1.0.38",
+  "version": "1.0.39",
   "released": "2026-12-23",
-  "notes": "Napi meglepetés: adatbázis-hiba javítása, szabályzat-elfogadás megjegyzése."
+  "notes": "Simább fülváltás, egységes fejléc betöltés közben, szerencsekerék javítása iPhone-on."
 }
