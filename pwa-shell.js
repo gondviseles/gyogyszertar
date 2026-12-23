@@ -663,3 +663,10 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',build);else bu
 /* a betöltő takarás levétele: a fenti átrendezések UTÁN (ezért áll a fájl végén) */
 (function(){var D=document,H=D.documentElement;function ok(){requestAnimationFrame(function(){H.classList.remove('gy-boot')})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',ok);else ok()})();
+
+/* a főoldalon belüli játék-nézetek (kvíz, napi kihívás, gyógynövény) fejléce egybeolvad a felső sávval, mint a többi oldalon */
+(function(){var D=document,H=D.documentElement;if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded'))return;
+var c=D.createElement('style'),P='html.gy-hd:not(.gy-home)';
+c.textContent=P+':has(#view-index):has(.page-view.active header.top) nav:not(.recipe-filters):not(.pwa-pill-nav):not(.rcrumbs){border-radius:0!important;box-shadow:none!important}'+
+P+' .page-view.active header.top{background:linear-gradient(180deg,#17523d 0,#1f4d55 45%,#355a80 100%)!important;border-radius:0 0 28px 28px!important}';
+D.head.appendChild(c)})();

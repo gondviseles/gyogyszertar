@@ -1,6 +1,6 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Napi meglepetés – Gondviselés Gyógyszertár</title>
 <meta name="theme-color" content="#17523d">
-<script src="/pwa-shell.js?v=1.0.39"></script><style>
+<script src="/pwa-shell.js?v=1.0.40"></script><style>
 html{background:#eef3ee}body{margin:0;font:16px/1.45 system-ui,-apple-system,sans-serif;background:#f2f5ef;color:#14281c;text-align:center}
 #pg{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 #pg .top{background:radial-gradient(120% 80% at 50% 55%,#2b7a52,#0f2a1b 70%);color:#fff;padding:16px 16px 30px;border-radius:32px}
@@ -43,6 +43,7 @@ html,body{height:100%;overflow:hidden}
 #pg h1{font-size:clamp(19px,5.4vw,24px);white-space:nowrap}#pg h1 button{flex:none;color:#fff;background:#ffffff26!important}
 .sc{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 10px calc(120px + env(safe-area-inset-bottom,0px))}
 #again{display:block;margin:0 auto 12px;padding:10px 22px;border:0;border-radius:99px;background:#1b6b2a;color:#fff;font:700 15px system-ui}#again[hidden]{display:none}
+#pg header{position:relative;z-index:3}.sc{margin-top:-28px;padding-top:40px!important}
 #pd>div{padding:0}#pd h2{margin:4px 0 10px;text-align:left;font-size:22px}#pd button{float:right;width:34px;height:34px;margin:0;padding:0}
 </style></head>
 <body><main id="pg"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Hűségpontok</h1><button id="pp" type="button" hidden><span id="pt"></span> ›</button></header>

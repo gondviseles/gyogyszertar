@@ -1,5 +1,5 @@
 {
-  "version": "1.0.39",
-  "released": "2026-12-23",
-  "notes": "Simább fülváltás, egységes fejléc betöltés közben, szerencsekerék javítása iPhone-on."
+  "version": "1.0.40",
+  "released": "2026-12-24",
+  "notes": "Lapozható hűségajánlatok, egységes fejléc a játékoknál, aloldalak az alkalmazáson belül nyílnak."
 }
