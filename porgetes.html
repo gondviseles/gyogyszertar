@@ -18,8 +18,8 @@ function draw(){const n=c.prizes.length,pt=a=>[Math.sin(a)*100,-Math.cos(a)*100]
  const li=document.createElement('li');li.textContent=p.name;$('l').append(li)})}
 function tick(){clearTimeout(timer);const left=next-Date.now();$('go').disabled=busy||left>0||!$('ok').checked;if(left>0){const s=Math.ceil(left/1000);say(`Következő pörgetés: ${s/3600|0} óra ${s/60%60|0} perc ${s%60} mp`);timer=setTimeout(tick,1000)}}
 $('ok').onchange=tick;$('r').onclick=e=>{e.preventDefault();$('d').textContent=c?.rules||'';$('d').showModal()};
-$('go').onclick=async()=>{busy=true;tick();say('Sorsolás…');try{const x=await api('/spin'),step=360/c.prizes.length;turn+=1800+((360-(x.slice+.5)*step-turn%360)+720)%360;$('s').style.transform=`rotate(${turn}deg)`;
-  setTimeout(()=>{say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
+$('go').onclick=async()=>{busy=true;tick();say('Sorsolás…');try{const x=await api('/spin'),again=x.type==='respin',step=360/c.prizes.length;turn+=1800+((360-(x.slice+.5)*step-turn%360)+720)%360;$('s').style.transform=`rotate(${turn}deg)`;
+  setTimeout(()=>{if(again){busy=false;next=0;say('Újrapörgetés! Pörgethet még egyszer.');return tick()}say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
  catch(e){busy=false;next=e.next||0;say(e.error||'Nincs kapcsolat, próbálja újra.');if(next)tick();else $('go').disabled=false}};
 onAuthStateChanged(au,async u=>{if(c)return;if(!u)return say('A játékhoz lépjen be a Hűségpontok oldalon.');
  try{c=(await getDoc(doc(db,'draw','config'))).data();if(!c||c.mode==='off'||(c.mode==='timed'&&(Date.now()<c.from||Date.now()>c.to)))return say('A játék most nem elérhető.');$('t').textContent=c.title;draw();
