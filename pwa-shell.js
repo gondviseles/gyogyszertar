@@ -52,8 +52,8 @@
     '::view-transition-new(root){animation:gyVtIn .2s ease both}',
     '@keyframes gyVtOut{to{opacity:0}}@keyframes gyVtIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}',
     /* receptek: a kategória-gombok <nav> elemben vannak, arra az oldal fejléc-stílusa nem vonatkozhat */
-    'html.gy-app nav.recipe-filters{position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;max-width:560px;margin:18px auto 0!important;padding:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;z-index:auto!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px}',
-    'html.gy-app nav.recipe-filters::after{display:none!important}',
+    'html nav.recipe-filters{position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;max-width:560px;margin:18px auto 0!important;padding:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;z-index:auto!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px}',
+    'html nav.recipe-filters::after{display:none!important}',
     '#gy-tabbar a.gy-tab{position:relative;z-index:1;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 1px;border-radius:999px;color:#1d2420;text-decoration:none;font:600 10px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;letter-spacing:-.1px;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:color .25s,transform .25s}',
     '#gy-tabbar a.gy-tab:active{transform:scale(.94)}',
     '#gy-tabbar a.gy-tab.on{color:#1b6b2a}',
@@ -572,11 +572,19 @@ P+' .pw-back{background:#ffffff2e!important;color:#fff!important}'+P+' .pw-title
 'html.gy-app:has(.pw-wrap.on) body .quick-phone.quick-phone.quick-phone{display:none!important}'+
 '@media(max-width:768px){html.gy-hd nav .nav-links{justify-content:space-evenly!important;padding:6px 0 var(--gy-bot,100px)!important}html.gy-hd nav .nav-links li,html.gy-hd nav .nav-links li.pwa-settings-li{margin:0!important;padding:0!important;border:0!important}'+
 'html.gy-hd nav .nav-links li:not(.pwa-menu-li) a{padding:4px 0!important;font-size:clamp(.95rem,2.4vh,1.2rem)!important}}'+
-'html.gy-app body #gyai{top:calc(var(--gy-top,108px) + 8px)!important;bottom:max(var(--gy-bot,92px),calc(var(--gy-kb,0px) + 8px))!important;height:auto!important;max-height:none!important;left:8px!important;right:8px!important;width:auto!important;max-width:520px;margin:0 auto}'+
+'html.gy-app body #gyai{top:calc(var(--gy-top,108px) + 8px)!important;bottom:var(--gy-bot,92px)!important;height:auto!important;max-height:none!important;left:8px!important;right:8px!important;width:auto!important;max-width:520px;margin:0 auto}'+
 '#gy-np{position:fixed;left:10px;right:10px;top:calc(var(--gy-top,70px) + 6px);z-index:98800;max-height:65vh;overflow:auto;padding:12px 16px;border-radius:24px;background:#eef1ef;color:#1d2420;box-shadow:0 16px 40px #0004;font:15px system-ui}'+
 '#gy-np .s{background:#fff;border-radius:16px;padding:12px;margin-top:8px;white-space:pre-line}#gy-np .s b{display:block}';
 D.head.appendChild(c);
-var vv=W.visualViewport;if(vv)vv.addEventListener('resize',function(){var k=W.innerHeight-vv.height-vv.offsetTop;H.style.setProperty('--gy-kb',(k>120?k:0)+'px')});
+/* billentyűzet az AI-ablakban: a háttér nem mozdul, az ablak a látható területhez igazodik */
+var vv=W.visualViewport,kbY=null,k=D.createElement('style');
+k.textContent='html.gy-app.gy-kbd body #gyai{top:calc(var(--gy-vt,0px) + '+T+' + 6px)!important;height:calc(var(--gy-vh,100vh) - '+T+' - 12px)!important;bottom:auto!important}html.gy-kbd #gy-tabbar{display:none!important}';
+D.head.appendChild(k);
+function fit(){if(kbY===null||!vv)return;H.style.setProperty('--gy-vt',vv.offsetTop+'px');H.style.setProperty('--gy-vh',vv.height+'px')}
+function field(e){return e&&e.matches&&e.matches('#gyai input,#gyai textarea')}
+D.addEventListener('focusin',function(e){if(!vv||!field(e.target)||kbY!==null)return;kbY=W.scrollY;var b=D.body.style;b.position='fixed';b.top=-kbY+'px';b.left='0';b.right='0';H.classList.add('gy-kbd');fit()});
+D.addEventListener('focusout',function(){setTimeout(function(){if(kbY===null||field(D.activeElement))return;var y=kbY,b=D.body.style;kbY=null;b.position=b.top=b.left=b.right='';H.classList.remove('gy-kbd');W.scrollTo({top:y,behavior:'instant'})},250)});
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
 
 /* az adminban megadott rendszerüzenetek az értesítések között */
 function hash(x){return String(x.id)+'-'+(x.ver||1)}
@@ -597,3 +605,11 @@ if(D.readyState==='complete')start();else W.addEventListener('load',start)})();
 
 /* a menü Beállítások gombja tágasabb */
 (function(){var c=document.createElement('style');c.textContent='@media(max-width:768px){html.gy-hd nav .nav-links li.pwa-settings-li a#pwa-settings-btn{padding:13px 34px!important;gap:10px}}';document.head.appendChild(c)})();
+
+/* nyitott menünél a szürke háttér a fejléc lekerekített sarkai alatt is folytatódik */
+(function(){var H=document.documentElement;if(!H.classList.contains('gy-app'))return;var c=document.createElement('style');
+function g(col){return 'radial-gradient(circle at 100% 0,transparent 23.5px,'+col+' 24px) left bottom/24px 24px no-repeat,radial-gradient(circle at 0 0,transparent 23.5px,'+col+' 24px) right bottom/24px 24px no-repeat'}
+var sel='html.gy-hd:not(.gy-merge)',n=' nav:has(input[type=checkbox]:checked)::before';
+c.textContent='@media(max-width:768px){'+sel+n+'{content:""!important;position:absolute!important;display:block!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:24px!important;pointer-events:none;background:'+g('#1a1a1a')+'!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'+
+sel+'.ios-pwa-glass'+n+'{background:'+g('rgba(15,15,17,.93)')+'!important}}';
+document.head.appendChild(c)})();

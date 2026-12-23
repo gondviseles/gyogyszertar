@@ -1260,3 +1260,10 @@ c+'>p{grid-column:2!important;margin:0!important;font-size:12px!important;line-h
 c+'>:is(.card-link,.arrow){grid-column:3!important;grid-row:1/span 2!important;font-size:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important}'+
 c+'>:is(.card-link,.arrow) svg{width:16px!important;height:16px!important;font-size:16px}}';
 document.head.appendChild(s)})();
+
+/* receptek: a kategória-gombok <nav> elemben vannak, az oldal fejléc-stílusa nem vonatkozhat rá (weboldalon és alkalmazásban is) */
+(function () {
+  var c = document.createElement('style');
+  c.textContent = 'html body nav#recipe-filters{position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;max-width:560px;margin:18px auto 0!important;padding:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;z-index:auto!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px}html body nav#recipe-filters::after{display:none!important}';
+  document.head.appendChild(c);
+})();
