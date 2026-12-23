@@ -1,6 +1,6 @@
 import {getApps,initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getFirestore,doc,setDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import cfg from './push-config.js';
 const base=getApps().find(a=>a.name==='[DEFAULT]')||initializeApp({apiKey:'AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o',authDomain:'gondviseles-web-admin.firebaseapp.com',projectId:'gondviseles-web-admin',appId:'1:617670756001:web:414dcd99e31d6e1b5052e0'});
 const au=getAuth(base),db=getFirestore(base);
@@ -42,4 +42,27 @@ export async function firstAsk(){if(!supported()||!cfg.vapidKey||!cfg.url)return
 onAuthStateChanged(au,async u=>{await R;if(!ready?.ok)return;
  if(!u){if(localStorage.getItem(KEY)){localStorage.removeItem(KEY);ready.m.deleteToken(ready.m.getMessaging(app)).catch(()=>{})}return}
  if(localStorage.getItem(KEY)===u.uid)localStorage.setItem(WANT,'1');
- if(isOn())subscribe().catch(()=>{})});
+ if(isOn())subscribe().catch(()=>{});
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)askDraw().catch(()=>{})});
+
+/* Napi meglepetés: értesítés, ha újra lehet pörgetni (appban és – ha az eszköz tudja – telefonon is). */
+export async function setDraw(on,url){
+ /* az engedélykérés közvetlenül a koppintásból indul (iOS ezt megköveteli) */
+ const perm=on&&supported()?await Notification.requestPermission():'';
+ const r=await fetch(url.replace(/\/$/,'')+'/notify',{method:'POST',headers:{Authorization:'Bearer '+await au.currentUser.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({on})});
+ if(!r.ok)throw new Error('notify');
+ if(!on)return 'Értesítés kikapcsolva.';
+ if(perm==='granted'){try{localStorage.setItem(WANT,'1');await R;await subscribe();return 'Appban és telefonon is szólunk.'}catch{}}
+ return 'Az appban szólunk. A telefonos értesítés ezen az eszközön nincs bekapcsolva.'}
+/* Egyszer kérdez; ha a kerék rejtett volt és újra elérhető, ismét megkérdezi. */
+async function askDraw(){
+ const c=(await getDoc(doc(db,'draw','config'))).data(),on=c&&c.url&&(c.mode==='permanent'||c.mode==='timed'&&Date.now()>=c.from&&Date.now()<=c.to);
+ if(!on)return localStorage.removeItem('gy_draw_asked');
+ if(localStorage.getItem('gy_draw_asked'))return;
+ while(document.querySelector('dialog[open]'))await new Promise(r=>setTimeout(r,2000));
+ const d=document.createElement('dialog');d.className='gyq';const el=(t,x,k)=>{const e=document.createElement(t);e.textContent=x;if(k)e.className=k;d.append(e);return e};
+ el('h3',c.title);el('p','Szóljunk, ha újra pörgethet? Bármikor kikapcsolhatja a keréknél.');
+ const close=()=>{d.close();d.remove()};
+ el('button','Kérem az értesítést').onclick=()=>{const p=setDraw(true,c.url);close();p.catch(()=>localStorage.removeItem('gy_draw_asked'))};
+ el('button','Most nem','g').onclick=close;
+ localStorage.setItem('gy_draw_asked','1');document.body.append(d);d.showModal()}
