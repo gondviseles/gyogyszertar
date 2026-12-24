@@ -19,7 +19,7 @@
     Array.prototype.forEach.call(D.querySelectorAll('dialog[open]'), function (d) { d.close(); });
     Array.prototype.forEach.call(D.body.children, function (e) { e.inert = true; });
     D.body.appendChild(barEl);
-    new MutationObserver(function () { Array.prototype.forEach.call(D.body.children, function (e) { if (e !== barEl) { e.inert = true; if (e.open && e.close) e.close(); } }); }).observe(D.body, { childList: true });
+    new MutationObserver(function () { if (!barEl) return; Array.prototype.forEach.call(D.body.children, function (e) { if (e !== barEl) { e.inert = true; if (e.open && e.close) e.close(); } }); }).observe(D.body, { childList: true });
     var b = barEl.querySelector('.ok'); b.addEventListener('click', apply); b.focus();
   }
 
@@ -30,6 +30,11 @@
   }
   function apply() {
     userAsked = true;
+    // Biztonsági kijárat: ha a frissítés 8 mp alatt nem tölti újra az oldalt, a zár eltűnik, az alkalmazás használható marad.
+    setTimeout(function () {
+      if (!barEl) return; barEl.remove(); barEl = null;
+      Array.prototype.forEach.call(D.body.children, function (e) { e.inert = false; });
+    }, 8000);
     var btn = barEl && barEl.querySelector('.ok'); if (btn) { btn.disabled = true; btn.textContent = 'Frissítés…'; }
     try { W.sessionStorage.removeItem('gy_upd_reloaded'); } catch (e) {}
     if (reg && reg.waiting) { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); setTimeout(reloadOnce, 4000); }   // tartalék, ha a controllerchange elmarad

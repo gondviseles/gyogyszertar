@@ -3,7 +3,7 @@
 // ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
 // Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
 // ---------------------------------------------------------------------------------------------
-const VERSION = '1.0.47';
+const VERSION = '1.0.48';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
 const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
@@ -27,7 +27,8 @@ function isLiveContent(p) {
 }
 
 self.addEventListener('install', function (event) {
-  // NINCS skipWaiting itt: az új verzió megvárja a felhasználó jóváhagyását (Frissítés gomb), így nem törik félbehagyott állapot.
+  // Az új verzió magától átveszi a helyét, így a telepített alkalmazás nem ragadhat a „Frissítés” képernyőn.
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
       return Promise.all(APP_SHELL.map(function (url) {
