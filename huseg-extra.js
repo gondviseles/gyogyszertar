@@ -70,3 +70,21 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]
    await deleteDoc(ref)}
   await deleteUser(u);['gy_taj_','gy_tajk_'].forEach(k=>localStorage.removeItem(k+u.uid));localStorage.removeItem('gy_member');alert('A fiókját töröltük.');location.reload()}
  catch(x){b.disabled=false;alert('A törlés nem sikerült ('+(x.code||x)+'). Próbálja újra.')}});
+
+/* Hűségkártya: kártyaszám, és koppintásra nagy kód alulról felnyíló panelen; közben a kijelző nem alszik el. */
+/* Kártyaszám: a fiókazonosítóból képzett 9 jegyű szám (az oldalon és az adminban ugyanez a képlet). */
+const cardNo=async id=>{const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('GY:'+id)));return String(h.slice(0,6).reduce((n,b)=>n*256+b,0)%1e9).padStart(9,'0')},showNo=n=>n.replace(/(...)(?=.)/g,'$1 ');
+const hcard=document.querySelector('#me .card'),kn=el('b',hcard,'','kn');$('qr').after(kn);el('span',hcard,'Koppintson a kártyára a nagyításhoz','kt');
+el('style',document.head,`#me .card{cursor:pointer;-webkit-tap-highlight-color:transparent}.kn{display:block;font:800 22px/1.2 system-ui;letter-spacing:.08em;margin:0 0 6px;font-variant-numeric:tabular-nums}.kt{display:block;font-size:13px;opacity:.75;margin-top:6px}
+.hk{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:560px;height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);max-height:none;padding:0;border:0;border-radius:28px 28px 0 0;background:#fff;color:#1d2420;overflow:auto;animation:hkUp .28s cubic-bezier(.2,.8,.2,1)}.hk::backdrop{background:#000a}@keyframes hkUp{from{transform:translateY(100%)}}
+.hkh{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:14px;text-align:center;font-size:19px}.hkh button{width:44px;height:44px;border:1px solid #0002;border-radius:50%;background:#fff;color:#1d2420;font:400 28px/1 system-ui;padding:0}
+.hkb{background:#1b5e3a;padding:36px 20px;text-align:center}.hkw{display:inline-block;width:min(72vw,300px);background:#fff;border-radius:18px;padding:18px}.hkw svg{display:block;width:100%;height:auto}.hkw b{display:block;margin-top:12px;font:800 30px/1.2 system-ui;letter-spacing:.06em;color:#000}.hk p{text-align:center;padding:0 24px;font:16px/1.5 system-ui}`);
+const sheet=el('dialog',document.body,'','hk'),hd=el('div',sheet,'','hkh'),x=el('button',hd,'×');x.type='button';x.setAttribute('aria-label','Bezárás');el('b',hd,'Hűségkártya');
+const big=el('div',el('div',sheet,'','hkb'),'','hkw'),qbox=el('div',big),num=el('b',big);el('p',sheet,'Mutassa fel a kódot a gyógyszertárban. Ha nem olvasható be, mondja be a kártyaszámot.');
+let lockS=null;
+const wake=async()=>{try{if(sheet.open&&!lockS){lockS=await navigator.wakeLock.request('screen');lockS.addEventListener('release',()=>lockS=null);if(!sheet.open)lockS.release()}}catch{}};
+hcard.onclick=()=>{if(!$('qr').firstChild)return;qbox.innerHTML=$('qr').innerHTML;num.textContent=kn.textContent;sheet.showModal();wake()};
+x.onclick=()=>sheet.close();sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()};
+sheet.onclose=()=>{lockS?.release().catch(()=>{});lockS=null};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+onAuthStateChanged(au,async u=>{kn.textContent='';if(!u){sheet.close();return}kn.textContent=showNo(await cardNo(u.uid))});
