@@ -87,8 +87,14 @@ f.onsubmit=async ev=>{ev.preventDefault();const d=f.elements,em=d.e.value.trim()
   else say(err(x,'A regisztráció nem sikerült.'))}};
 $('gg').onclick=async()=>{pend=null;try{const r=await signInWithPopup(au,new GoogleAuthProvider());gName=getAdditionalUserInfo(r)?.profile}catch(x){say(err(x,'A Google-belépés nem sikerült.'))}};
 $('cx').onclick=()=>signOut(au);
+/* E-mail-cím megerősítése: profil (tagság) csak megerősített címmel jön létre. */
+const verify=async(u,again)=>{const m=$('cmm');try{au.languageCode='hu';const k='gy_ver_'+u.uid;if(again||!sessionStorage.getItem(k)){await sendEmailVerification(u);sessionStorage.setItem(k,'1')}
+ m.textContent='Megerősítő levelet küldtünk a fenti címre (nézze meg a levélszemetet is). Kattintson a benne lévő linkre, majd koppintson a „Befejezés” gombra. '}
+ catch(x){m.textContent=x.code==='auth/too-many-requests'?'Túl sok levélkérés. Várjon néhány percet. ':'A megerősítő levél küldése nem sikerült. '}
+ const b=document.createElement('button');b.type='button';b.textContent='Új levél kérése';b.onclick=()=>{b.disabled=true;verify(u,true)};m.append(b)};
 $('cs').onclick=async()=>{const u=au.currentUser,last=$('cv').value.trim(),first=$('ck').value.trim();if(!last||!first||!$('cok').checked||!$('csz').checked){if(!$('csz').checked)$('csz').parentNode.classList.add('bad');bad(!last&&$('cv'),!first&&$('ck'),!$('cok').checked&&$('cok').parentNode);return $('cmm').textContent=$('cok').checked?'Adja meg a vezeték- és keresztnevét.':'El kell fogadnia az adatkezelési tájékoztatót.'}
  window.husegMark();
+ try{await u.reload();if(!u.emailVerified){await verify(u);$('cmm').prepend('Az e-mail-cím még nincs megerősítve. ');return}await u.getIdToken(true)}catch(x){return $('cmm').textContent='Nem sikerült ellenőrizni. Próbálja újra.'}
  try{await setDoc(doc(db,'members',u.uid),{last,first,email:u.email,points:0,created:serverTimestamp()});location.reload()}catch(x){$('cmm').textContent='Nem sikerült menteni ('+x.code+').'}};
 $('fp').onclick=async e=>{e.preventDefault();try{await reset(au,f.elements.e.value);bad();say('Ha van ilyen fiók, elküldtük a levelet.',true)}catch{bad(f.elements.e);say('Írja be az e-mail-címét.')}};
 $('out').onclick=()=>signOut(au);
@@ -96,6 +102,7 @@ onAuthStateChanged(au,async u=>{document.documentElement.classList.remove('gy-wa
  off.forEach(x=>x());off=[];$('comp').hidden=true;$('wallet').textContent='';cm('');if(hide){f.hidden=true;$('me').hidden=true;$('soon').hidden=false;return}f.hidden=!!u;$('me').hidden=!u;if(!u){$('log').textContent=$('n').textContent=$('pt').textContent=$('qr').innerHTML='';return}
  const r=doc(db,'members',u.uid);
  try{if(!(await getDoc(r)).exists()){
+  if(u.email&&!u.emailVerified){$('me').hidden=true;$('comp').hidden=false;$('ce').textContent=u.email;$('cv').value=pend?.last||'';$('ck').value=pend?.first||'';if(pend)$('cok').checked=$('csz').checked=true;verify(u);return}
   if(!pend||!u.email){$('me').hidden=true;$('comp').hidden=false;$('ce').textContent=u.email;$('cv').value=gName?.family_name||'';$('ck').value=gName?.given_name||'';return}
   await setDoc(r,{last:pend.last,first:pend.first,email:u.email,points:0,created:serverTimestamp()})}}
  catch(x){signOut(au);return say(x.code==='permission-denied'?'A hűségrendszer szabályai még nincsenek közzétéve a Firebase-ben (permission-denied).':'A fiók adatai nem érhetők el ('+(x.code||x)+').')}

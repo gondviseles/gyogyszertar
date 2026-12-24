@@ -1,5 +1,5 @@
 {
-  "version": "1.0.45",
+  "version": "1.0.47",
   "released": "2026-12-24",
-  "notes": "Pontosított tájékoztatás az egészségpénztári kártyákról."
+  "notes": "A hűségprogram-regisztrációhoz meg kell erősíteni az e-mail-címet."
 }
