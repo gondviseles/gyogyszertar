@@ -23,7 +23,7 @@
   /* ---------- állapot (csak az Ön eszközén, localStorage) ---------- */
   var KEY = 'gy_ai_chat', S = null;
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  S = S && typeof S === 'object' ? S : {}; S.convs = Array.isArray(S.convs) ? S.convs.slice(0, 40) : []; S.cur = S.cur || null; S.ok = S.ok || 0;
+  S = S && typeof S === 'object' ? S : {}; S.convs = Array.isArray(S.convs) ? S.convs.slice(0, 40) : []; S.cur = S.cur || null; S.ok = S.p === 'cf' ? (S.ok || 0) : 0;   // új szolgáltató: újra kérjük a hozzájárulást
   var save = function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   var WURL = function () { var u = str(A.url, '', 300); return okUrl(u) ? u : ''; };
   var NAME = 'AI asszisztens';
@@ -182,7 +182,7 @@
     return { reply: (f ? 'Erre sajnos nem találok pontos választ a weboldalunkon. Kérdezze gyógyszerészeinket telefonon: ' : 'Erre sajnos nem találok pontos választ a weboldalon. Kérdezd gyógyszerészeinket telefonon: ') + str(ct.phone) + ' 📞', followUps: ['Mikor vagytok nyitva?', 'Hol találtok meg?'] };
   }
 
-  /* ---------- Worker (Cloudflare → Gemini) ---------- */
+  /* ---------- Worker (Cloudflare Workers AI) ---------- */
   function sysPrompt(q, c) {
     var ct = G().contact || C.contact || {}, d = new Date(), rc = rankCh(q, 7), qa = rankQA(q).filter(function (x) { return x.s > .08; }).slice(0, 5);
     var ctx = rc.map(function (x) { return '[Forrás: ' + x.c.s + ' – ' + x.c.u + '] ' + x.c.t; }).join('\n');
@@ -196,7 +196,7 @@
       'Alapértelmezetten magázódj, tegezésre tegezz. Röviden, barátságosan, ízléses emojikkal válaszolj. Ha hibáztál, ismerd el. Válaszod KIZÁRÓLAG JSON: {"reply":"...","followUps":["...","...","..."]} (3 várható következő kérdéssel).\n' +
       (qa.length ? 'Tudásbázis (kérdés – válasz):\n' + qa.map(function (x) { return x.e.q + ' – ' + x.e.a; }).join('\n') + '\n' : '') +
       'A weboldal releváns tartalma:\n' + ctx;
-    return p.slice(0, 15000);
+    return p.slice(0, 9000);
   }
   function ask(c, q) {
     var u = WURL(); if (!u || !W.fetch || !S.ok) return Promise.resolve(null);   // hozzájárulás nélkül nincs külső küldés
@@ -322,13 +322,13 @@
     box = E('div'); box.id = 'gyai'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', NAME); box.setAttribute('aria-modal', 'false');
     box.innerHTML = '<div class="hd"><div class="av">' + SVG.bot + '</div><div class="tt"><b>' + NAME + '</b><small><span class="dot"></span>Gondviselés Gyógyszertár · mindig elérhető</small></div><button class="ib" id="gyai-l" type="button" aria-label="Beszélgetések" title="Beszélgetések">' + SVG.list + '</button><button class="ib" id="gyai-x" type="button" aria-label="Bezárás" title="Bezárás">' + SVG.x + '</button></div>' +
       '<div class="cs" id="gyai-cs"></div><div class="ms" id="gyai-ms" aria-live="polite"></div>' +
-      '<div class="ok" id="gyai-ok" style="display:none"><b>Mielőtt elkezdi:</b> az AI asszisztens mesterséges intelligenciával működik, <b>tévedhet</b>: a válaszai hibásak, pontatlanok vagy hiányosak lehetnek, ezért a fontos információkat (pl. nyitvatartás, elérhetőség) kérjük, ellenőrizze, és a válaszai nem helyettesítik az orvos vagy a gyógyszerész tanácsát. Az Ön üzenete, a beszélgetés utolsó üzenetei és a weboldalról kivont szövegrészek a Cloudflare és a Google (Gemini) szerverére kerülnek feldolgozásra, az Európai Gazdasági Térségen kívülre is. <b>Kérjük, ne írjon be személyes vagy egészségügyi adatot.</b> <b>Az ingyenes Gemini-szolgáltatás feltételei szerint a Google az üzenetek tartalmát a mesterséges intelligencia modelljeinek fejlesztésére felhasználhatja.</b> A beszélgetéseket csak az Ön eszköze őrzi, bármikor törölheti. <a href="adatkezeles.html#ai-asszisztens" target="_blank" rel="noopener">Részletek az adatkezelési tájékoztatóban</a>.<button type="button" id="gyai-ok-b">Értem, elfogadom, és folytatom</button></div>' +
+      '<div class="ok" id="gyai-ok" style="display:none"><b>Mielőtt elkezdi:</b> az AI asszisztens mesterséges intelligenciával működik, <b>tévedhet</b>: a válaszai hibásak, pontatlanok vagy hiányosak lehetnek, ezért a fontos információkat (pl. nyitvatartás, elérhetőség) kérjük, ellenőrizze, és a válaszai nem helyettesítik az orvos vagy a gyógyszerész tanácsát. Az Ön üzenete, a beszélgetés utolsó üzenetei és a weboldalról kivont szövegrészek a Cloudflare szerverére kerülnek feldolgozásra (Workers AI), az Európai Gazdasági Térségen kívülre is. <b>Kérjük, ne írjon be személyes vagy egészségügyi adatot.</b> A Cloudflare a beküldött tartalmat nem használja modelltanításra. A beszélgetéseket csak az Ön eszköze őrzi, bármikor törölheti. <a href="adatkezeles.html#ai-asszisztens" target="_blank" rel="noopener">Részletek az adatkezelési tájékoztatóban</a>.<button type="button" id="gyai-ok-b">Értem, elfogadom, és folytatom</button></div>' +
       '<form autocomplete="off"><input type="text" maxlength="500" placeholder="Írja ide a kérdését…" aria-label="Kérdés"><button class="sd" type="submit" aria-label="Küldés">' + SVG.send + '</button></form>' +
       '<div class="ft">AI-válasz: tájékoztató jellegű, nem orvosi tanács. Ne adjon meg személyes adatot.</div>';
     root.appendChild(box); D.body.appendChild(root);
     ms = $('#gyai-ms', box); cs = $('#gyai-cs', box); okBox = $('#gyai-ok', box); inp = $('input', box); sendBtn = $('.sd', box);
     $('#gyai-x', box).onclick = close; $('#gyai-l', box).onclick = function () { if (cs.classList.contains('o')) cs.classList.remove('o'); else { list(); cs.classList.add('o'); } };
-    $('#gyai-ok-b', box).onclick = function () { S.ok = Date.now(); save(); render(); setTimeout(function () { inp.focus(); }, 50); setTimeout(loadPages, 300); };
+    $('#gyai-ok-b', box).onclick = function () { S.ok = Date.now(); S.p = 'cf'; save(); render(); setTimeout(function () { inp.focus(); }, 50); setTimeout(loadPages, 300); };
     $('form', box).onsubmit = function (e) { e.preventDefault(); send(inp.value); };
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('o')) close(); });
     var nr = (C.receptek || []).length; if (nr) BASEQA.push({ q: 'Hol találok recepteket?', k: 'recept, receptek, főzés, sütés, étel, hozzávaló, ebéd, vacsora', a: 'A **Receptek** oldalunkon ' + nr + ' recept található – nézzen be, és válogasson! 🍲' });
