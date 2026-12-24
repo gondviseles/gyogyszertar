@@ -11,7 +11,7 @@ let terms={version:1,text:'Betöltés…'},base='',offers=[],points=0,uid=null,o
 window.husegOk=new Promise(r=>done=r);
 const dlg=el('dialog',document.body,'','hx');
 const open=f=>{dlg.textContent='';f();el('button',dlg,'Bezárás').onclick=()=>dlg.close();dlg.showModal()};
-const read=()=>open(()=>{el('h3',dlg,'Szabályzat (ÁFF)');el('p',dlg,terms.text)});
+const read=()=>open(()=>{el('h3',dlg,terms.title||'Hűségprogram szabályzata (ÁRF)');el('p',dlg,terms.text)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-aff]')){e.preventDefault();read()}});
 const main=document.querySelector('main');
 const gate=el('div',main,'','c');gate.hidden=true;
@@ -47,7 +47,7 @@ yes.onclick=async()=>{yes.disabled=true;try{await accept();unlock()}catch{msg.te
 window.husegMark=()=>sessionStorage.setItem('gy_aff',String(terms.version));
 const fallback=async()=>{try{base=base||await(await fetch('/huseg-alap.txt')).text()}catch{}return base};
 let ask=new URLSearchParams(location.search).has('aff');
-onSnapshot(doc(db,'legal','szabalyzat'),async s=>{terms=s.exists()?s.data():{version:1,text:await fallback()};check();if(ask){ask=false;read()}},async()=>{terms={version:1,text:await fallback()};check()});
+onSnapshot(doc(db,'legal','szabalyzat'),async s=>{terms=s.exists()?s.data():{version:1,text:await fallback()};try{localStorage.setItem('gy_arf_cim',terms.title||'')}catch{}check();if(ask){ask=false;read()}},async()=>{terms={version:1,text:await fallback()};check()});
 onAuthStateChanged(au,u=>{off.forEach(f=>f());off=[];uid=null;lock();susp=false;sus.hidden=true;if(!u)return;
  off=[onSnapshot(doc(db,'members',u.uid),s=>{if(!s.exists())return;points=s.data().points;draw();const was=susp;susp=!!s.data().suspended;sus.hidden=!susp;if(susp){uid=u.uid;n++;lock()}else if(!uid||was){uid=u.uid;check()}}),
   onSnapshot(collection(db,'rewards'),s=>{offers=s.docs.map(d=>d.data()).sort((a,b)=>(a.order??a.points)-(b.order??b.points));draw()},()=>draw())]});

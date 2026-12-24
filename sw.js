@@ -3,7 +3,7 @@
 // ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
 // Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
 // ---------------------------------------------------------------------------------------------
-const VERSION = '1.0.41';
+const VERSION = '1.0.42';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
 const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
@@ -42,7 +42,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     Promise.all([
       caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME && k !== ASSET_CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+        return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME && k !== ASSET_CACHE_NAME && k !== 'gy-badge'; }).map(function (k) { return caches.delete(k); }));
       }),
       // navigációs előtöltés: a hálózati kérés már az SW indulásával párhuzamosan elindul (gyorsabb oldalbetöltés)
       (self.registration.navigationPreload ? self.registration.navigationPreload.enable().catch(function () {}) : Promise.resolve())
@@ -165,14 +165,24 @@ self.addEventListener('fetch', function (event) {
 });
 
 /* ---------- Web Push (FCM) ---------- */
+/* Ikonjelvény: iPhone-on az alkalmazásnak kell beállítania a számot (Androidon a rendszer magától jelzi). */
+function bumpBadge() {
+  if (!self.navigator.setAppBadge) return Promise.resolve();
+  return caches.open('gy-badge').then(function (c) {
+    return c.match('/_badge').then(function (r) { return r ? r.text() : '0'; }).then(function (t) {
+      const n = (Number(t) || 0) + 1;
+      return c.put('/_badge', new Response(String(n))).then(function () { return self.navigator.setAppBadge(n); });
+    });
+  }).catch(function () {});
+}
 self.addEventListener('push', event => {
   let p = {};
   try { p = event.data.json(); } catch (e) {}
   const d = p.data || p.notification || {};
-  event.waitUntil(self.registration.showNotification(d.title || 'Gondviselés Gyógyszertár', {
+  event.waitUntil(Promise.all([self.registration.showNotification(d.title || 'Gondviselés Gyógyszertár', {
     body: d.body || 'Új értesítése érkezett.', icon: '/icon-192.png', badge: '/icon-192.png',
     data: { url: d.url || '/husegpontok' }
-  }));
+  }), bumpBadge()]));
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();

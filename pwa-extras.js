@@ -105,7 +105,7 @@ function build(){
  /* egy közös felület: a Súgó és a jogi pontok is a Beállítások főlapján */
  var r=wrap.querySelector('[data-id="root"]');
  ['help','legal'].forEach(function(id){var go=r.querySelector('[data-go="'+id+'"]'),p=wrap.querySelector('[data-id="'+id+'"]'),h=D.createElement('div');h.className='pw-sub';h.style.marginTop='14px';h.textContent=p.getAttribute('data-t');go.before(h);while(p.firstChild)go.before(p.firstChild);go.remove()});
- var ck=r.querySelector('[data-act="cookie"]');if(ck)ck.insertAdjacentHTML('beforebegin',row(I.doc,'Hűségprogram szabályzata (ÁFF)','',{href:'/husegpontok?aff=1'}));
+ var ck=r.querySelector('[data-act="cookie"]');if(ck)ck.insertAdjacentHTML('beforebegin',row(I.doc,(function(){var t='';try{t=localStorage.getItem('gy_arf_cim')||''}catch(e){}return (t||'Hűségprogram szabályzata (ÁRF)').replace(/[&<>"]/g,'')})(),'',{href:'/husegpontok?aff=1'}));
  wrap.addEventListener('click',function(e){
   var b=e.target.closest('.pw-row,.pw-back');if(!b)return;
   if(b.classList.contains('pw-back')){back();return}

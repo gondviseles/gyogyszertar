@@ -1,5 +1,5 @@
 {
-  "version": "1.0.41",
+  "version": "1.0.42",
   "released": "2026-12-24",
-  "notes": "Játékszűrő javítása, értesítések minden oldalon."
+  "notes": "Értesítésszám az app ikonján, szerkeszthető szabályzatcím."
 }

@@ -562,7 +562,7 @@
     if (!(days >= 0 && days < 3)) return false;
     try { return localStorage.getItem('gy_hir_lattam') !== newsKey(h); } catch (e) { return true; }
   }
-  function newsSeen() { var h = newestNews(); if (h) try { localStorage.setItem('gy_hir_lattam', newsKey(h)); } catch (e) {} try { appBadge(0); } catch (e) {} }
+  function newsSeen() { var h = newestNews(); if (h) try { localStorage.setItem('gy_hir_lattam', newsKey(h)); } catch (e) {} try { badgeSync(); } catch (e) {} }
   var SOONCSS = '.dot.dot-soon{background:#ffb74d!important;box-shadow:0 0 0 4px rgba(255,183,77,.35)!important}.qp-soon{color:#f08c00;font-weight:800}.qp-sub.is-soon{color:#b86e00}.qp-sub.is-soon b{color:#e68a00;font-size:1.08em}.dot.dot-exc{background:#ab47bc!important;box-shadow:0 0 0 4px rgba(171,71,188,.3)!important}.qp-exc{color:#9c27b0;font-weight:800}.qp-sub.is-exc{color:#7b1fa2}.qp-sub.is-exc b{color:#9c27b0;font-size:1.05em}.rk-box{margin:12px 0 0;padding:10px 14px;background:#f8eefb;border:1px solid #dcb7e8;border-left:5px solid #ab47bc;border-radius:12px;color:#6a1b82;font-size:.92rem;text-align:left}.rk-box b{color:#8e24aa}';
   var PULSE = '#emergency-icon,#menu-emergency-icon{animation:gyBang 1.3s ease-in-out infinite!important}@keyframes gyBang{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.75}}.gy-uj{display:inline-block;background:#e53935;color:#fff;font-weight:800;font-size:.7rem;line-height:1;letter-spacing:.02em;padding:4px 8px;border-radius:999px;vertical-align:middle;box-shadow:0 0 0 3px rgba(229,57,53,.25)}';
 
@@ -731,8 +731,16 @@
   /* ---------- telepített alkalmazás (PWA) ikon-jelvénye: új, még nem látott hír esetén „1”; ?badgetest a címben: próbagomb (minden kattintás +1 jelvény és értesítés) ---------- */
   function appBadge(n) { try { if (!navigator.setAppBadge) return; if (n > 0) navigator.setAppBadge(n); else if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) {} }
   W.gyAppBadge = appBadge;
+  /* a jelvény = olvasatlan értesítések + még nem látott hír; a service worker innen folytatja a számolást */
+  function badgeSync() {
+    var n = 0; try { n = Number(localStorage.getItem('gy_ncnt')) || 0; if (newsAlert()) n++; } catch (e) {}
+    appBadge(n);
+    try { if (W.caches) caches.open('gy-badge').then(function (c) { return c.put('/_badge', new Response(String(n))); }).catch(function () {}); } catch (e) {}
+  }
+  W.gyBadgeSync = badgeSync;
+  D.addEventListener('visibilitychange', function () { if (!D.hidden) badgeSync(); });
   function badgeInit() {
-    try { appBadge(newsAlert() ? 1 : 0); } catch (e) {}
+    try { badgeSync(); } catch (e) {}
     if (!/[?&]badgetest/.test(W.location.search)) return;
     var n = 0, b = D.createElement('button'); b.type = 'button'; b.textContent = 'Értesítés-próba (+1)';
     b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99998;padding:12px 16px;border:0;border-radius:999px;background:#1b4d3e;color:#fff;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)';
@@ -1225,7 +1233,7 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
     if (!S && !F) return;
     if (D.readyState !== 'loading' || D.body || D.getElementById('gy-shell-js')) return;       // csak amíg az oldal <head>-je épül
     var cs = D.currentScript, base = cs && cs.src ? cs.src.replace(/gy-content\.js.*$/, '') : '/';
-    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.41"><\/script>');
+    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.42"><\/script>');
   } catch (e) {}
 })();
 
