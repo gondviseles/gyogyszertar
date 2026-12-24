@@ -606,7 +606,7 @@
     var web = g === 'web', blocks = web && Array.isArray(it.blocks) ? it.blocks : [], href = okHref(it.href) ? it.href : '', cta = str(it.cta, '', 80);
     var el = D.createElement(href && !blocks.length ? 'a' : 'div'); el.className = 'card'; el.setAttribute('data-card', it.id);
     if (el.tagName === 'A') { el.href = href; if (it.newTab) { el.target = '_blank'; el.rel = 'noopener'; } if (web) el.style.cssText = 'text-decoration:none;color:inherit;'; }
-    if (!web) el.setAttribute('data-cat', /^(kviz|gyerek|video)$/.test(it.cat || '') ? it.cat : '');
+    if (!web) el.setAttribute('data-cat', /^[a-z0-9-]{1,40}$/.test(it.cat || '') ? it.cat : '');
     var ic = D.createElement('div'); ic.className = 'icon'; ic.innerHTML = svgIco(web ? 'ico-circle-info' : 'ico-star'); el.appendChild(ic);
     var h = D.createElement('h2'); h.textContent = str(it.title, '', 80); el.appendChild(h);
     var d = str(it.desc, '', 400); if (d) { var p = D.createElement('p'); if (web) p.className = 'desc'; p.textContent = d; el.appendChild(p); }
@@ -618,8 +618,25 @@
     }
     return el;
   }
+  function refilter() {                              // a kiválasztott kategória szerinti megjelenítés
+    var on = D.querySelector('#game-filters .game-filter.active'), cat = on ? on.getAttribute('data-cat') : 'all';
+    D.querySelectorAll('#game-grid > .card').forEach(function (c) { c.classList.toggle('is-hidden', !(cat === 'all' || (c.getAttribute('data-cat') || '').split(' ').indexOf(cat) !== -1)); });
+  }
+  function applyCats(K) {                            // az adminban megadott kategória-gombok (felirat, ikon, sorrend, rejtés)
+    var fl = D.getElementById('game-filters'); if (!fl || !Array.isArray(K.cats)) return;
+    var on = fl.querySelector('.game-filter.active'), keep = on && on.getAttribute('data-cat');
+    var list = K.cats.filter(function (c) { return c && !c.hidden && /^[a-z0-9-]{1,40}$/.test(String(c.id)) && str(c.label, '', 40); });
+    if (!list.some(function (c) { return c.id === keep; })) keep = list.length ? list[0].id : 'all';
+    fl.innerHTML = '';
+    list.forEach(function (c) {
+      var b = D.createElement('button'); b.type = 'button'; b.className = 'game-filter' + (c.id === keep ? ' active' : ''); b.setAttribute('data-cat', c.id);
+      b.innerHTML = svgIco('ico-' + String(c.ico || '').replace(/[^a-z0-9-]/g, ''));
+      b.appendChild(D.createTextNode(' ' + str(c.label, '', 40))); fl.appendChild(b);
+    });
+  }
   function applyCards() {
     var K = C.kartyak; if (!K || typeof K !== 'object') return;
+    applyCats(K);
     var gone = Array.isArray(K.removed) ? K.removed : [];
     [['jatekok', '#game-grid'], ['web', '#web-grid']].forEach(function (g) {
       var list = K[g[0]], cont = D.querySelector(g[1]); if (!Array.isArray(list) || !cont) return;
@@ -638,10 +655,12 @@
           var cta = el.querySelector('.arrow, .card-link'); if (cta && !cta.querySelector('#spin-card-label')) { setText(cta, it.cta, 80); if (cta.tagName === 'A' && okHref(it.href)) cta.href = it.href; }
           if (Array.isArray(it.blocks)) fillBlocks(el, it.blocks.filter(function (b) { return b && (str(b.title, '', 100) || (Array.isArray(b.lines) && b.lines.length)); }));
         }
+        if (g[0] === 'jatekok' && Array.isArray(it.cats)) el.setAttribute('data-cat', it.cats.filter(function (c) { return /^[a-z0-9-]{1,40}$/.test(c); }).join(' '));
         cont.appendChild(el);
         if (it.icon) setIcon(el, it.icon);
       });
     });
+    refilter();
     var fl = D.getElementById('game-filters'), gg = D.querySelector('#game-grid');       // a szűrőgombok az új kártyákra is hassanak
     if (fl && gg && !fl._gy) {
       fl._gy = 1;
@@ -1206,7 +1225,7 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
     if (!S && !F) return;
     if (D.readyState !== 'loading' || D.body || D.getElementById('gy-shell-js')) return;       // csak amíg az oldal <head>-je épül
     var cs = D.currentScript, base = cs && cs.src ? cs.src.replace(/gy-content\.js.*$/, '') : '/';
-    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.40"><\/script>');
+    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.41"><\/script>');
   } catch (e) {}
 })();
 
@@ -1260,6 +1279,7 @@ if(D.readyState==='complete')fromHash();else W.addEventListener('load',fromHash)
 
 /* kompakt kártyák mobilon: ikon balra, szöveg mellette */
 (function(){var s=document.createElement('style'),g='html body :is(#web-grid,#game-grid)',c=g+'>a.card';
+var h=document.createElement('style');h.textContent='html body #game-grid>.card.is-hidden{display:none!important}';document.head.appendChild(h);
 s.textContent='@media (max-width:768px){'+g+'{display:flex!important;flex-direction:column!important;gap:8px!important}'+
 c+'{display:grid!important;grid-template-columns:46px minmax(0,1fr) 20px!important;column-gap:12px!important;row-gap:2px!important;align-items:center!important;align-content:center!important;text-align:left!important;padding:10px 12px!important;margin:0!important;min-height:0!important;height:auto!important;border-radius:18px!important}'+
 c+'>.icon{grid-column:1!important;grid-row:1/span 2!important;width:46px!important;height:46px!important;margin:0!important;font-size:22px!important;border-radius:14px!important;display:grid!important;place-items:center!important}'+

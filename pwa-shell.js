@@ -613,7 +613,7 @@ if(/^(\/|#|https:\/\/)/.test(n.link)){var a=D.createElement('a');a.href=n.link;a
 D.body.appendChild(p);try{localStorage.setItem('gy_nread',JSON.stringify(read().concat(L.map(function(n){return n.id})).slice(-200)))}catch(e){}count()}
 D.addEventListener('pointerdown',function(e){var p=D.getElementById('gy-np');if(p&&!p.contains(e.target)&&!(e.target.closest&&e.target.closest('#gy-bell')))p.remove()},true);
 W.gyGuestBell=function(){if(!W.gyMkBell||!W.gyMkBell())return;W.gyBellClick=toggle;count()};
-function start(){var m;try{m=localStorage.getItem('gy_member')==='1'}catch(e){}if(!m)W.gyGuestBell()}
+function start(){var m;try{m=localStorage.getItem('gy_member')==='1'}catch(e){}if(!m)W.gyGuestBell();else import('/huseg-notif.js').catch(function(){W.gyGuestBell()})}
 if(D.readyState==='complete')start();else W.addEventListener('load',start)})();
 
 /* a menü Beállítások gombja tágasabb */

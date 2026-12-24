@@ -1,5 +1,5 @@
 {
-  "version": "1.0.40",
+  "version": "1.0.41",
   "released": "2026-12-24",
-  "notes": "Lapozható hűségajánlatok, egységes fejléc a játékoknál, aloldalak az alkalmazáson belül nyílnak."
+  "notes": "Játékszűrő javítása, értesítések minden oldalon."
 }
