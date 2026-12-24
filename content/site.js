@@ -1774,7 +1774,7 @@ window.GY_CONTENT = {
   "text": "Értesüljön elsőként akcióinkról, egészségügyi tippjeinkről és híreinkről – közvetlenül a postaládájába.",
   "consent": "Hozzájárulok, hogy a Gondviselés Gyógyszertár a megadott e-mail-címemre hírlevelet (különleges eseményekről, és gazdasági reklámot is tartalmazó tájékoztatást) küldjön. A hozzájárulásomat bármikor, indoklás nélkül visszavonhatom az adatkezelési tájékoztatóban és levélben meghatározott módokon (leiratkozás).",
   "ver": 3,
-  "welcome": true,
+  "welcome": false,
   "popup": {
    "enabled": true,
    "delay": 150,
@@ -1877,5 +1877,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1798152784154
+ "rev": 1798152855835
 };
