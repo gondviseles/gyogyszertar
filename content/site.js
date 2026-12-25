@@ -1781,6 +1781,7 @@ window.GY_CONTENT = {
    "title": "",
    "text": "Értesüljön elsőként akcióinkról, egészségügyi tippjeinkről és híreinkről – közvetlenül a postaládájába. \nHavonta csak pár e-mailt küldünk, hogy ne zavarjuk nyugalmát! - Megéri 😉"
   },
+  "scriptUrl": "https://script.google.com/macros/s/AKfycbwPrbNRFmjKsof1bibD0TLbei1a-w8sflKWcWrorxrDhRSYRYkWuPaczjjUywUV1PtZ_w/exec",
   "fb": {
    "projectId": "gondviseles-web-admin",
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
@@ -1877,5 +1878,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1798222971847
+ "rev": 1798240580539
 };
