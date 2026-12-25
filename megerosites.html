@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Hírlevél megerősítése – Gondviselés Gyógyszertár</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f6f3;color:#17281c;text-align:center;padding:48px 16px}
+h1{font-size:1.5rem}
+button{font:inherit;padding:14px 26px;background:#2f6b35;color:#fff;border:0;border-radius:10px}
+button:disabled{opacity:.6}
+a{color:#2f6b35}
+@media (prefers-color-scheme:dark){body{background:#17201a;color:#eef3ee}a{color:#8fd199}}
+</style>
+</head>
+<body>
+<h1>Gondviselés Gyógyszertár</h1>
+<p id="m">Kéri a hírlevelünket erre a címre?</p>
+<p><button id="b" type="button">Igen, megerősítem</button></p>
+<p><a href="/">Vissza a főoldalra</a></p>
+<script>
+(function () {
+  var p = new URLSearchParams(location.hash.slice(1)), s = p.get('s') || '', id = p.get('id') || '', t = p.get('t') || '';
+  var m = document.getElementById('m'), b = document.getElementById('b');
+  if (!/^[\w-]{20,}$/.test(s) || !id || !/^[a-f0-9]{32}$/.test(t)) { m.textContent = 'Érvénytelen link.'; b.hidden = true; return; }
+  b.onclick = function () {
+    b.disabled = true; m.textContent = 'Megerősítés folyamatban…';
+    // bejelentkezési adatok nélkül: így több Google-fiókkal belépett böngészőben is működik
+    fetch('https://script.google.com/macros/s/' + s + '/exec', { method: 'POST', credentials: 'omit', body: JSON.stringify({ a: 'confirm', id: id, t: t }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.ok) { m.textContent = 'Köszönjük, a feliratkozását megerősítette. 💌'; b.hidden = true; }
+        else { m.textContent = 'A link érvénytelen vagy lejárt. Kérjük, iratkozzon fel újra.'; b.hidden = true; }
+      })
+      .catch(function () { m.textContent = 'Most nem sikerült. Kérjük, próbálja újra.'; b.disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>
