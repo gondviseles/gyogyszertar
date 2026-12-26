@@ -1,5 +1,5 @@
 {
-  "version": "1.0.50",
+  "version": "1.0.51",
   "released": "2026-12-24",
-  "notes": "Javított hírlevél-feliratkozás."
+  "notes": "Gyorsabb hírlevél-megerősítő e-mail."
 }
