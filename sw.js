@@ -3,7 +3,7 @@
 // ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
 // Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
 // ---------------------------------------------------------------------------------------------
-const VERSION = '1.0.53';
+const VERSION = '1.0.55';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
 const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
@@ -17,7 +17,9 @@ const APP_SHELL = [
   'dokumentumtar.html', 'szinezok.html', 'jatekok.html', 'blog-tortenelem.html', 'tortenelmunk-galeria.html',
   'impresszum.html', 'adatkezeles.html', 'porgetes.html', 'husegpontok.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
   'stats.js', 'gy-content.js', 'receptek-core.js', 'news-panel.js', 'pwa-shell.js', 'huseg-lejarat.js', 'pwa-update.js', 'huseg-notif.js',
-  'qrjatek.html', 'qrjatek.js', 'qrjatek.css', 'qr-gen.min.js', 'qr/index.js', 'content/site.js'
+  'qrjatek.html', 'qrjatek.js', 'qrjatek.css', 'qr-gen.min.js', 'qr/index.js', 'content/site.js',
+  // az oldalak megjelenése és működése offline is (ezek nélkül a régi felület látszott)
+  'design.css', 'design.js', 'site-common.js', 'pwa-extras.js', 'ai-chat.js', 'huseg-push.js', 'install-guide.js', 'linkek.js'
 ];
 
 // Admin által közzétett / gyakran változó tartalom: mindig előbb a hálózat (a gyorsítótár csak offline tartalék).
@@ -153,14 +155,15 @@ self.addEventListener('fetch', function (event) {
   // Admin által közzétett tartalom: network-first
   if (isLiveContent(url.pathname)) {
     event.respondWith(fetch(req).then(function (r) { putCopy(req, r); return r; })
-      .catch(function () { return caches.match(req).then(function (c) { return c || new Response('', { status: 404 }); }); }));
+      .catch(function () { return caches.match(req).then(function (c) { return c || caches.match(req, { ignoreSearch: true }); }).then(function (c) { return c || new Response('', { status: 404 }); }); }));
     return;
   }
 
   // Statikus fájlok (JS/CSS/képek…): STALE-WHILE-REVALIDATE a verziózott gyorsítótárból.
   // Verzióváltáskor új gyorsítótár-név → a régi tartalom törlődik, az új verzió friss fájlokat tölt le.
   event.respondWith(caches.match(req).then(function (cached) {
-    const network = fetch(req).then(function (r) { putCopy(req, r); return r; }).catch(function () { return cached; });
+    // offline: a „?v=…” nélkül eltárolt fájl is jó (a verziózott gyorsítótárban az a legfrissebb)
+    const network = fetch(req).then(function (r) { putCopy(req, r); return r; }).catch(function () { return cached || caches.match(req, { ignoreSearch: true }).then(function (c) { return c || Response.error(); }); });
     return cached || network;
   }));
 });
