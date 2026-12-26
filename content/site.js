@@ -1781,7 +1781,7 @@ window.GY_CONTENT = {
    "title": "",
    "text": "Értesüljön elsőként akcióinkról, egészségügyi tippjeinkről és híreinkről – közvetlenül a postaládájába. \nHavonta csak pár e-mailt küldünk, hogy ne zavarjuk nyugalmát! - Megéri 😉"
   },
-  "scriptUrl": "https://script.google.com/macros/s/AKfycbxkVsoIdtrNLWPknJVz60Gh2zi5VW3mdsw6yQlKIbHemRMlMBd_IU02QawR3Sy-ehdjig/exec",
+  "scriptUrl": "https://script.google.com/macros/s/AKfycbw612tSE1PZA2eHqLrVoOOH165-x6pcfC9vGlJXOXggY3IXAiZCFUGdfYt69_La2V7e3w/exec",
   "from": "hirlevel@gyogyszertarorgovany.hu",
   "fb": {
    "projectId": "gondviseles-web-admin",
@@ -1879,5 +1879,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1798244581559
+ "rev": 1798278188222
 };
