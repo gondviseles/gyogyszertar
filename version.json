@@ -1,5 +1,5 @@
 {
-  "version": "1.0.55",
+  "version": "1.0.56",
   "released": "2026-12-24",
-  "notes": "Javított offline megjelenés."
+  "notes": "Kétféle tárhellyel kompatibilis kiadás."
 }

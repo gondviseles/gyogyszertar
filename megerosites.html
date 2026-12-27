@@ -25,14 +25,16 @@ a{color:#2f6b35}
 (function () {
   var p = new URLSearchParams(location.hash.slice(1)), s = p.get('s') || '', id = p.get('id') || '', t = p.get('t') || '';
   var m = document.getElementById('m'), b = document.getElementById('b');
-  if (!/^[\w-]{20,}$/.test(s) || !id || !/^[a-f0-9]{32}$/.test(t)) { m.textContent = 'Érvénytelen link.'; b.hidden = true; return; }
+  var un = p.get('m') === 'un';
+  if (un) { document.title = 'Leiratkozás – Gondviselés Gyógyszertár'; m.textContent = 'Leiratkozik a hírlevelünkről?'; b.textContent = 'Igen, leiratkozom'; }
+  if (!/^[\w-]{20,}$/.test(s) || !id || !(un ? /^[a-f0-9]{64}$/ : /^[a-f0-9]{32}$/).test(t)) { m.textContent = 'Érvénytelen link.'; b.hidden = true; return; }
   b.onclick = function () {
-    b.disabled = true; m.textContent = 'Megerősítés folyamatban…';
+    b.disabled = true; m.textContent = 'Folyamatban…';
     // bejelentkezési adatok nélkül: így több Google-fiókkal belépett böngészőben is működik
-    fetch('https://script.google.com/macros/s/' + s + '/exec', { method: 'POST', credentials: 'omit', body: JSON.stringify({ a: 'confirm', id: id, t: t }) })
+    fetch('https://script.google.com/macros/s/' + s + '/exec', { method: 'POST', credentials: 'omit', body: JSON.stringify({ a: un ? 'leave' : 'confirm', id: id, t: t }) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d.ok) { m.textContent = 'Köszönjük, a feliratkozását megerősítette. 💌'; b.hidden = true; }
+        if (d.ok) { m.textContent = un ? 'Leiratkozott. Köszönjük, hogy eddig velünk volt!' : 'Köszönjük, a feliratkozását megerősítette. 💌'; b.hidden = true; }
         else { m.textContent = 'A link érvénytelen vagy lejárt. Kérjük, iratkozzon fel újra.'; b.hidden = true; }
       })
       .catch(function () { m.textContent = 'Most nem sikerült. Kérjük, próbálja újra.'; b.disabled = false; });

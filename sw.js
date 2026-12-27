@@ -3,7 +3,7 @@
 // ÚJ KIADÁSKOR: írd át a VERSION értékét ITT és a version.json „version” mezőjében is (ugyanarra).
 // Ettől a telepített alkalmazásokban megjelenik az „Új verzió érhető el – Frissítés” sáv.
 // ---------------------------------------------------------------------------------------------
-const VERSION = '1.0.55';
+const VERSION = '1.0.56';
 const CACHE_NAME = 'gondviseles-app-v' + VERSION;                 // verziózott gyorsítótár: az activate törli a régieket
 const ASSET_CACHE_NAME = 'gondviseles-gyogyszertar-assets-v2';     // külső ikon/betűtípus fájlok (változatlanok), verzióváltáskor is megmaradnak
 const NAV_TIMEOUT_MS = 2500;                                       // ennyi ideig várunk a hálózatra, utána a gyorsítótár segít (lassú net)
@@ -19,7 +19,7 @@ const APP_SHELL = [
   'stats.js', 'gy-content.js', 'receptek-core.js', 'news-panel.js', 'pwa-shell.js', 'huseg-lejarat.js', 'pwa-update.js', 'huseg-notif.js',
   'qrjatek.html', 'qrjatek.js', 'qrjatek.css', 'qr-gen.min.js', 'qr/index.js', 'content/site.js',
   // az oldalak megjelenése és működése offline is (ezek nélkül a régi felület látszott)
-  'design.css', 'design.js', 'site-common.js', 'pwa-extras.js', 'ai-chat.js', 'huseg-push.js', 'install-guide.js', 'linkek.js'
+  'design.css', 'design.js', 'site-common.js', 'pwa-extras.js', 'ai-chat.js', 'huseg-push.js', 'install-guide.js', 'linkek.js', 'host.js'
 ];
 
 // Admin által közzétett / gyakran változó tartalom: mindig előbb a hálózat (a gyorsítótár csak offline tartalék).
@@ -35,7 +35,7 @@ self.addEventListener('install', function (event) {
     caches.open(CACHE_NAME).then(function (cache) {
       return Promise.all(APP_SHELL.map(function (url) {
         // cache: 'reload' – a böngésző HTTP-gyorsítótárát megkerülve a legfrissebb fájlt tároljuk el
-        return fetch(new Request(url, { cache: 'reload' })).then(function (r) { if (r && r.ok) return cache.put(url, r); }).catch(function () {});
+        return fetch(new Request(url, { cache: 'reload' })).then(function (r) { if (r && r.ok) return clean(r).then(function (c) { return cache.put(url, c); }); }).catch(function () {});
       }));
     })
   );
@@ -64,10 +64,14 @@ self.addEventListener('message', function (event) {
 function isHTMLRequest(req) {
   return req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
 }
+// Az átirányított választ (pl. Cloudflare: /oldal.html → /oldal) „tisztán” tároljuk, különben offline nem adható vissza.
+function clean(r) {
+  return r.redirected ? r.blob().then(function (b) { return new Response(b, { status: r.status, statusText: r.statusText, headers: r.headers }); }) : Promise.resolve(r);
+}
 function putCopy(req, response) {
   if (response && response.status === 200 && response.type === 'basic') {
     const copy = response.clone();
-    caches.open(CACHE_NAME).then(function (c) { c.put(req, copy); }).catch(function () {});
+    Promise.all([caches.open(CACHE_NAME), clean(copy)]).then(function (x) { return x[0].put(req, x[1]); }).catch(function () {});
   }
 }
 // Tiszta URL-ek (pl. /receptek) offline tartaléka: az oldal „.html” néven van eltárolva.
