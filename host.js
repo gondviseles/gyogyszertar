@@ -2,10 +2,10 @@
 (function () {
   'use strict';
   var PAIRS = [
-    ['GitHub, Inc. (GitHub Pages szolgáltatás), 88 Colin P. Kelly Jr. Street,', 'Cloudflare, Inc. (Cloudflare Pages szolgáltatás), 101 Townsend Street,'],
-    ['a GitHub Pages szolgáltatás szolgálja ki (üzemeltető: GitHub, Inc., 88 Colin P. Kelly Jr. Street,', 'a Cloudflare Pages szolgáltatás szolgálja ki (üzemeltető: Cloudflare, Inc., 101 Townsend Street,'],
+    ['GitHub, Inc. (GitHub Pages szolgáltatás), 88 Colin P. Kelly Jr. Street,', 'Cloudflare, Inc. (Cloudflare tárhelyszolgáltatás), 101 Townsend Street,'],
+    ['a GitHub Pages szolgáltatás szolgálja ki (üzemeltető: GitHub, Inc., 88 Colin P. Kelly Jr. Street,', 'a Cloudflare tárhelyszolgáltatása szolgálja ki (üzemeltető: Cloudflare, Inc., 101 Townsend Street,'],
     ['a GitHub, Inc. nyilvános Adatvédelmi Nyilatkozata (docs.github.com)', 'a Cloudflare, Inc. nyilvános Adatvédelmi Nyilatkozata (cloudflare.com/privacypolicy)'],
-    ['saját tárhelyére (GitHub Pages)', 'saját tárhelyére (Cloudflare Pages)'],
+    ['saját tárhelyére (GitHub Pages)', 'saját tárhelyére (Cloudflare)'],
     ['A GitHub, Inc. és a Google LLC', 'A Cloudflare, Inc., a GitHub, Inc. és a Google LLC']
   ];
   function apply() {
