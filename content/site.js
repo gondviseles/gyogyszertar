@@ -1503,7 +1503,9 @@ window.GY_CONTENT = {
    "thumb": "szinezok/23-t.jpg"
   }
  ],
- "szovegek": {},
+ "szovegek": {
+  "hero.cim": "Gondviselés Orgovány"
+ },
  "velemenyek": [
   {
    "text": "Udvarias kiszolgálás!",
@@ -1879,5 +1881,5 @@ window.GY_CONTENT = {
    "apiKey": "AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o"
   }
  },
- "rev": 1798446888297
+ "rev": 1798447006366
 };
