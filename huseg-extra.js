@@ -68,6 +68,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]
    (await getDocs(query(collection(db,'requests'),where('uid','==',u.uid)))).forEach(d=>all.push(d.ref));
    const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode((u.email||'').toLowerCase()))),b=>b.toString(16).padStart(2,'0')).join('');
    for(const d of (await getDocs(collection(ref,'claims'))).docs)await setDoc(doc(db,'used',d.id+'_'+key),{uid:u.uid,code:d.id}).catch(()=>{});
+   if((await getDoc(doc(ref,'log','hirlevel'))).exists())await setDoc(doc(db,'used','hirlevel_'+key),{uid:u.uid,code:'hirlevel'}).catch(()=>{});
    for(let i=0;i<all.length;i+=400){const w=writeBatch(db);all.slice(i,i+400).forEach(r=>w.delete(r));await w.commit()}
    await deleteDoc(ref)}
   await deleteUser(u);['gy_taj_','gy_tajk_'].forEach(k=>localStorage.removeItem(k+u.uid));localStorage.removeItem('gy_member');alert('A fiókját töröltük.');location.reload()}

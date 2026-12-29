@@ -74,7 +74,9 @@ async function tasks(u){const box=$('tasks');try{const[t,q]=await Promise.all([g
    b.onclick=async()=>{b.disabled=true;m.textContent='Ellenőrzés…';try{await u.reload();
      if(!u.emailVerified){await sendEmailVerification(u);m.textContent='Előbb erősítse meg az e-mail-címét: elküldtük a levelet. Utána koppintson ide újra.';b.disabled=false;return}
      await u.getIdToken(true);
-     await runTransaction(db,async t=>{const me=(await t.get(ref)).data(),n=(await t.get(d.ref)).data().points;t.update(ref,{points:me.points+n});t.set(lg,{delta:n,note:'Hírlevél-feliratkozás',at:serverTimestamp()})});
+     const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode((u.email||'').toLowerCase()))),x=>x.toString(16).padStart(2,'0')).join('');
+     const give=mark=>runTransaction(db,async t=>{const me=(await t.get(ref)).data(),n=(await t.get(d.ref)).data().points;t.update(ref,mark?{points:me.points+n,news:true}:{points:me.points+n});if(mark)t.set(doc(db,'used','hirlevel_'+key),{uid:u.uid,code:'hirlevel'});t.set(lg,{delta:n,note:'Hírlevél-feliratkozás',at:serverTimestamp()})});
+     try{await give(true)}catch(x){if(x.code!=='permission-denied')throw x;await give(false)}   // régi szabályokkal is működik
      m.textContent='Jóváírva';b.remove();tasks(u)}
     catch(e){b.disabled=false;m.textContent=e.code==='permission-denied'?'Ez a cím még nincs megerősítve a hírlevéllistán: '+u.email+'. Iratkozzon fel ezzel a címmel, erősítse meg az e-mailben kapott gombbal, majd próbálja újra.':'Most nem sikerült, próbálja újra később.'}}}
   else if(st[d.id])add('p',st[d.id]==='done'?'Jóváírva':st[d.id]==='rejected'?'Elutasítva':'Jóváhagyásra vár');
