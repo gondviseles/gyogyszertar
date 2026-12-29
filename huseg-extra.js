@@ -49,7 +49,7 @@ const fallback=async()=>{try{base=base||await(await fetch('/huseg-alap.txt')).te
 let ask=new URLSearchParams(location.search).has('aff');
 onSnapshot(doc(db,'legal','szabalyzat'),async s=>{terms=s.exists()?s.data():{version:1,text:await fallback()};try{localStorage.setItem('gy_arf_cim',terms.title||'')}catch{}check();if(ask){ask=false;read()}},async()=>{terms={version:1,text:await fallback()};check()});
 onAuthStateChanged(au,u=>{off.forEach(f=>f());off=[];uid=null;lock();susp=false;sus.hidden=true;if(!u)return;
- off=[onSnapshot(doc(db,'members',u.uid),s=>{if(!s.exists())return;points=s.data().points;draw();const was=susp;susp=!!s.data().suspended;sus.hidden=!susp;if(susp){uid=u.uid;n++;lock()}else if(!uid||was){uid=u.uid;check()}}),
+ off=[onSnapshot(doc(db,'members',u.uid),s=>{if(!s.exists())return;points=s.data().points;draw();const was=susp,del=!!s.data().deleting;susp=!!s.data().suspended&&!del;if(del&&!s.metadata.hasPendingWrites)setTimeout(()=>window.husegTorlesFolytat?.(),600);sus.hidden=!susp;if(susp){uid=u.uid;n++;lock()}else if(!uid||was){uid=u.uid;check()}}),
   onSnapshot(collection(db,'rewards'),s=>{offers=s.docs.map(d=>d.data()).sort((a,b)=>(a.order??a.points)-(b.order??b.points));draw()},()=>draw())]});
 
 /* Pontlejárat: a legrégebbi pontok fogynak először */
@@ -57,22 +57,49 @@ const {getDocs,runTransaction,query,where,writeBatch,updateDoc,deleteDoc}=await 
 window.husegLejar=async uid=>{const ref=doc(db,'members',uid),h=(await getDoc(doc(db,'legal','pont'))).data()?.lejarat;
  const e=lejartPont(tetelek((await getDocs(collection(ref,'log'))).docs.map(d=>({id:d.id,...d.data()})),h));if(e<=0)return;const l=doc(ref,'log','lej-'+new Date().toISOString().slice(0,10));
  await runTransaction(db,async t=>{const p=(await t.get(ref)).data().points;if((await t.get(l)).exists())return;const n=Math.min(e,p);if(n<1)return;t.update(ref,{points:p-n});t.set(l,{delta:-n,note:'Lejárt pontok',at:serverTimestamp()})})};
-/* Fiók törlése */
-const {deleteUser}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]'),u=au.currentUser;if(!b||!u)return;e.preventDefault();
- if(Date.now()-Date.parse(u.metadata.lastSignInTime)>24e4)return alert('A biztonság kedvéért lépjen ki, lépjen be újra, majd koppintson ismét a törlésre.');
- if(!confirm('Végleg törli a fiókját? A pontok és kuponok elvesznek.'))return;b.disabled=true;
- try{const ref=doc(db,'members',u.uid);
-  if((await getDoc(ref)).exists()){await updateDoc(ref,{deleting:true,suspended:true});
-   const all=[];for(const c of['claims','log','consent','notifs','tokens'])(await getDocs(collection(ref,c))).forEach(d=>all.push(d.ref));
-   (await getDocs(query(collection(db,'requests'),where('uid','==',u.uid)))).forEach(d=>all.push(d.ref));
-   const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode((u.email||'').toLowerCase()))),b=>b.toString(16).padStart(2,'0')).join('');
-   for(const d of (await getDocs(collection(ref,'claims'))).docs)await setDoc(doc(db,'used',d.id+'_'+key),{uid:u.uid,code:d.id}).catch(()=>{});
-   if((await getDoc(doc(ref,'log','hirlevel'))).exists())await setDoc(doc(db,'used','hirlevel_'+key),{uid:u.uid,code:'hirlevel'}).catch(()=>{});
-   for(let i=0;i<all.length;i+=400){const w=writeBatch(db);all.slice(i,i+400).forEach(r=>w.delete(r));await w.commit()}
-   await deleteDoc(ref)}
-  await deleteUser(u);['gy_taj_','gy_tajk_'].forEach(k=>localStorage.removeItem(k+u.uid));localStorage.removeItem('gy_member');alert('A fiókját töröltük.');location.reload()}
- catch(x){b.disabled=false;alert('A törlés nem sikerült ('+(x.code||x)+'). Próbálja újra.')}});
+/* Fiók törlése: egy ablakban, kijelentkezés nélkül; a félbemaradt törlés folytatható */
+const {deleteUser,reauthenticateWithPopup,reauthenticateWithCredential,GoogleAuthProvider,EmailAuthProvider}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+async function torol(u){
+ const ref=doc(db,'members',u.uid);
+ if((await getDoc(ref)).exists()){await updateDoc(ref,{deleting:true,suspended:true});
+  const all=[];for(const c of['claims','log','consent','notifs','tokens'])(await getDocs(collection(ref,c))).forEach(d=>all.push(d.ref));
+  (await getDocs(query(collection(db,'requests'),where('uid','==',u.uid)))).forEach(d=>all.push(d.ref));
+  const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode((u.email||'').toLowerCase()))),b=>b.toString(16).padStart(2,'0')).join('');
+  for(const d of (await getDocs(collection(ref,'claims'))).docs)await setDoc(doc(db,'used',d.id+'_'+key),{uid:u.uid,code:d.id}).catch(()=>{});
+  if((await getDoc(doc(ref,'log','hirlevel'))).exists())await setDoc(doc(db,'used','hirlevel_'+key),{uid:u.uid,code:'hirlevel'}).catch(()=>{});
+  for(let i=0;i<all.length;i+=400){const w=writeBatch(db);all.slice(i,i+400).forEach(r=>w.delete(r));await w.commit()}
+  await deleteDoc(ref)}
+ await deleteUser(u);['gy_taj_','gy_tajk_'].forEach(k=>localStorage.removeItem(k+u.uid));localStorage.removeItem('gy_member')}
+let torloAblak=null;
+function torlesAblak(felbemaradt){
+ const u=au.currentUser;if(!u||torloAblak)return;
+ const friss=Date.now()-Date.parse(u.metadata.lastSignInTime)<24e4,google=u.providerData.some(p=>p.providerId==='google.com');
+ torloAblak=document.createElement('dialog');torloAblak.style.cssText='max-width:340px;width:calc(100% - 40px);border:0;border-radius:16px;padding:20px';
+ const add=(tag,text,css)=>{const e=document.createElement(tag);e.textContent=text;if(css)e.style.cssText=css;torloAblak.append(e);return e};
+ add('h3','Fiók törlése','margin-top:0');
+ add('p',felbemaradt?'A törlés korábban félbemaradt. Fejezze be az alábbi gombbal.':'A fiókja, a pontjai és a kuponjai véglegesen törlődnek.');
+ let jelszo=null;
+ if(!friss&&!google){jelszo=add('input','','width:100%;box-sizing:border-box;padding:12px;font-size:16px');jelszo.type='password';jelszo.placeholder='A jelszava';jelszo.autocomplete='current-password'}
+ else if(!friss)add('p','A gomb után válassza ki ugyanazt a Google-fiókot.');
+ const uzen=add('p','','color:#b3261e;min-height:1.2em');
+ const igen=add('button','Végleg törlöm','width:100%;padding:13px;border:0;border-radius:10px;background:#b3261e;color:#fff;font-size:16px');
+ const nem=add('button','Mégsem','width:100%;padding:12px;margin-top:8px;border:1px solid #888;border-radius:10px;background:none;color:inherit;font-size:16px');
+ igen.type=nem.type='button';
+ const zar=()=>{torloAblak.close();torloAblak.remove();torloAblak=null};
+ nem.onclick=zar;torloAblak.addEventListener('cancel',e=>e.preventDefault());
+ igen.onclick=async()=>{
+  if(jelszo&&!jelszo.value)return uzen.textContent='Írja be a jelszavát.';
+  igen.disabled=nem.disabled=true;
+  try{
+   if(jelszo)await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,jelszo.value));
+   else if(!friss)await reauthenticateWithPopup(u,new GoogleAuthProvider());
+   uzen.textContent='Törlés folyamatban… ne zárja be.';
+   await torol(u);alert('A fiókját töröltük.');location.reload()}
+  catch(x){igen.disabled=nem.disabled=false;const c=x.code||'';
+   uzen.textContent=/wrong-password|invalid-credential|missing-password/.test(c)?'Hibás jelszó.':/user-mismatch/.test(c)?'Másik Google-fiókot választott.':/popup/.test(c)?'A Google-ablak bezárult vagy le van tiltva. Próbálja újra.':/network|unavailable/.test(c)?'Nincs internetkapcsolat. Próbálja újra.':/permission-denied/.test(c)?'Ezt a fiókot nem lehet innen törölni. Kérjük, írjon nekünk a gyógyszertár e-mail-címére.':'A törlés nem sikerült ('+(c||x)+'). Próbálja újra.'}};
+ document.body.append(torloAblak);torloAblak.showModal()}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;e.preventDefault();torlesAblak(false)});
+window.husegTorlesFolytat=()=>torlesAblak(true);
 
 /* Hűségkártya: kártyaszám, és koppintásra nagy kód alulról felnyíló panelen; közben a kijelző nem alszik el. */
 /* Kártyaszám: a fiókazonosítóból képzett 9 jegyű szám (az oldalon és az adminban ugyanez a képlet). */

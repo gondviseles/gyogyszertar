@@ -99,7 +99,7 @@ $('gg').onclick=async()=>{pend=null;try{const r=await signInWithPopup(au,new Goo
 $('cx').onclick=()=>signOut(au);
 /* E-mail-cím megerősítése: profil (tagság) csak megerősített címmel jön létre. */
 const verify=async(u,again)=>{const m=$('cmm');try{au.languageCode='hu';const k='gy_ver_'+u.uid;if(again||!sessionStorage.getItem(k)){await sendEmailVerification(u);sessionStorage.setItem(k,'1')}
- m.textContent='Megerősítő levelet küldtünk a fenti címre (nézze meg a levélszemetet is). Kattintson a benne lévő linkre, majd koppintson a „Befejezés” gombra. '}
+ m.textContent='Megerősítő levelet küldtünk a fenti címre (nézze meg a levélszemetet is). A feladó „noreply”, a link a gondviseles-web-admin.firebaseapp.com címre mutat: ez a Gondviselés Gyógyszertár hivatalos (Google Firebase) belépési szolgáltatása. Kattintson rá, majd koppintson a „Befejezés” gombra. '}
  catch(x){m.textContent=x.code==='auth/too-many-requests'?'Túl sok levélkérés. Várjon néhány percet. ':'A megerősítő levél küldése nem sikerült. '}
  const b=document.createElement('button');b.type='button';b.textContent='Új levél kérése';b.onclick=()=>{b.disabled=true;verify(u,true)};m.append(b)};
 $('cs').onclick=async()=>{const u=au.currentUser,last=$('cv').value.trim(),first=$('ck').value.trim();if(!last||!first||!$('cok').checked||!$('csz').checked){if(!$('csz').checked)$('csz').parentNode.classList.add('bad');bad(!last&&$('cv'),!first&&$('ck'),!$('cok').checked&&$('cok').parentNode);return $('cmm').textContent=$('cok').checked?'Adja meg a vezeték- és keresztnevét.':'El kell fogadnia az adatkezelési tájékoztatót.'}
