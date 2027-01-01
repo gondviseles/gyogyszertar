@@ -275,8 +275,13 @@
   var frames = {}, shown = null, own = null, ownUrl = '';
   function path(u) { var x = new URL(u, W.location.href); return x.pathname + x.search + x.hash; }
   function setUrl(u) { try { W.history.replaceState(W.history.state, '', u); } catch (e) {} }
-  function tabGo(k, href, reset) {
+  function tabGo(k, href, reset, back) {
     if (own === null) { own = routeKey() || 'other'; ownUrl = path(W.location.href); }
+    var cur = shown || own;
+    if (!back && k !== cur) try {                              // minden fülváltás visszaléphető
+      W.history.replaceState(Object.assign({}, W.history.state, { gyTab: cur }), '');
+      W.history.pushState({ gyTab: k }, '');
+    } catch (e) {}
     var f = frames[k];
     if (k === own && !reset) { shown = null; setUrl(ownUrl); }
     else if (k === own && !shown) { W.location.href = href; return; }
@@ -286,7 +291,7 @@
         f.addEventListener('load', function () { if (shown === k) try { setUrl(path(f.contentWindow.location.href)); } catch (e) {} });
         D.body.appendChild(f); setUrl(path(href));
       } else {
-        try { if (reset && f.contentWindow.location.pathname !== new URL(href).pathname) f.src = href; else setUrl(path(f.contentWindow.location.href)); } catch (e) {}
+        try { if (reset && f.contentWindow.location.pathname !== new URL(href).pathname) f.contentWindow.location.href = href; else setUrl(path(f.contentWindow.location.href)); } catch (e) {}
       }
       shown = k;
     }
@@ -316,6 +321,44 @@
       } catch (e) {}
     }, 250);
   }
+  /* Vissza gomb / legyintés: előbb a nyitott ablak záródik, utána az előző fül vagy oldal jön */
+  var layers = [], skip = 0, waiting = [];
+  function push(l) { layers.push(l); try { W.history.pushState(Object.assign({}, W.history.state, { gyLayer: layers.length }), ''); } catch (e) {} }
+  function opened(k, close) { if (layers.concat(waiting).some(function (l) { return l.k === k; })) return; var l = { k: k, close: close }; if (skip) waiting.push(l); else push(l); }
+  function closed(k) {
+    waiting = waiting.filter(function (l) { return l.k !== k; });
+    for (var i = layers.length - 1; i >= 0; i--) if (layers[i].k === k) { layers.splice(i, 1); skip++; W.history.back(); return; }
+  }
+  if (!embedded) {
+    var DP = W.HTMLDialogElement && W.HTMLDialogElement.prototype;
+    if (DP && DP.showModal) {
+      var show = DP.showModal;
+      DP.showModal = function () {
+        var d = this; show.call(d);
+        if (!d.gyWatch) { d.gyWatch = 1; d.addEventListener('close', function () { closed(d); }); }
+        opened(d, function () {
+          if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close();
+          else opened(d, this.close || function () {});         // nem bezárható ablak: marad
+        });
+      };
+    }
+    var pw = false, np = false;
+    new MutationObserver(function () {
+      var a = !!$('.pw-wrap.on'), b = !!$('#gy-np');
+      if (a !== pw) { pw = a; if (a) opened('pw', function shut() { var x = $('.pw-wrap.on .pw-back'); if (x) x.click(); if ($('.pw-wrap.on')) opened('pw', shut); else pw = false; }); else closed('pw'); }
+      if (b !== np) { np = b; if (b) opened('np', function () { if (W.gyBellClick) W.gyBellClick(); }); else closed('np'); }
+    }).observe(H, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  }
+  W.addEventListener('popstate', function (e) {
+    if (skip) { skip--; if (!skip) waiting.splice(0).forEach(push); return; }
+    var l = layers.pop(); if (l) { l.close(); return; }
+    if (tabframe || embedded || own === null) return;
+    var k = (e.state && e.state.gyTab) || own;
+    if (k === (shown || own)) return;
+    var t = TABS.filter(function (x) { return x.k === k; })[0];
+    if (k === own || t) tabGo(k, t ? new URL(t.href, W.location.href).href : ownUrl, false, true);
+  });
+
   /* újratöltés után a görgetés is ott folytatódik, ahol volt */
   var sk = 'gyscroll:' + W.location.pathname, want = 0;
   try { var nav0 = W.performance.getEntriesByType('navigation')[0]; if (nav0 && nav0.type === 'reload') want = +SS(sk) || 0; } catch (e) {}

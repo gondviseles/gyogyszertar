@@ -1,6 +1,6 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Napi meglepetés – Gondviselés Gyógyszertár</title>
 <meta name="theme-color" content="#17523d">
-<script src="/pwa-shell.js?v=1.0.62"></script><style>
+<script src="/pwa-shell.js?v=1.0.63"></script><style>
 html{background:#eef3ee}body{margin:0;font:16px/1.45 system-ui,-apple-system,sans-serif;background:#f2f5ef;color:#14281c;text-align:center}
 #pg{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 #pg .top{background:radial-gradient(120% 80% at 50% 55%,#2b7a52,#0f2a1b 70%);color:#fff;padding:16px 16px 30px;border-radius:32px}
@@ -46,7 +46,7 @@ html,body{height:100%;overflow:hidden}
 #pg header{position:relative;z-index:3}.sc{margin-top:-28px;padding-top:40px!important}
 #pd>div{padding:0}#pd h2{margin:4px 0 10px;text-align:left;font-size:22px}#pd button{float:right;width:34px;height:34px;margin:0;padding:0}
 </style></head>
-<body><main id="pg"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Hűségpontok</h1><button id="pp" type="button" hidden><span id="pt"></span> ›</button></header>
+<body><main id="pg"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="if(history.length>1&&/\/husegpontok/.test(document.referrer))history.back();else top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Hűségpontok</h1><button id="pp" type="button" hidden><span id="pt"></span> ›</button></header>
 <div class="sc"><div class="top"><h2 id="t">Napi meglepetés</h2><p class="sub">Ingyenes, vásárlás nélkül</p>
 <div id="w"><svg id="s" viewBox="-100 -100 200 200" role="img" aria-label="Sorsolókerék"></svg><div id="hub"></div></div></div>
 <div class="body"><p id="m" aria-live="polite">Betöltés…</p><button id="again" type="button" hidden>Újrapróbálom</button><button id="go" disabled>Pörgetek</button>
@@ -64,7 +64,7 @@ let c,next=0,extra=0,busy=true,turn=0,timer;const say=t=>$('m').textContent=t;
 if(top!==self)top.location.replace(location.href);
 let PU;const push=import('/huseg-push.js').then(m=>PU=m).catch(()=>{});
 $('nt').onchange=async()=>{const on=$('nt').checked;$('nt').disabled=true;try{$('ntm').textContent=await PU.setDraw(on,c.url)}catch{$('nt').checked=!on;$('ntm').textContent='Nem sikerült, próbálja újra.'}$('nt').disabled=false};
-const api=async p=>{const r=await fetch(c.url.replace(/\/$/,'')+p,{method:'POST',headers:{Authorization:'Bearer '+await au.currentUser.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({accept:c.rulesVersion})}),j=await r.json();if(!r.ok)throw j;return j};
+const api=async p=>{const r=await fetch(c.url.replace(/\/$/,'')+p,{method:'POST',headers:{Authorization:'Bearer '+await au.currentUser.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({accept:c.rulesVersion})}),j=await r.json();if(!r.ok)throw Object.assign(j,{status:r.status});return j};
 /* a felirat sorokra törik és addig kisebbedik, amíg a cikkelyébe befér */
 const GIFT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.500S10 2 12 7c2-5 5-4 5-2.500S15 7 12 7"/></svg>';
 /* Hűségpontok fejléce: egyenleg és pont történet */
@@ -90,23 +90,28 @@ function tick(){clearTimeout(timer);const left=next-Date.now();$('go').disabled=
 /* a szabályzat elfogadását fiókonként és szabályzat-verziónként jegyezzük meg */
 const rk=()=>'gy_szab_'+au.currentUser.uid,NEED='Pörgetés előtt előbb fogadja el a játékszabályzatot.';
 function remember(){try{$('ok').checked?localStorage.setItem(rk(),c.rulesVersion):localStorage.removeItem(rk())}catch{}}
-function restore(accepted){let v;try{v=localStorage.getItem(rk())}catch{}if(v===String(c.rulesVersion)||accepted===c.rulesVersion){$('ok').checked=true;remember()}}
+function restore(accepted){let v;try{v=localStorage.getItem(rk())}catch{}const ok=v===String(c.rulesVersion)||accepted===c.rulesVersion;$('ok').checked=ok;if(ok)remember();return !ok&&(!!v||accepted!=null)}
+const CHANGED='A játékszabályzat frissült. Olvassa el, és fogadja el újra.';
+async function renew(){$('ok').checked=false;try{localStorage.removeItem(rk())}catch{}try{c=(await within(getDoc(doc(db,'draw','config')))).data()||c;localStorage.setItem('gy_draw',JSON.stringify(c));draw()}catch{}$('ok').closest('.opts').classList.add('need')}
 $('ok').onchange=()=>{remember();const box=$('ok').closest('.opts');box.classList.remove('need');if($('m').textContent===NEED)say('');tick()};$('r').onclick=e=>{e.preventDefault();$('dt').textContent=c?.rules||'';$('d').showModal()};
 $('go').onclick=async()=>{if(!$('ok').checked){const box=$('ok').closest('.opts');say(NEED);box.classList.add('need');box.scrollIntoView({behavior:'smooth',block:'nearest'});return}remember();busy=true;tick();say('Sorsolás…');try{const x=await api('/spin'),again=x.type==='respin',step=360/c.prizes.length;turn+=1800+((360-(x.slice+.5)*step-turn%360)+720)%360;$('s').style.transform=`rotate(${turn}deg)`;
   setTimeout(()=>{points();extra=x.extra||0;if(again){busy=false;next=x.next;say('Újrapörgetés! Pörgethet még egyszer.');return tick()}say(x.type==='none'?x.name:'Gratulálunk! Nyereménye: '+x.name+(x.type==='points'?'':' – a Hűségkártya alatt találja.'));busy=false;next=x.next;setTimeout(tick,6000);$('go').disabled=true},4700)}
- catch(e){busy=false;next=e.next||0;say(e.error||'Nincs kapcsolat, próbálja újra.');if(next)tick();else $('go').disabled=false}};
+ catch(e){busy=false;if(e.status===412){await renew();say(CHANGED);$('go').disabled=false;return}next=e.next||0;say(e.error||'Nincs kapcsolat, próbálja újra.');if(next)tick();else $('go').disabled=false}};
 try{const old=JSON.parse(localStorage.getItem('gy_draw'));if(old?.prizes&&old.mode!=='off'){c=old;$('t').textContent=c.title;draw()}}catch{}
 const within=(p,ms=9000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('idő')),ms))]);
 async function load(u,n=1){$('again').hidden=true;
  try{const d=(await within(getDoc(doc(db,'draw','config')))).data();
   if(!d||d.mode==='off'||(d.mode==='timed'&&(Date.now()<d.from||Date.now()>d.to))){busy=true;$('go').disabled=true;return say('A játék most nem elérhető.')}
   c=d;try{localStorage.setItem('gy_draw',JSON.stringify(d))}catch{}$('t').textContent=c.title;draw();restore();
-  if(!u.emailVerified)await u.reload();
-  if(!u.emailVerified){try{await sendEmailVerification(u)}catch{}return say('Erősítse meg az e-mail-címét (elküldtük a levelet), majd nyissa meg újra.')}
+  if(!u.emailVerified)await within(u.reload());
+  if(!u.emailVerified){try{await within(sendEmailVerification(u))}catch{}return say('Erősítse meg az e-mail-címét (elküldtük a levelet), majd nyissa meg újra.')}
   /* friss megerősítés után a régi belépési azonosító még „megerősítetlen” lenne a szerver szemében */
-  if(!(await u.getIdTokenResult()).claims.email_verified)await u.getIdToken(true);
-  const st=await within(api('/status'));next=st.next;extra=st.extra||0;restore(st.accepted);busy=false;say('');tick();
+  if(!(await within(u.getIdTokenResult())).claims.email_verified)await within(u.getIdToken(true));
+  const st=await within(api('/status'));next=st.next;extra=st.extra||0;const old=restore(st.accepted);busy=false;say('');tick();if(old){clearTimeout(timer);say(CHANGED)}
   push.then(()=>{if(PU){$('nt').checked=!!st.notify;$('nt').disabled=false}})}
  catch(e){if(n<3)return setTimeout(()=>load(u,n+1),1200*n);say(e.error||'Lassú vagy megszakadt a kapcsolat.');$('again').hidden=false;$('again').onclick=()=>{say('Betöltés…');load(u)}}}
-let started;onAuthStateChanged(au,u=>{if(!u)return say('A játékhoz lépjen be a Hűségpontok oldalon.');if(started)return;started=true;points();load(u)});
+/* ha a belépés ellenőrzése elakad (főleg iPhone-on), egyszer magától újratölt, utána gombot kínál */
+let started;setTimeout(()=>{if(started)return;try{if(!sessionStorage.getItem('gy_wr')){sessionStorage.setItem('gy_wr','1');return location.reload()}}catch{}say('Nem sikerült betölteni a játékot.');$('again').hidden=false;$('again').onclick=()=>location.reload()},7000);
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+onAuthStateChanged(au,u=>{if(!u)return say('A játékhoz lépjen be a Hűségpontok oldalon.');if(started)return;started=true;try{sessionStorage.removeItem('gy_wr')}catch{}points();load(u)});
 </script></body></html>

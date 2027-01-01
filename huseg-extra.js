@@ -113,7 +113,11 @@ const sheet=el('dialog',document.body,'','hk'),hd=el('div',sheet,'','hkh'),x=el(
 const big=el('div',el('div',sheet,'','hkb'),'','hkw'),qbox=el('div',big),num=el('b',big);el('p',sheet,'Mutassa fel a kódot a gyógyszertárban. Ha nem olvasható be, mondja be a kártyaszámot.');
 let lockS=null;
 const wake=async()=>{try{if(sheet.open&&!lockS){lockS=await navigator.wakeLock.request('screen');lockS.addEventListener('release',()=>lockS=null);if(!sheet.open)lockS.release()}}catch{}};
-hcard.onclick=()=>{if(!$('qr').firstChild)return;qbox.innerHTML=$('qr').innerHTML;num.textContent=kn.textContent;sheet.showModal();wake()};
+const ttl=hd.querySelector('b'),tip=sheet.lastChild,pic=el('img',sheet);pic.alt='';pic.style.cssText='display:block;max-width:70%;max-height:30vh;margin:12px auto 24px;border-radius:14px';
+const panel=(title,code,text,label,img)=>{ttl.textContent=title;qbox.innerHTML=code;num.textContent=label;tip.textContent=text;pic.hidden=!img;if(img)pic.src=img;sheet.showModal();sheet.scrollTop=0;wake()};
+const CARDTIP=tip.textContent;
+hcard.onclick=()=>{if($('qr').firstChild)panel('Hűségkártya',$('qr').innerHTML,CARDTIP,kn.textContent)};
+window.husegKupon=(title,code,img)=>panel('Kupon',code,title+' – mutassa fel a kódot a gyógyszertárban.','',img);
 x.onclick=()=>sheet.close();sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()};
 sheet.onclose=()=>{lockS?.release().catch(()=>{});lockS=null};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
