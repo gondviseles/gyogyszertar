@@ -1,5 +1,5 @@
 {
-  "version": "1.0.59",
-  "released": "2026-12-24",
-  "notes": "Kétféle tárhellyel kompatibilis kiadás."
+  "version": "1.0.61",
+  "released": "2027-01-01",
+  "notes": "Elutasított extra pontos kérés újra beküldhető, értesítéssel és piros X jelöléssel."
 }
