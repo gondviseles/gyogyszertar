@@ -14,12 +14,14 @@
   try { standalone = W.matchMedia('(display-mode: standalone)').matches || W.navigator.standalone === true; } catch (e) {}
   var forced = qs('gyapp');
   try { if (forced) W.sessionStorage.setItem('gyapp', '1'); else if (W.sessionStorage.getItem('gyapp') === '1') forced = true; } catch (e) {}
-  if (!standalone && !forced) return;
+  var tabframe = false;                                        // állandóan nyitva tartott fül (keretben)
+  try { tabframe = W.name === 'gy-tab' && W.parent !== W && !!W.parent.gyTabGo; } catch (e) {}
+  if (!standalone && !forced && !tabframe) return;
   if (H.classList.contains('gy-app')) return;                  // már betöltődött
 
   /* aloldal egy fiók belsejében (iframe): nincs saját fejléc és sáv, csak a tartalom */
   var embedded = false;
-  try { embedded = W.top !== W.self && !qs('gyapp') && W.parent.document.documentElement.classList.contains('gy-app'); } catch (e) {}
+  try { embedded = !tabframe && W.top !== W.self && !qs('gyapp') && W.parent.document.documentElement.classList.contains('gy-app'); } catch (e) {}
   H.classList.add('gy-app');
   if (embedded) H.classList.add('gy-embedded');
   /* betöltés közben: a fejléc helye és az alsó sáv már a végleges, a félkész tartalom nem látszik */
@@ -203,7 +205,7 @@
     lens.style.width = cur.offsetWidth + 'px'; lens.style.transform = 'translateX(' + cur.offsetLeft + 'px)'; lens.classList.add('on');
     if (instant) { void lens.offsetWidth; lens.style.transition = ''; }
   }
-  function syncTabs(instant) { curKey = soonOn ? 'loyal' : routeKey(); moveLens(curKey, instant); }
+  function syncTabs(instant) { curKey = soonOn ? 'loyal' : shown || routeKey(); moveLens(curKey, instant); }
 
   /* Hűségpontok: helyőrző oldal (a hűségrendszer külön munkafolyamatban készül) */
   var soon = el('div', '', '<div class="gy-soon-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC.loyal + '</svg></div><h2>Hűségpontok</h2><p>A hűségkártya hamarosan érkezik: pontgyűjtés, kuponok és kedvezmények egy helyen.</p>');
@@ -230,6 +232,7 @@
     if (sheet) closeSheet(true);
     
     if (soonOn) setSoon(false);
+    if (shown && k === curKey) { tabGo(k, a.href, true); moveLens(k); return; }   // aktív fülre újra koppintva: a fül kezdőlapja
     var onHome = k === 'home' && routeKey() === 'home';
     if (k === curKey && !soonOn || onHome && ($('#view-index') || { classList: { contains: function () { return false; } } }).classList.contains('active')) {
       moveLens(k); var ck = $('#check'); if (ck) ck.checked = false; return;
@@ -237,7 +240,7 @@
     moveLens(k);                                              // a jelölés átcsúszik a kiválasztott fülre,
     clearTimeout(navTimer);
     try { W.navigator.serviceWorker.controller.postMessage({ type: 'GY_FAST', path: new URL(a.href).pathname }); } catch (e) {}   // fülváltás: azonnal a gyorsítótárból
-    navTimer = setTimeout(function () { W.location.href = a.href; }, reduce ? 0 : 120);   // és csak utána vált az oldal
+    navTimer = setTimeout(function () { tabGo(k, a.href); }, reduce ? 0 : 120);   // és csak utána jelenik meg a fül
   }
   bar.addEventListener('pointerdown', function (e) {
     if (e.button > 0) return;
@@ -265,6 +268,65 @@
     if (e.detail === 0) commit(a);                            // billentyűzet / képernyőolvasó
   });
   bar.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* ---------- fülek oldalbetöltés nélkül (csak az appban) ----------
+     Az elsőként betöltött oldal marad alul, a többi fül egy-egy keretben nyílik meg egyszer, és nyitva marad.
+     A címsor követi a látható fület, ezért újratöltéskor ugyanott nyílik meg az app. */
+  var frames = {}, shown = null, own = null, ownUrl = '';
+  function path(u) { var x = new URL(u, W.location.href); return x.pathname + x.search + x.hash; }
+  function setUrl(u) { try { W.history.replaceState(W.history.state, '', u); } catch (e) {} }
+  function tabGo(k, href, reset) {
+    if (own === null) { own = routeKey() || 'other'; ownUrl = path(W.location.href); }
+    var f = frames[k];
+    if (k === own && !reset) { shown = null; setUrl(ownUrl); }
+    else if (k === own && !shown) { W.location.href = href; return; }
+    else {
+      if (!f) {
+        f = frames[k] = el('iframe', 'gy-tf'); f.name = 'gy-tab'; f.title = k; f.src = href;
+        f.addEventListener('load', function () { if (shown === k) try { setUrl(path(f.contentWindow.location.href)); } catch (e) {} });
+        D.body.appendChild(f); setUrl(path(href));
+      } else {
+        try { if (reset && f.contentWindow.location.pathname !== new URL(href).pathname) f.src = href; else setUrl(path(f.contentWindow.location.href)); } catch (e) {}
+      }
+      shown = k;
+    }
+    H.classList.toggle('gy-tabbed', !!shown); H.classList.remove('gy-frame-over');
+    Object.keys(frames).forEach(function (x) { frames[x].classList.toggle('on', x === shown); });
+    syncTabs();
+    try { var w = shown ? frames[shown].contentWindow : W; w.dispatchEvent(new w.Event('gy-show')); } catch (e) {}
+  }
+  var tc = D.createElement('style');
+  tc.textContent = 'iframe.gy-tf{position:fixed;left:0;top:0;width:100%;height:100%;box-sizing:border-box;border:0;border-top:env(safe-area-inset-top,0px) solid #17523d;background:#f4f7f4;z-index:98400;visibility:hidden}iframe.gy-tf.on{visibility:visible}' +
+    'html.gy-tabbed body>:not(.gy-tf):not(#gy-tabbar){visibility:hidden!important}html.gy-frame-over #gy-tabbar{display:none!important}' +
+    (tabframe ? 'html #gy-tabbar{visibility:hidden!important}' : '');
+  D.head.appendChild(tc);
+  if (!tabframe && !embedded) W.gyTabGo = function (href) { var u = new URL(href, W.location.href); TABS.forEach(function (t) { if (t.href === u.pathname) tabGo(t.k, u.href); }); };
+  if (tabframe) {
+    D.addEventListener('click', function (e) {                // másik fülre mutató link: a külső váltson fület
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('#gy-tabbar') || a.target || !sameOrigin(a.href)) return;
+      var u = new URL(a.href);
+      if (u.pathname !== W.location.pathname && !u.search && !u.hash && TABS.some(function (t) { return t.href === u.pathname; })) { e.preventDefault(); W.parent.gyTabGo(u.href); }
+    }, true);
+    var was = false;
+    W.setInterval(function () {                               // felugró ablak / billentyűzet alatt a külső alsó sáv eltűnik
+      try {
+        if (!W.frameElement.classList.contains('on')) { was = false; return; }
+        var over = H.classList.contains('gy-hide-float') || H.classList.contains('gy-kbd') || !!D.querySelector('dialog[open],#gy-sheet,#gy-msg');
+        if (over !== was) { was = over; W.parent.document.documentElement.classList.toggle('gy-frame-over', over); }
+      } catch (e) {}
+    }, 250);
+  }
+  /* újratöltés után a görgetés is ott folytatódik, ahol volt */
+  var sk = 'gyscroll:' + W.location.pathname, want = 0;
+  try { var nav0 = W.performance.getEntriesByType('navigation')[0]; if (nav0 && nav0.type === 'reload') want = +SS(sk) || 0; } catch (e) {}
+  function scroller() { var m = $('main'); return m && m.scrollHeight > m.clientHeight && /auto|scroll/.test(W.getComputedStyle(m).overflowY) ? m : D.scrollingElement; }
+  var ready = !want;
+  D.addEventListener('scroll', function () { var s = ready && scroller(); if (s) SS(sk, String(Math.round(s.scrollTop))); }, { capture: true, passive: true });
+  if (want) {
+    var tries = 0, stop = function () { ready = true; W.clearInterval(iv); };
+    var iv = W.setInterval(function () { var s = scroller(); if (s) s.scrollTop = want; if (++tries > 20 || s && Math.abs(s.scrollTop - want) < 2) stop(); }, 200);
+    D.addEventListener('touchstart', stop, { once: true, passive: true });
+  }
 
   /* ---------- méretek: a főoldal pontosan a fejléc és az alsó sáv közé fér ---------- */
   var stage = null;
@@ -491,8 +553,10 @@
     W.addEventListener('hashchange', function () { setTimeout(function () { homeSync(); }, 60); });
     setTimeout(function () { layout(); syncTabs(true); }, 600);
     setTimeout(function () { layout(); }, 2500);
-    setTimeout(nextMsg, 1500);
-    W.addEventListener('cookieConsentDecided', function () { setTimeout(nextMsg, 1500); });
+    if (!tabframe) {
+      setTimeout(nextMsg, 1500);
+      W.addEventListener('cookieConsentDecided', function () { setTimeout(nextMsg, 1500); });
+    }
   }
   /* gyorsítás: a többi fül oldala csendben előre letöltődik (a service worker eltárolja), így a váltás szinte azonnali */
   function warm() {
@@ -506,7 +570,7 @@
     } catch (e) {}
   }
   function loadUpdater() { if (D.getElementById('gy-upd-js')) return; var sc = D.createElement('script'); sc.id = 'gy-upd-js'; sc.src = baseUrl + 'pwa-update.js?v=1.0.32'; sc.async = true; D.head.appendChild(sc); }
-  onReady(function () { start(); (W.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { warm(); loadUpdater(); }); });
+  onReady(function () { start(); (W.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { if (!tabframe) { warm(); loadUpdater(); } }); });
 })();
 
 /* lebegő nyitvatartás-kapszula az app főoldalán */
