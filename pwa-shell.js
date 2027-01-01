@@ -205,7 +205,7 @@
     lens.style.width = cur.offsetWidth + 'px'; lens.style.transform = 'translateX(' + cur.offsetLeft + 'px)'; lens.classList.add('on');
     if (instant) { void lens.offsetWidth; lens.style.transition = ''; }
   }
-  function syncTabs(instant) { curKey = soonOn ? 'loyal' : (shown === 'draw' ? 'loyal' : shown) || routeKey(); moveLens(curKey, instant); }
+  function syncTabs(instant) { curKey = soonOn ? 'loyal' : (shown ? tabOf[shown] || (shown === 'draw' ? 'loyal' : shown) : routeKey()); moveLens(curKey, instant); }
 
   /* Hűségpontok: helyőrző oldal (a hűségrendszer külön munkafolyamatban készül) */
   var soon = el('div', '', '<div class="gy-soon-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC.loyal + '</svg></div><h2>Hűségpontok</h2><p>A hűségkártya hamarosan érkezik: pontgyűjtés, kuponok és kedvezmények egy helyen.</p>');
@@ -274,21 +274,58 @@
      Az elsőként betöltött oldal marad alul, a többi fül egy-egy keretben nyílik meg egyszer, és nyitva marad.
      A címsor követi a látható fület, ezért újratöltéskor ugyanott nyílik meg az app. */
   var frames = {}, shown = null, own = null, ownUrl = '';
-  /* iPhone/iPad: a keretes fülek visszalépés után szétcsúsztatják a fejlécet, ezért ott hagyományos oldalváltás van */
+  /* iPhone/iPad: a böngésző visszalépése szétcsúsztatja a keretes nézetet, ezért ott NEM keletkezik előzmény: a visszalépést az app kezeli */
   var ios = /iPhone|iPad|iPod/.test(W.navigator.userAgent) || /Macintosh/.test(W.navigator.userAgent) && W.navigator.maxTouchPoints > 1;
   function path(u) { var x = new URL(u, W.location.href); return x.pathname + x.search + x.hash; }
   function setUrl(u) { try { W.history.replaceState(W.history.state, '', u); } catch (e) {} }
+  var stack = [], tabOf = {}, pageNo = 0;                      // iPhone: saját visszalépési lista
+  function urlOf(k) { try { if (k === own) return ownUrl; if (frames[k]) return frames[k].contentWindow.location.href; } catch (e) {} var t = TABS.filter(function (x) { return x.k === k; })[0]; return t ? t.href : '/porgetes'; }
+  function openPage(href) {                                   // aloldal: új keret az előző fölé, az előző megmarad
+    var u = new URL(href, W.location.href), t = TABS.filter(function (x) { return x.href === u.pathname; })[0];
+    if (t && !u.search && !u.hash) return tabGo(t.k, u.href);
+    if (u.pathname === '/porgetes') return tabGo('draw', u.href);
+    var k = 'p' + (++pageNo), seg = u.pathname.split('/')[1].replace(/\.html$/, '');
+    tabOf[k] = GROUP[seg] || curKey || 'home'; tabGo(k, u.href);
+  }
+  function goBack() {
+    var l = stack.pop(); if (!l) return;
+    if (l.close) { l.close(); return; }
+    var left = shown; tabGo(l.k, new URL(l.href, W.location.href).href, false, true);
+    if (left && tabOf[left] && frames[left]) { frames[left].remove(); delete frames[left]; }
+  }
+  if (ios && !tabframe && !embedded) W.gyNav = { back: goBack, open: openPage,
+    add: function (l) { stack.push(l); },
+    del: function (k) { for (var i = stack.length - 1; i >= 0; i--) if (stack[i].k === k && stack[i].close) { stack.splice(i, 1); return; } } };
+  function nav() { try { return tabframe ? W.parent.gyNav : W.gyNav; } catch (e) { return null; } }
+  function goPage(href) { var n = ios && nav(); if (n) n.open(href); else W.location.href = href; }
+  if (ios && !embedded) {
+    var rs = W.history.replaceState;
+    W.history.pushState = function (a, b, u) { rs.call(W.history, a, b, u); };
+    W.history.back = function () { var n = nav(); if (n) n.back(); };
+    W.gyOpen = goPage;
+    W.addEventListener('click', function (e) {                 // belső linkek: előzmény nélkül nyílnak
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || !nav() || a.closest('#gy-tabbar') || a.hasAttribute('download') || a.target === '_blank' || !/^https?:/.test(a.href) || !sameOrigin(a.href) || /\.(pdf|jpe?g|png|webp|zip|docx?)([?#]|$)/i.test(a.href)) return;
+      e.preventDefault();
+      var u = new URL(a.href);
+      if (u.hash && u.pathname === W.location.pathname) W.location.replace(a.href); else goPage(a.href);
+    });
+    var sx = null, sy = 0;                                     // visszalegyintés a bal szélről
+    D.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = e.touches.length === 1 && t.clientX < 30 ? t.clientX : null; sy = t.clientY; }, { capture: true, passive: true });
+    D.addEventListener('touchend', function (e) { var t = e.changedTouches[0]; if (sx !== null && t.clientX - sx > 60 && Math.abs(t.clientY - sy) < 70) { var n = nav(); if (n) n.back(); } sx = null; }, { capture: true, passive: true });
+  }
+
   function tabGo(k, href, reset, back) {
-    if (ios) { W.location.href = href; return; }
     if (own === null) { own = /\/porgetes/.test(W.location.pathname) ? 'draw' : routeKey() || 'other'; ownUrl = path(W.location.href); }
     var cur = shown || own;
     if (cur === 'draw') reset = false;
-    if (!back && k !== cur) try {                              // minden fülváltás visszaléphető
+    if (ios && !back && k !== cur) stack.push({ k: cur, href: urlOf(cur) });
+    if (!ios && !back && k !== cur) try {                              // minden fülváltás visszaléphető
       W.history.replaceState(Object.assign({}, W.history.state, { gyTab: cur }), '');
       W.history.pushState({ gyTab: k }, '');
     } catch (e) {}
     var f = frames[k];
-    if (k === own && !reset) { shown = null; setUrl(ownUrl); }
+    if (k === own && (!reset || shown)) { shown = null; setUrl(ownUrl); }
     else if (k === own && !shown) { W.location.href = href; return; }
     else {
       if (!f) {
@@ -311,7 +348,7 @@
     'html.gy-tabbed body>:not(.gy-tf):not(#gy-tabbar){visibility:hidden!important}html.gy-frame-over #gy-tabbar{display:none!important}' +
     (tabframe ? 'html #gy-tabbar{visibility:hidden!important}' : '');
   D.head.appendChild(tc);
-  if (!tabframe && !embedded && !ios) W.gyTabGo = function (href) { var u = new URL(href, W.location.href); TABS.forEach(function (t) { if (t.href === u.pathname) tabGo(t.k, u.href); }); if (u.pathname === '/porgetes') tabGo('draw', u.href); };
+  if (!tabframe && !embedded) W.gyTabGo = function (href) { var u = new URL(href, W.location.href); TABS.forEach(function (t) { if (t.href === u.pathname) tabGo(t.k, u.href); }); if (u.pathname === '/porgetes') tabGo('draw', u.href); };
   if (!embedded) D.addEventListener('click', function (e) {   // a pörgetés az appon belül nyílik meg, oldalváltás nélkül
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || !sameOrigin(a.href) || new URL(a.href).pathname !== '/porgetes') return;
     var go = tabframe ? W.parent.gyTabGo : W.gyTabGo; if (go) { e.preventDefault(); go(a.href); }
@@ -334,8 +371,9 @@
   /* Vissza gomb / legyintés: előbb a nyitott ablak záródik, utána az előző fül vagy oldal jön */
   var layers = [], skip = 0, waiting = [];
   function push(l) { layers.push(l); try { W.history.pushState(Object.assign({}, W.history.state, { gyLayer: layers.length }), ''); } catch (e) {} }
-  function opened(k, close) { if (layers.concat(waiting).some(function (l) { return l.k === k; })) return; var l = { k: k, close: close }; if (skip) waiting.push(l); else push(l); }
+  function opened(k, close) { var n = ios && nav(); if (n) { n.del(k); n.add({ k: k, close: close }); return; } if (layers.concat(waiting).some(function (l) { return l.k === k; })) return; var l = { k: k, close: close }; if (skip) waiting.push(l); else push(l); }
   function closed(k) {
+    var n = ios && nav(); if (n) { n.del(k); return; }
     waiting = waiting.filter(function (l) { return l.k !== k; });
     for (var i = layers.length - 1; i >= 0; i--) if (layers[i].k === k) { layers.splice(i, 1); skip++; W.history.back(); return; }
   }
@@ -352,9 +390,11 @@
         });
       };
     }
-    var pw = false, np = false;
+    var pw = false, np = false, sh = false;
     new MutationObserver(function () {
       var a = !!$('.pw-wrap.on'), b = !!$('#gy-np');
+      var c = ios && !!$('#gy-sheet');
+      if (c !== sh) { sh = c; if (c) opened('sheet', function () { closeSheet(); }); else closed('sheet'); }
       if (a !== pw) { pw = a; if (a) opened('pw', function shut() { var x = $('.pw-wrap.on .pw-back'); if (x) x.click(); if ($('.pw-wrap.on')) opened('pw', shut); else pw = false; }); else closed('pw'); }
       if (b !== np) { np = b; if (b) opened('np', function () { if (W.gyBellClick) W.gyBellClick(); }); else closed('np'); }
     }).observe(H, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
@@ -465,7 +505,7 @@
   function showSheet(s, fromEl, drawer) {
     layout();
     sheet = s; sheetFrom = drawer || null; D.body.appendChild(s);
-    try { W.history.pushState({ gySheet: 1 }, ''); sheetHist = true; } catch (e) { sheetHist = false; }
+    try { W.history.pushState({ gySheet: 1 }, ''); sheetHist = !ios; } catch (e) { sheetHist = false; }
     if (reduce || !fromEl || !s.animate) return;
     var fr = fromEl.getBoundingClientRect(), sr = s.getBoundingClientRect();
     try {
@@ -478,7 +518,7 @@
     var href = btn.getAttribute('data-h'), label = btn.getAttribute('data-l') || '';
     if (/^(tel:|mailto:)/i.test(href)) { W.location.href = href; return; }
     var ext = /^https?:\/\//i.test(href) && !sameOrigin(href);
-    if (!ext && !/\.(pdf|jpe?g|png|webp|zip|docx?)([?#]|$)/i.test(href)) { W.location.href = href; return; }
+    if (!ext && !/\.(pdf|jpe?g|png|webp|zip|docx?)([?#]|$)/i.test(href)) { goPage(href); return; }
     var s = mkSheet(label, ext ? href : '');
     var body = $('.gy-sh-body', s), ld = el('div', 'gy-sh-load', 'Betöltés…');
     var fr = el('iframe'); fr.setAttribute('title', label); fr.setAttribute('referrerpolicy', ext ? 'no-referrer' : 'strict-origin-when-cross-origin'); fr.setAttribute('allow', 'fullscreen');
@@ -630,7 +670,7 @@
 (function(){var D=document,W=window;
 var c=D.createElement('style');c.textContent='#gy-open{display:none;position:fixed;left:14px;bottom:calc(85px + env(safe-area-inset-bottom,0px));z-index:14000;height:54px;padding:0 34px 0 20px;border:3px solid #ffffff59;border-radius:999px;color:#fff;font:800 15px/1.1 system-ui,-apple-system,sans-serif;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 20px var(--gy-oc,#2e7d3299);background:var(--gy-ob,#5f9f66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#gy-open small{display:block;margin-top:2px;font-size:11px;font-weight:700;opacity:.92}html.gy-home #gy-open[data-st]{display:block}#gy-open::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-left:3px solid currentColor;border-top:3px solid currentColor;border-radius:2px;transform:translateY(-30%) rotate(45deg);animation:gyUp 1.6s ease-in-out infinite}@keyframes gyUp{50%{transform:translateY(-65%) rotate(45deg)}}#gy-open[data-st=open]{--gy-ob:#5fa066;--gy-oc:#2e7d3299}#gy-open[data-st=soon]{--gy-ob:#f2b705;--gy-oc:#f2b70599;color:#2a2000}#gy-open[data-st=closed]{--gy-ob:#d84a4a;--gy-oc:#c6282899}';D.head.appendChild(c);
 var b=D.createElement('button');b.id='gy-open';b.type='button';b.setAttribute('aria-label','Nyitvatartás megnyitása');
-b.onclick=function(){if(W.gyOpenSection)W.gyOpenSection('nyitvatartas');else if(D.getElementById('nyitvatartas'))W.location.hash='nyitvatartas';else W.location.href='/#nyitvatartas'};
+b.onclick=function(){if(W.gyOpenSection)W.gyOpenSection('nyitvatartas');else if(D.getElementById('nyitvatartas'))W.location.hash='nyitvatartas';else (W.gyOpen||function(u){W.location.href=u})('/#nyitvatartas')};
 function add(){D.body.appendChild(b)}if(D.body)add();else D.addEventListener('DOMContentLoaded',add);
 function p2(n){return(n<10?'0':'')+n}
 function nowMins(){try{var q=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;q.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}catch(e){var d=new Date();return d.getHours()*60+d.getMinutes()}}

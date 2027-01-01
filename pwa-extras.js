@@ -111,7 +111,7 @@ function build(){
   if(b.classList.contains('pw-back')){back();return}
   var go=b.getAttribute('data-go'),act=b.getAttribute('data-act');
   if(go)page(go);
-  else if(act==='tour'){closeSettings();if(isIndex)startTour(true);else location.href='/?tour=1'}
+  else if(act==='tour'){closeSettings();if(isIndex)startTour(true);else (window.gyOpen||function(h){location.href=h})('/?tour=1')}
   else if(act==='reload')location.reload();
   else if(act==='cookie'&&typeof openCookieSettings==='function')openCookieSettings();
  });
@@ -141,7 +141,7 @@ addMenuItem();
 var h1=D.querySelector('h1');
 if(h1&&/husegpontok|porgetes/.test(location.pathname)){var gb=D.createElement('button');gb.type='button';gb.setAttribute('aria-label','Beállítások');gb.innerHTML=GEAR;gb.style.cssText='all:unset;display:inline-flex;vertical-align:middle;margin-left:10px;padding:8px;border-radius:50%;background:#2e7d3224;cursor:pointer';var sv=gb.querySelector('svg');if(sv){sv.style.width='22px';sv.style.height='22px'}gb.onclick=openSettings;h1.appendChild(gb)}
 import('/huseg-push.js').then(function(m){m.firstAsk()}).catch(function(){});
-if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||e.data.type!=='GY_OPEN_NOTIFS')return;if(isIndex&&window.gyOpenNotifs)window.gyOpenNotifs();else location.href='/?ertesitesek=1'});
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(!e.data||e.data.type!=='GY_OPEN_NOTIFS')return;if(isIndex&&window.gyOpenNotifs)window.gyOpenNotifs();else (window.gyOpen||function(h){location.href=h})('/?ertesitesek=1')});
 // a főmenü bármely másik elemére koppintva a beállítások lap bezárul
 D.querySelectorAll('.nav-links a').forEach(function(a){if(a.id!=='pwa-settings-btn')a.addEventListener('click',closeSettings)});
 D.querySelectorAll('.pwa-pill-item').forEach(function(a){a.addEventListener('click',closeSettings)});

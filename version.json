@@ -1,5 +1,5 @@
 {
-  "version": "1.0.65",
+  "version": "1.0.66",
   "released": "2027-01-01",
-  "notes": "Elutasított extra pontos kérés újra beküldhető, értesítéssel és piros X jelöléssel. Androidon a fülek oldalbetöltés nélkül váltanak. Új kuponnézet, javított Vissza gomb, kerék és iPhone-os visszalegyintés."
+  "notes": "Elutasított extra pontos kérés újra beküldhető, értesítéssel és piros X jelöléssel. A fülek oldalbetöltés nélkül váltanak. Új kuponnézet, javított Vissza gomb, kerék és iPhone-os visszalegyintés."
 }

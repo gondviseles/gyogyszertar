@@ -1233,7 +1233,7 @@ if (h === 'Szolgáltató') t.insertAdjacentHTML('beforeend', '<tr><td>Google Ire
     if (!S && !F) return;
     if (D.readyState !== 'loading' || D.body || D.getElementById('gy-shell-js')) return;       // csak amíg az oldal <head>-je épül
     var cs = D.currentScript, base = cs && cs.src ? cs.src.replace(/gy-content\.js.*$/, '') : '/';
-    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.65"><\/script>');
+    D.write('<script id="gy-shell-js" src="' + base + 'pwa-shell.js?v=1.0.66"><\/script>');
   } catch (e) {}
 })();
 
@@ -1252,7 +1252,7 @@ D.head.appendChild(s)})();
 
 /* ---------- 2026-12-22: az appban a saját oldalak ablakban nyílnak; a hírlevél-hivatkozás a felugrót nyitja ---------- */
 (function(){var W=window,D=document,TITLES={szolgaltatasok:'Szolgáltatások',nyitvatartas:'Nyitvatartás','terkep-szekcio':'Térkép',kapcsolat:'Kapcsolat'};
-if(W.top!==W){
+if(W.top!==W&&W.name!=='gy-tab'){
  /* lebegő ablakon belül megnyitott saját aloldal: az ablakból kilépve, az alkalmazásban nyílik */
  D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('download')||a.getAttribute('href').charAt(0)==='#')return;
   try{if(!W.parent.document.documentElement.classList.contains('gy-app'))return;var u=new URL(a.href);if(u.origin!==W.location.origin||/\.(pdf|jpe?g|png|webp|zip|docx?)$/i.test(u.pathname)||u.pathname===W.location.pathname)return;e.preventDefault();W.top.location.href=u.href}catch(x){}},true);
@@ -1279,7 +1279,7 @@ W.addEventListener('click',function(e){
  if(!same||/\.pdf$/i.test(u.pathname)){a.target='_blank';a.rel='noopener';return}
  /* ablak csak a főoldal részleteinek (szolgáltatások, térkép…), illetve űrlapból nyitott tájékoztatónak (ne vesszen el a beírt adat) */
  var part=/^\/(index(\.html)?)?$/.test(u.pathname)&&TITLES[u.hash.slice(1)];
- if(!part&&!a.closest('form,#comp,#gyszt-notice,#gyszt-settings-panel')){if(a.target==='_blank'){e.preventDefault();W.location.href=u.href}return}
+ if(!part&&!a.closest('form,#comp,#gyszt-notice,#gyszt-settings-panel')){if(a.target==='_blank'){e.preventDefault();(W.gyOpen||function(h){W.location.href=h})(u.href)}return}
  e.preventDefault();openWin(u,TITLES[u.hash.slice(1)]||a.textContent.trim().slice(0,40)||'Gondviselés')});
 function fromHash(){if(!isNl(new URL(W.location.href)))return;setTimeout(function(){var s=D.getElementById('hirlevel');if(s&&s.closest('#gy-sheet'))return;if(s&&s.offsetParent&&!D.documentElement.classList.contains('gy-app'))s.scrollIntoView({behavior:'smooth'});else W.gyNewsletter&&W.gyNewsletter()},1200)}
 if(D.readyState==='complete')fromHash();else W.addEventListener('load',fromHash);W.addEventListener('hashchange',fromHash);
