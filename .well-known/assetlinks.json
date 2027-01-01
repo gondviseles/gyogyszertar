@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "hu.gyogyszertarorgovany.twa",
+    "sha256_cert_fingerprints": [
+      "25:0A:A6:20:5B:29:B0:C7:CD:B9:E7:93:A0:F1:1A:0D:E4:5A:D3:1A:09:A9:44:AD:BB:89:77:B4:35:49:64:47"
+    ]
+  }
+}]
