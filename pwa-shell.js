@@ -274,9 +274,12 @@
      Az elsőként betöltött oldal marad alul, a többi fül egy-egy keretben nyílik meg egyszer, és nyitva marad.
      A címsor követi a látható fület, ezért újratöltéskor ugyanott nyílik meg az app. */
   var frames = {}, shown = null, own = null, ownUrl = '';
+  /* iPhone/iPad: a keretes fülek visszalépés után szétcsúsztatják a fejlécet, ezért ott hagyományos oldalváltás van */
+  var ios = /iPhone|iPad|iPod/.test(W.navigator.userAgent) || /Macintosh/.test(W.navigator.userAgent) && W.navigator.maxTouchPoints > 1;
   function path(u) { var x = new URL(u, W.location.href); return x.pathname + x.search + x.hash; }
   function setUrl(u) { try { W.history.replaceState(W.history.state, '', u); } catch (e) {} }
   function tabGo(k, href, reset, back) {
+    if (ios) { W.location.href = href; return; }
     if (own === null) { own = /\/porgetes/.test(W.location.pathname) ? 'draw' : routeKey() || 'other'; ownUrl = path(W.location.href); }
     var cur = shown || own;
     if (cur === 'draw') reset = false;
@@ -308,7 +311,7 @@
     'html.gy-tabbed body>:not(.gy-tf):not(#gy-tabbar){visibility:hidden!important}html.gy-frame-over #gy-tabbar{display:none!important}' +
     (tabframe ? 'html #gy-tabbar{visibility:hidden!important}' : '');
   D.head.appendChild(tc);
-  if (!tabframe && !embedded) W.gyTabGo = function (href) { var u = new URL(href, W.location.href); TABS.forEach(function (t) { if (t.href === u.pathname) tabGo(t.k, u.href); }); if (u.pathname === '/porgetes') tabGo('draw', u.href); };
+  if (!tabframe && !embedded && !ios) W.gyTabGo = function (href) { var u = new URL(href, W.location.href); TABS.forEach(function (t) { if (t.href === u.pathname) tabGo(t.k, u.href); }); if (u.pathname === '/porgetes') tabGo('draw', u.href); };
   if (!embedded) D.addEventListener('click', function (e) {   // a pörgetés az appon belül nyílik meg, oldalváltás nélkül
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || !sameOrigin(a.href) || new URL(a.href).pathname !== '/porgetes') return;
     var go = tabframe ? W.parent.gyTabGo : W.gyTabGo; if (go) { e.preventDefault(); go(a.href); }
