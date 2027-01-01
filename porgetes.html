@@ -1,6 +1,6 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Napi meglepetés – Gondviselés Gyógyszertár</title>
 <meta name="theme-color" content="#17523d">
-<script src="/pwa-shell.js?v=1.0.63"></script><style>
+<script src="/pwa-shell.js?v=1.0.64"></script><style>
 html{background:#eef3ee}body{margin:0;font:16px/1.45 system-ui,-apple-system,sans-serif;background:#f2f5ef;color:#14281c;text-align:center}
 #pg{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 #pg .top{background:radial-gradient(120% 80% at 50% 55%,#2b7a52,#0f2a1b 70%);color:#fff;padding:16px 16px 30px;border-radius:32px}
@@ -46,7 +46,7 @@ html,body{height:100%;overflow:hidden}
 #pg header{position:relative;z-index:3}.sc{margin-top:-28px;padding-top:40px!important}
 #pd>div{padding:0}#pd h2{margin:4px 0 10px;text-align:left;font-size:22px}#pd button{float:right;width:34px;height:34px;margin:0;padding:0}
 </style></head>
-<body><main id="pg"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="if(history.length>1&&/\/husegpontok/.test(document.referrer))history.back();else top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Hűségpontok</h1><button id="pp" type="button" hidden><span id="pt"></span> ›</button></header>
+<body><main id="pg"><header><a id="back" href="/husegpontok" aria-label="Vissza a Hűségkártyához" onclick="if(window.name==='gy-tab'||history.length>1&&(window.name==='gy-tab'||/\/husegpontok/.test(document.referrer)))history.back();else top.location.replace(this.href);return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Hűségpontok</h1><button id="pp" type="button" hidden><span id="pt"></span> ›</button></header>
 <div class="sc"><div class="top"><h2 id="t">Napi meglepetés</h2><p class="sub">Ingyenes, vásárlás nélkül</p>
 <div id="w"><svg id="s" viewBox="-100 -100 200 200" role="img" aria-label="Sorsolókerék"></svg><div id="hub"></div></div></div>
 <div class="body"><p id="m" aria-live="polite">Betöltés…</p><button id="again" type="button" hidden>Újrapróbálom</button><button id="go" disabled>Pörgetek</button>
@@ -61,7 +61,7 @@ import {getAuth,onAuthStateChanged,sendEmailVerification} from 'https://www.gsta
 import {getFirestore,doc,getDoc,getDocs,collection,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyCO8fQ8rju6U82WTbMaNn1JCstzd7lcm1o",authDomain:"gondviseles-web-admin.firebaseapp.com",projectId:"gondviseles-web-admin",appId:"1:617670756001:web:414dcd99e31d6e1b5052e0"}),au=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
 let c,next=0,extra=0,busy=true,turn=0,timer;const say=t=>$('m').textContent=t;
-if(top!==self)top.location.replace(location.href);
+if(top!==self&&window.name!=='gy-tab')top.location.replace(location.href);
 let PU;const push=import('/huseg-push.js').then(m=>PU=m).catch(()=>{});
 $('nt').onchange=async()=>{const on=$('nt').checked;$('nt').disabled=true;try{$('ntm').textContent=await PU.setDraw(on,c.url)}catch{$('nt').checked=!on;$('ntm').textContent='Nem sikerült, próbálja újra.'}$('nt').disabled=false};
 const api=async p=>{const r=await fetch(c.url.replace(/\/$/,'')+p,{method:'POST',headers:{Authorization:'Bearer '+await au.currentUser.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({accept:c.rulesVersion})}),j=await r.json();if(!r.ok)throw Object.assign(j,{status:r.status});return j};

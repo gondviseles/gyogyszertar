@@ -205,7 +205,7 @@
     lens.style.width = cur.offsetWidth + 'px'; lens.style.transform = 'translateX(' + cur.offsetLeft + 'px)'; lens.classList.add('on');
     if (instant) { void lens.offsetWidth; lens.style.transition = ''; }
   }
-  function syncTabs(instant) { curKey = soonOn ? 'loyal' : shown || routeKey(); moveLens(curKey, instant); }
+  function syncTabs(instant) { curKey = soonOn ? 'loyal' : (shown === 'draw' ? 'loyal' : shown) || routeKey(); moveLens(curKey, instant); }
 
   /* Hűségpontok: helyőrző oldal (a hűségrendszer külön munkafolyamatban készül) */
   var soon = el('div', '', '<div class="gy-soon-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC.loyal + '</svg></div><h2>Hűségpontok</h2><p>A hűségkártya hamarosan érkezik: pontgyűjtés, kuponok és kedvezmények egy helyen.</p>');
@@ -233,6 +233,7 @@
     
     if (soonOn) setSoon(false);
     if (shown && k === curKey) { tabGo(k, a.href, true); moveLens(k); return; }   // aktív fülre újra koppintva: a fül kezdőlapja
+    if (!shown && k === 'loyal' && /\/porgetes/.test(W.location.pathname)) { tabGo(k, a.href); moveLens(k); return; }
     var onHome = k === 'home' && routeKey() === 'home';
     if (k === curKey && !soonOn || onHome && ($('#view-index') || { classList: { contains: function () { return false; } } }).classList.contains('active')) {
       moveLens(k); var ck = $('#check'); if (ck) ck.checked = false; return;
@@ -276,8 +277,9 @@
   function path(u) { var x = new URL(u, W.location.href); return x.pathname + x.search + x.hash; }
   function setUrl(u) { try { W.history.replaceState(W.history.state, '', u); } catch (e) {} }
   function tabGo(k, href, reset, back) {
-    if (own === null) { own = routeKey() || 'other'; ownUrl = path(W.location.href); }
+    if (own === null) { own = /\/porgetes/.test(W.location.pathname) ? 'draw' : routeKey() || 'other'; ownUrl = path(W.location.href); }
     var cur = shown || own;
+    if (cur === 'draw') reset = false;
     if (!back && k !== cur) try {                              // minden fülváltás visszaléphető
       W.history.replaceState(Object.assign({}, W.history.state, { gyTab: cur }), '');
       W.history.pushState({ gyTab: k }, '');
@@ -295,6 +297,7 @@
       }
       shown = k;
     }
+    if (frames.draw && shown !== 'draw') { frames.draw.remove(); delete frames.draw; }   // a pörgetés mindig frissen nyílik
     H.classList.toggle('gy-tabbed', !!shown); H.classList.remove('gy-frame-over');
     Object.keys(frames).forEach(function (x) { frames[x].classList.toggle('on', x === shown); });
     syncTabs();
@@ -305,7 +308,11 @@
     'html.gy-tabbed body>:not(.gy-tf):not(#gy-tabbar){visibility:hidden!important}html.gy-frame-over #gy-tabbar{display:none!important}' +
     (tabframe ? 'html #gy-tabbar{visibility:hidden!important}' : '');
   D.head.appendChild(tc);
-  if (!tabframe && !embedded) W.gyTabGo = function (href) { var u = new URL(href, W.location.href); TABS.forEach(function (t) { if (t.href === u.pathname) tabGo(t.k, u.href); }); };
+  if (!tabframe && !embedded) W.gyTabGo = function (href) { var u = new URL(href, W.location.href); TABS.forEach(function (t) { if (t.href === u.pathname) tabGo(t.k, u.href); }); if (u.pathname === '/porgetes') tabGo('draw', u.href); };
+  if (!embedded) D.addEventListener('click', function (e) {   // a pörgetés az appon belül nyílik meg, oldalváltás nélkül
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || !sameOrigin(a.href) || new URL(a.href).pathname !== '/porgetes') return;
+    var go = tabframe ? W.parent.gyTabGo : W.gyTabGo; if (go) { e.preventDefault(); go(a.href); }
+  }, true);
   if (tabframe) {
     D.addEventListener('click', function (e) {                // másik fülre mutató link: a külső váltson fület
       var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('#gy-tabbar') || a.target || !sameOrigin(a.href)) return;
@@ -355,7 +362,7 @@
     if (tabframe || embedded || own === null) return;
     var k = (e.state && e.state.gyTab) || own;
     if (k === (shown || own)) return;
-    var t = TABS.filter(function (x) { return x.k === k; })[0];
+    var t = k === 'draw' ? { href: '/porgetes' } : TABS.filter(function (x) { return x.k === k; })[0];
     if (k === own || t) tabGo(k, t ? new URL(t.href, W.location.href).href : ownUrl, false, true);
   });
 
