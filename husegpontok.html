@@ -142,4 +142,23 @@ html.gy-app main{position:static;max-width:none;height:100%;box-sizing:border-bo
 html.gy-app main>*{max-width:430px;margin-left:auto;margin-right:auto}
 html.gy-app main>h1{position:sticky;top:0;z-index:20;max-width:none;margin:0 -14px 12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:#17523d;color:#fff;border-radius:0 0 28px 28px;font-size:clamp(20px,6vw,28px)}
 html.gy-app main>h1 button{color:#fff!important;background:#ffffff26!important}
-html.gy-app #pp{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:14px;z-index:21}</style></body></html>
+html.gy-app #pp{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:14px;z-index:21}</style><script>
+/* lehúzásos bezárás: a lap követi az ujjat, egy ponton túl becsukódik, különben visszaugrik */
+(function(){var d,x0,y0,dy,drag,t0;
+function move(v,anim){d.style.transition=anim?'transform .22s ease-out':'none';d.style.transform=v}
+addEventListener('touchstart',function(e){d=null;if(e.touches.length!==1)return;var n=e.target,m=n.closest&&n.closest('dialog[open]');if(!m||/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName))return;
+ for(;n;n=n===m?null:n.parentElement)if(n.scrollTop>0)return;   // görgetett tartalomnál előbb visszagörget
+ d=m;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dy=0;drag=false;t0=Date.now()},{passive:true});
+addEventListener('touchmove',function(e){if(!d)return;var x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;
+ if(!drag){if(!x&&!y)return;if(y<=0||Math.abs(x)>y||!d.dispatchEvent(new Event('cancel',{cancelable:true}))){d=null;return}
+  drag=true;d.style.animation='none';if(!d.gyDrag){d.gyDrag=1;d.addEventListener('close',function(){this.style.transform=this.style.transition=this.style.animation=''})}}
+ e.preventDefault();dy=Math.max(0,y);move('translateY('+dy+'px)')},{passive:false});
+function end(e){if(!d||!drag){d=null;return}var m=d,fast=dy>40&&dy/(Date.now()-t0)>.6;
+ if(e.type==='touchend'&&(dy>Math.min(140,m.offsetHeight*.3)||fast)){move('translateY(100vh)',true);setTimeout(function(){m.close()},220)}else move('translateY(0)',true);d=null}
+addEventListener('touchend',end);addEventListener('touchcancel',end);
+/* iPhone: ha a lapon nincs mit görgetni, a böngésző ne vegye el a húzást */
+function fit(m){var s=m.querySelector('.hg')||m;m.classList.toggle('gy-fit',m.open&&s.scrollHeight<=s.clientHeight+1)}
+new MutationObserver(function(l){l.forEach(function(r){var m=r.target;if(m.tagName==='DIALOG')requestAnimationFrame(function(){fit(m)})})}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['open']});
+addEventListener('load',function(e){var m=e.target.closest&&e.target.closest('dialog[open]');if(m)fit(m)},true);
+var c=document.createElement('style');c.textContent='dialog{overscroll-behavior:contain}dialog.gy-fit,dialog.gy-fit *,.hkh,.hat{touch-action:none}.hkh,.hat{position:relative}.hkh::before,.hat::after{content:"";position:absolute;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#8886}.hkh::before{top:5px}.hat::after{bottom:6px}';document.head.appendChild(c)})();
+</script></body></html>
