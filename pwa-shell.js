@@ -27,7 +27,7 @@
   /* betöltés közben: a fejléc helye és az alsó sáv már a végleges, a félkész tartalom nem látszik */
   if (!embedded) {
     H.classList.add('gy-boot');
-    var hh = /husegpontok|porgetes/i.test(W.location.pathname) ? 72 : 108, boot = D.createElement('style');
+    var hh = /porgetes/i.test(W.location.pathname) ? 72 : 108, boot = D.createElement('style');
     boot.textContent = 'html.gy-boot{background:linear-gradient(#17523d calc(' + hh + 'px + env(safe-area-inset-top,0px)),#f4f7f4 0) fixed!important;min-height:100%}html.gy-boot body{visibility:hidden}html.gy-boot #gy-tabbar{visibility:visible}';
     D.head.appendChild(boot);
     W.setTimeout(function () { H.classList.remove('gy-boot'); }, 900);   // biztonsági határidő
@@ -173,9 +173,9 @@
   /* ---------- 1. alsó sáv ---------- */
   var IC = {
     home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
-    web: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7.5v9M7.5 12h9"/>',
-    games: '<path d="M7 8h10a4 4 0 0 1 3.9 4.9l-.8 3.6a2.3 2.3 0 0 1-3.9 1.1L14.5 15.5h-5l-1.7 2.1a2.3 2.3 0 0 1-3.9-1.1l-.8-3.6A4 4 0 0 1 7 8z"/><path d="M8.2 10.8v3.2M6.6 12.4h3.2"/><path d="M15.6 11.2h.01M17.6 13.2h.01"/>',
-    loyal: '<rect x="3" y="5.5" width="18" height="13" rx="3.2"/><path d="M12 9.1l1.1 2.3 2.5.3-1.8 1.7.5 2.5L12 14.7l-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z"/>'
+    web: '<path transform="translate(0 2.4) scale(.0375)" fill="currentColor" stroke="none" d="M64 96c0-35.3 28.7-64 64-64h384c35.3 0 64 28.7 64 64v240h-64V96H128v240H64zM0 403.2C0 392.6 8.6 384 19.2 384h601.6c10.6 0 19.2 8.6 19.2 19.2 0 42.4-34.4 76.8-76.8 76.8H76.8C34.4 480 0 445.6 0 403.2M288 160c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v40h40c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-40v40c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-40h-40c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h40z"/>',
+    games: '<path d="M7.5 5h9A5.5 5.5 0 0 1 22 10.5V16a3.2 3.2 0 0 1-5.7 2l-1.5-1.8H9.2L7.7 18A3.2 3.2 0 0 1 2 16v-5.500A5.5 5.5 0 0 1 7.5 5z"/><path d="M8 8.800v4M6 10.800h4M15.500 9.600h.01M18 12h.01"/>',
+    loyal: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7l1.5 3.100 3.4.5-2.5 2.400.6 3.400-3-1.600-3 1.600.6-3.400-2.5-2.400 3.4-.5z"/>'
   };
   var TABS = [
     { k: 'home', href: '/', l: 'Főoldal', i: IC.home },
@@ -345,7 +345,7 @@
   }
   var tc = D.createElement('style');
   tc.textContent = 'iframe.gy-tf{position:fixed;left:0;top:0;width:100%;height:100%;box-sizing:border-box;border:0;border-top:env(safe-area-inset-top,0px) solid #17523d;background:#f4f7f4;z-index:98400;visibility:hidden}iframe.gy-tf.on{visibility:visible}' +
-    'html.gy-tabbed body>:not(.gy-tf):not(#gy-tabbar){visibility:hidden!important}html.gy-frame-over #gy-tabbar{display:none!important}' +
+    'html.gy-tabbed body>:not(.gy-tf):not(#gy-tabbar):not(#gy-upd):not(#gy-msg){visibility:hidden!important}html.gy-frame-over #gy-tabbar{display:none!important}' +
     (tabframe ? 'html #gy-tabbar{visibility:hidden!important}' : '');
   D.head.appendChild(tc);
   if (!tabframe && !embedded) W.gyTabGo = function (href) { var u = new URL(href, W.location.href); TABS.forEach(function (t) { if (t.href === u.pathname) tabGo(t.k, u.href); }); if (u.pathname === '/porgetes') tabGo('draw', u.href); };
@@ -699,7 +699,7 @@ try{if(localStorage.getItem('gy_member')==='1'&&D.documentElement.classList.cont
 
 /* egységes app-fejléc minden oldalon (a Hűségpontok kivételével): zöld, lekerekített, benne a nyitvatartás-jelző */
 (function(){var D=document,H=D.documentElement;
-if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded')||/husegpontok|porgetes/i.test(location.pathname))return;
+if(!H.classList.contains('gy-app')||H.classList.contains('gy-embedded')||/porgetes/i.test(location.pathname))return;
 H.classList.add('gy-hd');
 var N='html.gy-hd nav:not(.recipe-filters):not(.pwa-pill-nav):not(.rcrumbs)',T='env(safe-area-inset-top,0px)',c=D.createElement('style');
 c.textContent=N+'{box-sizing:border-box!important;height:calc(108px + '+T+')!important;padding:'+T+' 16px 48px!important;background:#17523d!important;border:0!important;border-radius:0 0 24px 24px!important;box-shadow:0 6px 18px rgba(10,50,35,.18)!important}'+
