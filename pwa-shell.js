@@ -412,7 +412,7 @@
   /* újratöltés után a görgetés is ott folytatódik, ahol volt */
   var sk = 'gyscroll:' + W.location.pathname, want = 0;
   try { var nav0 = W.performance.getEntriesByType('navigation')[0]; if (nav0 && nav0.type === 'reload') want = +SS(sk) || 0; } catch (e) {}
-  function scroller() { var m = $('main'); return m && m.scrollHeight > m.clientHeight && /auto|scroll/.test(W.getComputedStyle(m).overflowY) ? m : D.scrollingElement; }
+  function scroller() { var m = $('.gy-sc') || $('main'); return m && m.scrollHeight > m.clientHeight && /auto|scroll/.test(W.getComputedStyle(m).overflowY) ? m : D.scrollingElement; }
   var ready = !want;
   D.addEventListener('scroll', function () { var s = ready && scroller(); if (s) SS(sk, String(Math.round(s.scrollTop))); }, { capture: true, passive: true });
   if (want) {

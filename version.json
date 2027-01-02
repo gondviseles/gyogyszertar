@@ -1,5 +1,5 @@
 {
-  "version": "1.0.69",
+  "version": "1.0.70",
   "released": "2027-01-01",
   "notes": "Elutasított extra pontos kérés újra beküldhető, értesítéssel és piros X jelöléssel. A fülek oldalbetöltés nélkül váltanak. Új kuponnézet, javított Vissza gomb, kerék és iPhone-os visszalegyintés."
 }
